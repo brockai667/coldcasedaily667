@@ -11,6 +11,7 @@
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: __BG__; }
   #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: __BG__; }
   #camRot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 960px; }
+  #camDrift { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 960px; }
   .lay { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 960px; }
   svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
   #night { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #1b2346; opacity: 0; z-index: 1; }
@@ -117,7 +118,7 @@
   .ck-bubble #cta .dayCard { width: auto; height: auto; border-radius: 40px; border-width: 8px; padding: 12px 34px 8px; font-size: 34px; display: block; }
 </style></head>
 <body><div id="root" class="__KIT__" data-composition-id="main" data-start="0" data-duration="__DUR__" data-fps="30" data-width="1080" data-height="1920">
-<div id="camRot">
+<div id="camRot"><div id="camDrift">
   <div class="lay" id="layB"><svg viewBox="0 0 1080 1920"><defs id="defs">
     <filter id="cut" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="2" flood-color="#5a2a1a" flood-opacity="0.26"/></filter>
     <filter id="rough" x="-6%" y="-6%" width="112%" height="118%">
@@ -144,7 +145,7 @@
   </defs></svg></div>
   <div class="lay" id="layM"><svg viewBox="0 0 1080 1920"></svg></div>
   <div class="lay" id="layF"><svg viewBox="0 0 1080 1920"><g id="dust" fill="#fff6e6"></g></svg></div>
-</div>
+</div></div>
 <div id="night"></div>
 <div id="tone"></div>
 <div id="panels"></div>

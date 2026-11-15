@@ -493,6 +493,12 @@ class CaseComposer(compose.Composer):
                 E(f"env.siteFx({js(sh['fx'])}, {v}, Math.max({v} + 0.5, {t1}));")
         return added
 
+    def drift(self, i, scene, t0, t1):
+        """obraz sa hybe stale: cez cely beat pomaly najazd / odjazd (#camDrift), na nastenke smerom k najnovsej karte"""
+        s = (1.06, 1.02)[i % 2]
+        cx, cy = (f"{self.last}.x", f"{self.last}.y") if scene == "board" and self.last else [(360, 820), (720, 1100)][i % 2]
+        self.emit(f"PF.DRIFTTO({s}, {cx}, {cy}, {t0}, Math.max(0.5, {t1} - {t0}));   // nikdy staticky obraz")
+
     # ---------- vystup
     def compose(self):
         S = self.S
@@ -558,6 +564,7 @@ class CaseComposer(compose.Composer):
             elif bi == 0:
                 E(f'PF.CAM(1, 540, 960, T.{k}, 0.6, "sine.inOut");')
             nb += self.shots(beats, bi, cur)
+            self.drift(bi, cur, f"T.{k}", f'T.{beats[bi + 1]["key"]}' if bi + 1 < len(beats) else "T.end")
 
         # ---------- KONIEC: verdikt na nastenke
         E(f"\n// ===== KONIEC: {end['line']}")
@@ -580,8 +587,9 @@ class CaseComposer(compose.Composer):
         if S["cta"]:
             E(f'PF.CTA({js(S["cta"])}, T.end + 0.6, tc - 0.05);')
         E('PF.O("#day", 1, 0, tc, 0.3);')
+        E("PF.DRIFTTO(1.06, 540, 1000, T.end, Math.max(0.5, tc - T.end));   // verdikt: pomaly najazd na peciatku")
         E("PF.cards.clear(tc);")
-        E('env.scene("desk", tc + 0.15); PF.CAM(1, 540, 960, tc + 0.15, 0);')
+        E('env.scene("desk", tc + 0.15); PF.CAM(1, 540, 960, tc + 0.15, 0); PF.DRIFT(1, 0, 0, tc + 0.15, 0);')
         E("env.folder(false, tc + 0.55);")
         E("env.lamp(1, tc + 0.55, 0.3);")
         E('PF.O("#hook", 0, 1, T.tot - 0.8, 0.4);')

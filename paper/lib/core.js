@@ -82,6 +82,17 @@ window.PF = (function () {
     });
     cam = { s: s, px: px, py: py };
   }
+  // ---------- drift: pomaly nepretrzity pohyb celeho obrazu (obal #camDrift), aby nebol ani jeden staticky usek
+  var drift = { s: 1, x: 0, y: 0 };
+  function DRIFT(s, x, y, t, dur, ease) {
+    if (!dur) tl.set("#camDrift", { scale: s, x: x, y: y }, t);
+    else tl.fromTo("#camDrift", { scale: drift.s, x: drift.x, y: drift.y }, { scale: s, x: x, y: y, duration: dur, ease: ease || "sine.inOut", immediateRender: false }, t);
+    drift = { s: s, x: x, y: y };
+  }
+  function DRIFTTO(s, cx, cy, t, dur, k) {   // pomaly najazd smerom k bodu (cx, cy)
+    k = k || 0.12; var mx = (s - 1) * 540 * 0.9, my = (s - 1) * 960 * 0.9;
+    DRIFT(s, Math.max(-mx, Math.min(mx, (540 - cx) * k)), Math.max(-my, Math.min(my, (960 - cy) * k)), t, dur);
+  }
   function punch(t, amt) {                   // kratky naraz kamery (buchnutie, tlkot)
     amt = amt || 1.025;
     tl.fromTo("#camRot", { scale: 1 }, { scale: amt, duration: 0.05, ease: "power2.out", immediateRender: false }, t);
@@ -185,6 +196,6 @@ window.PF = (function () {
   function loopPeriod(p) { var n = Math.max(1, Math.round(VO.total / p)); return VO.total / n; }
 
   return { tl: tl, st: st, VO: VO, K: K, at: at, seg: seg, ts: ts, P: P, X: X, XY: XY, O: O, F: F, AT: AT, S: S, rnd: rnd, el: el, svg: svg,
-    add: add, draw: draw, CAM: CAM, punch: punch, WORLD: WORLD, DAY: DAY, RING: RING, REVEAL: REVEAL, SLIDE: SLIDE, WIPE: WIPE,
+    add: add, draw: draw, CAM: CAM, DRIFT: DRIFT, DRIFTTO: DRIFTTO, punch: punch, WORLD: WORLD, DAY: DAY, RING: RING, REVEAL: REVEAL, SLIDE: SLIDE, WIPE: WIPE,
     HIDE: HIDE, VIG: VIG, panel: panel, sceneSet: sceneSet, CTA: CTA, loopPeriod: loopPeriod, NS: NS, panelIn: panelIn, panelOut: panelOut, panelSwap: panelSwap };
 })();
