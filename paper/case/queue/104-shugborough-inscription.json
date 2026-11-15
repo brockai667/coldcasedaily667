@@ -1,0 +1,138 @@
+{
+ "case": "104",
+ "slug": "shugborough-inscription",
+ "topic": "Shugborough Inscription",
+ "title": "The Shugborough Inscription",
+ "hook": "A marble monument in an English garden ends with eight letters no codebreaker can read.",
+ "hook_style": "mystery",
+ "headline": "The Garden Monument With an Unbreakable Code",
+ "banner": [
+  "O U O S V A V V",
+  "NO ANSWER."
+ ],
+ "site": "none",
+ "evidence": {
+  "icon": "tablet",
+  "caption": "D OUOSVAVV M"
+ },
+ "place": "SHUGBOROUGH, ENGLAND",
+ "date": "BUILT C. 1750",
+ "folder": "SHUGBOROUGH",
+ "mood_music": "tense",
+ "beats": [
+  {
+   "label": "THE CASE",
+   "line": "The Shepherd's Monument was built around 1750 for Thomas Anson at Shugborough Hall.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Monument",
+     "icon": "house",
+     "caption": "SHUGBOROUGH HALL"
+    },
+    {
+     "t": "card",
+     "kind": "note",
+     "at": "Anson",
+     "lines": [
+      "THOMAS ANSON"
+     ],
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
+   "line": "Below the carving sit eight letters, between a D and an M.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "note",
+     "at": "letters",
+     "lines": [
+      "D OUOSVAVV M"
+     ],
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "CLUE 2",
+   "line": "In 2004 Bletchley Park veterans tried to crack it, without a clear result.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Bletchley",
+     "icon": "lock",
+     "caption": "BLETCHLEY PARK, 2004"
+    },
+    {
+     "t": "stamp",
+     "at": "result",
+     "text": "NO RESULT"
+    }
+   ]
+  },
+  {
+   "label": "THE TWIST",
+   "line": "No record of the letters exists before 1817, and no family paper explains them.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "note",
+     "at": "record",
+     "lines": [
+      "FIRST RECORD: 1817"
+     ],
+     "string": true
+    },
+    {
+     "t": "stamp",
+     "at": "explains",
+     "text": "NO KEY"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "line": "Who was this code meant for?",
+  "stamp": "UNSOLVED"
+ },
+ "description": "Under a marble relief at Shugborough Hall sit the letters OUOSVAVV between a D and an M. Nobody has proven what they mean.",
+ "tags": [
+  "#unexplained",
+  "#mystery",
+  "#cipher",
+  "#history"
+ ],
+ "facts": [
+  {
+   "claim": "The Shepherd's Monument at Shugborough Hall was commissioned by Thomas Anson around 1748-1756",
+   "source": "https://en.wikipedia.org/wiki/Shepherd%27s_Monument"
+  },
+  {
+   "claim": "The eight letters O U O S V A V V sit between the letters D and M",
+   "source": "https://en.wikipedia.org/wiki/Shugborough_inscription"
+  },
+  {
+   "claim": "In 2004 Bletchley Park codebreakers Oliver and Sheila Lawn worked on it without a decisive result",
+   "source": "https://en.wikipedia.org/wiki/Shugborough_inscription"
+  },
+  {
+   "claim": "The letters are first recorded in writing in 1817 and no Anson archive document explains them",
+   "source": "https://antigonejournal.com/2022/04/shepherds-monument-inscription/"
+  }
+ ],
+ "cta": "COMMENT YOUR THEORY",
+ "voice": "en-GB-RyanNeural",
+ "rate": "-4%",
+ "source": "claude",
+ "v2": true,
+ "factcheck": {
+  "ok": true,
+  "by": "claude + web research",
+  "checked_at": "2026-11-15"
+ }
+}

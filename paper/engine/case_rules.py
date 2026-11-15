@@ -167,3 +167,31 @@ def prefer_lesser_known(topics):
     """stabilne zoradi temy podla topic_rank (poradie v banke ostava v ramci skupiny); nic sa nemaze"""
     fk = _famous_keys()
     return sorted(topics, key=lambda t: topic_rank(t, fk))
+
+
+# ---------- v2 (15. 11. 2026): scenare pise Claude, fakty overene pred animaciou (case/V2.md)
+V2_MIN_FACTS = 3
+
+
+def v2_problems(S):
+    """pravidla v2 pre spisy vo fronte (prazdny zoznam = OK); selftest ich berie ako chyby -> neovereny spis sa nevyrenderuje"""
+    out = []
+    hook = str(S.get("hook") or "").strip()
+    if hook.endswith("?"):
+        out.append("hook is a question (v2: declarative sentence that names the object)")
+    if date_first(hook):
+        out.append("hook starts with a year/date")
+    beats = [b for b in (S.get("beats") or []) if isinstance(b, dict)]
+    if beats and date_first(beats[0].get("line")):
+        out.append("first beat starts with a year/date (date goes on the card, not first in the sentence)")
+    facts = [f for f in (S.get("facts") or []) if isinstance(f, dict)
+             and wcount(f.get("claim")) >= 4 and str(f.get("source") or "").startswith("http")]
+    if len(facts) < V2_MIN_FACTS:
+        out.append(f"{len(facts)} sourced facts (min {V2_MIN_FACTS}: claim >= 4 words + http source)")
+    ev = S.get("evidence")
+    if not (isinstance(ev, dict) and ev.get("icon")):
+        out.append("missing evidence {icon, caption} (main object shown on the desk from the hook)")
+    w = spoken_words(S)
+    if w > SOFT_WORDS:
+        out.append(f"{w} words (max {SOFT_WORDS})")
+    return out

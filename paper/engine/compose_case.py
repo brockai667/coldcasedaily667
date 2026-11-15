@@ -40,10 +40,12 @@ KINDS = ("photo", "stat", "note", "doc", "map")
 ICONS = set(("tent mountain footprints snowflake thermometer radiation avalanche ship waves lifeboat barrel logbook compass anchor dish "
              "printout star stopwatch satellite comet question magnifier envelope key clock calendar pin eye moon lightning house tree "
              "plane report person group lock radio camera skull "
-             "diamond moneybag painting train car briefcase handcuffs fingerprint safe mask coin book parachute bones"   # heisty, zmiznutia (28.9.)
+             "diamond moneybag painting train car briefcase handcuffs fingerprint safe mask coin book parachute bones "   # heisty, zmiznutia (28.9.)
+             "gear scroll cipher chest tablet"   # v2 (15.11.): predmety, kody, poklady
            ).split())
 LIM = {"banner": 18, "label": 14, "caption": 22, "big": 8, "small": 18, "note": 20, "stamp": 12, "sheet": 24, "cta": 24, "folder": 22, "doc": 16}
 MAX_CARDS, MAX_SHOTS, MAX_BEATS = 5, 4, 7
+GAP, TAIL = 0.15, 1.6   # v2 (15.11.): pauza medzi vetami 0.55 -> 0.15 (polovica divakov odchadzala v 4.-9. s)
 CHROME_SFX = dict(compose.CHROME_SFX, file=("tick.wav", 0.9))   # zvuk nadpisu beatu v chrome file (compose.py sa nemeni)
 KIT = {"chrome": "file", "trans": "page", "pres": "full", "cam": "calm"}
 LIBS = ["core.js", "fx.js", "env_case.js", "cards_case.js"]
@@ -150,7 +152,7 @@ class CaseComposer(compose.Composer):
         k, line = b["key"], b["line"]
         ws = words(line)
         n = len(ws)
-        lo = (2 if n >= 5 else 1 if n >= 3 else 0) if b["_switch"] else 0   # po prepnuti sceny az ked prechod odide
+        lo = (1 if n >= 3 else 0) if b["_switch"] else 0   # po prepnuti sceny az ked prechod odide (harok je prec za 0.4 s = ~2. slovo)
         for j, sh in enumerate(shots):
             a = self.spec_at(k, line, sh.get("at"))
             if a is None:
@@ -282,7 +284,10 @@ class CaseComposer(compose.Composer):
         S["case"] = c or f"{sum(map(ord, slug)) % 900 + 100:03d}"
         site = str(S.get("site") or "").lower()
         site = SITE_ALIAS.get(site, site)
-        if site not in SITES:
+        S["_nosite"] = site in ("none", "no", "off")
+        if S["_nosite"]:                                  # v2: ziadne miesto nesedi -> bez diorámy (nie Mona Lisa na horach)
+            site = "mountains"
+        elif site not in SITES:
             if S.get("site"):
                 W(f"nezname site '{S.get('site')}' -> mountains")
             site = "mountains"
@@ -293,6 +298,11 @@ class CaseComposer(compose.Composer):
             if p not in SITES[site][0]:
                 W(f"prop '{p}' nie je v site {site} ({', '.join(SITES[site][0])}) -> preskakujem")
         S["props"] = list(dict.fromkeys(p for p in props if p in SITES[site][0]))
+        ev = S.get("evidence") if isinstance(S.get("evidence"), dict) else {}   # v2: hlavny dokaz, nakresleny na harku od prveho snimku
+        ic = str(ev.get("icon") or "").lower()
+        if ev and ic not in ICONS:
+            W(f"evidence: neznama ikona '{ev.get('icon')}' -> bez dokazu (fotka miesta)")
+        S["evidence"] = {"icon": ic, "caption": self.cut("evidence", up(ev.get("caption")), LIM["caption"])} if ic in ICONS else None
         S["place"] = self.cut("place", up(S.get("place")), LIM["sheet"])
         S["date"] = self.cut("date", up(S.get("date")), LIM["sheet"])
         S["folder"] = self.cut("folder", up(S.get("folder") or S["topic"]), LIM["folder"])
@@ -335,6 +345,9 @@ class CaseComposer(compose.Composer):
             if sc and sc not in SCENES:
                 W(f"{k}: nezname scena '{b.get('scene')}' -> bez zmeny")
                 sc = ""
+            if sc == "site" and S["_nosite"]:
+                W(f"{k}: scena site, ale site = none -> board")
+                sc = "board"
             sc = sc or (prev if bi else "board")         # scena plati od beatu dalej; prvy beat = board
             b["_scene"], b["_switch"] = sc, sc != prev
             prev = sc
@@ -494,7 +507,8 @@ class CaseComposer(compose.Composer):
         E = self.emit
         E(f"// AUTO z compose_case.py: {S['title']}  (spis #{S['case']}, site {S['site']}, kit file/page/full/calm)")
         E('var at = PF.at, s0 = function (k) { return PF.seg(k)[0]; }, TT = PF.VO.total;')
-        E("var env = PF.envCase(" + js({"scene": "desk", "site": S["site"], "props": S["props"], "caseNo": S["case"], "title": S["folder"], "stamp": S.get("stamp") or "TOP SECRET"}) + ");")
+        E("var env = PF.envCase(" + js({"scene": "desk", "site": S["site"], "props": S["props"], "caseNo": S["case"], "title": S["folder"], "stamp": S.get("stamp") or "TOP SECRET",
+                                       "evidence": S["evidence"]}) + ");")
         E('if (!document.getElementById("du0")) PF.fx.dust(16, 314, "#ffe2b0");   // prach vo svetle lampy (ak ho nespravilo prostredie)')
         E("var BOARD = [];   // prvky nastenky (karty, snurky, peciatky): pri odchode zo sceny board sa skryju, pri navrate ukazu")
         E('function boardVis(on, t) { BOARD.forEach(function (id) { if (id && document.getElementById(id)) PF.S("#" + id, { opacity: on ? 1 : 0 }, t); }); }')
@@ -505,7 +519,10 @@ class CaseComposer(compose.Composer):
 
         # ---------- HOOK
         E("\n// ===== HOOK: stol, fascikel sa otvori, pisaci stroj (prvy snimok = posledny)")
-        E('PF.CAM(1.07, 540, 940, 0, T.b1 - 0.05, "sine.inOut");   // pomaly najazd')
+        if S["evidence"]:                                 # v2: najazd na dokaz (velka fotka na harku)
+            E('PF.CAM(1.18, 590, 1020, 0, T.b1 - 0.05, "sine.inOut");   // pomaly najazd na dokaz')
+        else:
+            E('PF.CAM(1.07, 540, 940, 0, T.b1 - 0.05, "sine.inOut");   // pomaly najazd')
         E("env.folder(true, 0.35);")
         E(f'env.sheet({js([x for x in (S["date"], S["place"], "STATUS: OPEN") if x])}, 0.7);')
         tt = 0.7                                          # kliky pisacieho stroja k harku (22 zn/s, medzera 0.18 s medzi riadkami)
@@ -513,7 +530,7 @@ class CaseComposer(compose.Composer):
             for i in range(-(-len(ln) // 3)):
                 self.fx("typekey.wav", "t:0", round(tt + i * 3 / 22, 3), 0.45)
             tt += len(ln) / 22 + 0.18
-        E('PF.O("#hook", 1, 0, T.b1 - 0.25, 0.22);')
+        E('PF.O("#hook", 1, 0, T.b1 - 0.15, 0.2);')
 
         # ---------- BEATY
         cur, nb = "desk", 0                               # aktualna scena, pocet prvkov na nastenke
@@ -587,7 +604,7 @@ class CaseComposer(compose.Composer):
             if 3 < len(ctag) <= 30 and ctag.lower() not in [t.lower() for t in tags]:
                 tags.append(ctag)
         ep = {
-            "title": S.get("headline") or S["title"], "hook": S["banner"], "voice": S["voice"], "rate": S["rate"], "gap": 0.55, "tail": 1.6,
+            "title": S.get("headline") or S["title"], "hook": S["banner"], "voice": S["voice"], "rate": S["rate"], "gap": GAP, "tail": TAIL,
             "bg": "#2a1c16", "accent": "#c9382d", "kit": dict(KIT), "libs": list(LIBS),
             "description": (desc + "\n" + " ".join(tags)).strip(),
             "music": {"file": mf, "at": mat, "vol": music_vol(mf, mat),

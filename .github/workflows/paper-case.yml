@@ -88,7 +88,7 @@ jobs:
           for i in $(seq 1 "$N"); do python engine/factory_case.py --out ../output || exit 1; done
           ls -la ../output 2>/dev/null || true
 
-      - name: Samoučenie – výkon videí + týždenný experiment (neblokuje)
+      - name: Samoučenie – len záznam výkonu videí (v2: bez týždenných experimentov, neblokuje)
         if: always() && github.event.inputs.publish != 'check'
         continue-on-error: true      # výpadok dashboardu/Groq nesmie zastaviť video ani doplnenie fronty
         env:
@@ -96,10 +96,10 @@ jobs:
           MODELS_BASE_URL: https://api.groq.com/openai/v1
           MODELS_MODEL: openai/gpt-oss-120b
           MODELS_FALLBACK: openai/gpt-oss-20b
-        run: cd paper && python engine/learn.py daily   # record (perf.json) + po 7 dňoch vyhodnotenie a ďalší experiment
+        run: cd paper && python engine/learn.py record   # v2 (15.11.): len perf.json; 'daily' kopíroval víťaza podľa 48 h zhliadnutí -> séria zmiznutí
 
-      - name: Doplnenie fronty (Groq, zadarmo) – Claude-písané scenáre majú prednosť
-        if: always() && github.event.inputs.publish != 'check'     # always(): fronta sa dopĺňa každý deň aj keď render/samotest zlyhal
+      - name: Doplnenie fronty (Groq) – len ak je zapnutá premenná CASE_GROQ_REFILL=1
+        if: always() && github.event.inputs.publish != 'check' && vars.CASE_GROQ_REFILL == '1'     # v2 (15.11.): scenáre píše Claude s overenými faktami (case/V2.md)
         continue-on-error: true
         timeout-minutes: 35         # 18. 10. refill + factcheck bezal >60 min a job padol na 90 min limite pred publikovanim
         env:
@@ -122,7 +122,7 @@ jobs:
           retention-days: 14
 
       - name: Publikovanie (Buffer -> YouTube, Instagram, TikTok)
-        if: github.event.inputs.publish == 'yes' || github.event_name == 'schedule'
+        if: (github.event.inputs.publish == 'yes' || github.event_name == 'schedule') && hashFiles('output/case-*.mp4') != ''   # v2: prázdna fronta = nič na publikovanie
         env:
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}

@@ -1,0 +1,140 @@
+{
+ "case": "103",
+ "slug": "dorabella-cipher",
+ "topic": "Dorabella Cipher",
+ "title": "The Dorabella Cipher",
+ "hook": "Composer Edward Elgar sent a young woman a note of 87 squiggles nobody can read.",
+ "hook_style": "mystery",
+ "headline": "The Composer's Note Nobody Has Ever Read",
+ "banner": [
+  "87 SYMBOLS.",
+  "NEVER READ."
+ ],
+ "site": "none",
+ "evidence": {
+  "icon": "cipher",
+  "caption": "MISS PENNY"
+ },
+ "place": "MALVERN, ENGLAND",
+ "date": "14 JULY 1897",
+ "folder": "DORABELLA",
+ "mood_music": "wonder",
+ "beats": [
+  {
+   "label": "THE CASE",
+   "line": "The note went to Dora Penny, then in her early twenties, with a letter dated July 1897.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "went",
+     "icon": "envelope",
+     "caption": "TO: DORA PENNY"
+    },
+    {
+     "t": "card",
+     "kind": "note",
+     "at": "letter",
+     "lines": [
+      "14 JULY 1897"
+     ],
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
+   "line": "It has three lines built from about twenty-four symbols, little loops turned eight ways.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "ways",
+     "big": "8",
+     "small": "DIRECTIONS",
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "CLUE 2",
+   "line": "Dora kept it for forty years and never decoded it.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "years",
+     "big": "40",
+     "small": "YEARS KEPT",
+     "string": true
+    },
+    {
+     "t": "stamp",
+     "at": "decoded",
+     "text": "UNREAD"
+    }
+   ]
+  },
+  {
+   "label": "THE TWIST",
+   "line": "A 2007 Elgar Society contest ended with no winner, and no claimed solution is accepted.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "contest",
+     "icon": "book",
+     "caption": "ELGAR SOCIETY, 2007"
+    },
+    {
+     "t": "stamp",
+     "at": "winner",
+     "text": "NO WINNER"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "line": "What did Elgar write to her?",
+  "stamp": "UNSOLVED"
+ },
+ "description": "In 1897 Edward Elgar sent Dora Penny a note of 87 looping symbols. More than 125 years later nobody can read it.",
+ "tags": [
+  "#unexplained",
+  "#mystery",
+  "#cipher",
+  "#history"
+ ],
+ "facts": [
+  {
+   "claim": "Elgar sent the coded note to Dora Penny with a letter dated 14 July 1897",
+   "source": "https://en.wikipedia.org/wiki/Dorabella_Cipher"
+  },
+  {
+   "claim": "It has 87 characters on 3 lines made from about 24 symbols of 1-3 loops facing 8 directions",
+   "source": "https://en.wikipedia.org/wiki/Dorabella_Cipher"
+  },
+  {
+   "claim": "Dora Penny never decoded it; it became public about 40 years later in her 1937 memoir",
+   "source": "https://en.wikipedia.org/wiki/Dorabella_Cipher"
+  },
+  {
+   "claim": "The Elgar Society's 2007 competition produced no winner",
+   "source": "https://nautil.us/the-artist-of-the-unbreakable-code-234588"
+  },
+  {
+   "claim": "No proposed solution, including Sams 1970 and later claims, is accepted",
+   "source": "https://en.wikipedia.org/wiki/Dorabella_Cipher"
+  }
+ ],
+ "cta": "COMMENT YOUR THEORY",
+ "voice": "en-GB-RyanNeural",
+ "rate": "-4%",
+ "source": "claude",
+ "v2": true,
+ "factcheck": {
+  "ok": true,
+  "by": "claude + web research",
+  "checked_at": "2026-11-15"
+ }
+}

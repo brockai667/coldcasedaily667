@@ -38,6 +38,7 @@ Obsah nástenky a kariet teda **y 400–1480**, x 60–1020. Pečiatka na konci 
 ## 1. `lib/env_case.js` — prostredie (prefix ID `cf_`)
 ```js
 var env = PF.envCase({ scene: "desk", site: "mountains", props: ["tent", "footprints"], caseNo: "047", title: "DYATLOV PASS" });
+// v2 (15.11.): o.evidence = { icon, caption } -> namiesto malej fotky miesta velka fotka dokazu na harku (PF.cards.icon, ak existuje)
 env.kind === "case"; env.scenes === ["desk", "board", "site"]; env.scene0 === "desk";
 env.scene(name, t)          // prepnutie scény s prechodom (lampa stmavne 0.25 s pred t, kraftový hárok zhora prekryje, v t sa prepne,
                             // hárok odíde dole do t+0.4) — rovnaký princíp ako env_field.scene + PF.sceneSet("cf", ...)

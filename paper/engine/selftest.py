@@ -118,6 +118,10 @@ if unchecked:
 # 6b) pravidla rastu (case_rules.py): limit slov/beatov, hook bez datumu, headline, poradie tem, render 4-beat spisu (offline)
 import test_case_rules  # noqa: E402
 errors_rules = test_case_rules.run()
+import case_rules  # noqa: E402
+for f, S in case_dedup._specs(case_dedup.QDIR):          # v2 (15.11.): kazdy spis vo fronte musi mat overene fakty + dokaz + hak bez otazky
+    for p in case_rules.v2_problems(S):
+        errors_rules.append(f"v2 {f}: {p}")
 print(f"selftest (pravidla rastu): {len(errors_rules)} chyb")
 for e in errors_rules:
     print("  CHYBA:", e)

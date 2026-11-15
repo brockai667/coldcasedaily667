@@ -1,0 +1,137 @@
+{
+ "case": "102",
+ "slug": "copper-scroll",
+ "topic": "Copper Scroll",
+ "title": "The Copper Scroll",
+ "hook": "One Dead Sea Scroll is made of copper and lists 64 hiding places for treasure.",
+ "hook_style": "shock",
+ "headline": "The Dead Sea Scroll That Is a Treasure List",
+ "banner": [
+  "COPPER SCROLL.",
+  "64 HIDING PLACES."
+ ],
+ "site": "none",
+ "evidence": {
+  "icon": "scroll",
+  "caption": "3Q15, CAVE 3"
+ },
+ "place": "QUMRAN, CAVE 3",
+ "date": "FOUND 14 MAR 1952",
+ "folder": "COPPER SCROLL",
+ "mood_music": "tense",
+ "beats": [
+  {
+   "label": "THE CASE",
+   "line": "Archaeologists found it at the back of Cave 3 near Qumran in March 1952.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "found",
+     "icon": "scroll",
+     "caption": "COPPER, 2.4 M LONG"
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
+   "line": "The metal was too brittle to unroll, so a Manchester engineer sawed it into 23 strips.",
+   "shots": [
+    {
+     "t": "stamp",
+     "at": "brittle",
+     "text": "SEALED"
+    },
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "strips",
+     "big": "23",
+     "small": "STRIPS"
+    }
+   ]
+  },
+  {
+   "label": "CLUE 2",
+   "line": "One entry alone lists nine hundred talents of silver, roughly thirty tons.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "talents",
+     "big": "900",
+     "small": "TALENTS OF SILVER",
+     "string": true
+    },
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "tons",
+     "icon": "coin",
+     "caption": "ABOUT 30 TONS"
+    }
+   ]
+  },
+  {
+   "label": "THE TWIST",
+   "line": "In 1962 John Allegro dug at the listed sites and found nothing.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Allegro",
+     "icon": "chest",
+     "caption": "ALLEGRO DIG, 1962"
+    },
+    {
+     "t": "stamp",
+     "at": "nothing",
+     "text": "EMPTY"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "line": "Was the treasure real, or just a list?",
+  "stamp": "UNSOLVED"
+ },
+ "description": "The only Dead Sea Scroll made of metal lists 64 hiding places of gold and silver. Nobody has found any of it.",
+ "tags": [
+  "#unexplained",
+  "#mystery",
+  "#treasure",
+  "#history"
+ ],
+ "facts": [
+  {
+   "claim": "The Copper Scroll was found on 14 March 1952 at the back of Cave 3 near Qumran",
+   "source": "https://en.wikipedia.org/wiki/Copper_Scroll"
+  },
+  {
+   "claim": "It is made of copper with about 1% tin and was about 2.4 m long",
+   "source": "https://en.wikipedia.org/wiki/Copper_Scroll"
+  },
+  {
+   "claim": "Too brittle to unroll, it was cut into 23 strips by H. Wright Baker in Manchester in 1955-56",
+   "source": "https://www.historyhit.com/the-copper-scroll-decoding-historys-most-elusive-treasure-map/"
+  },
+  {
+   "claim": "It lists 64 hiding places; one entry is 900 talents, about 30 tons of silver",
+   "source": "https://en.wikipedia.org/wiki/Copper_Scroll"
+  },
+  {
+   "claim": "John Allegro led a 1962 expedition to the listed sites and found nothing",
+   "source": "https://en.wikipedia.org/wiki/Copper_Scroll"
+  }
+ ],
+ "cta": "COMMENT YOUR THEORY",
+ "voice": "en-GB-RyanNeural",
+ "rate": "-4%",
+ "source": "claude",
+ "v2": true,
+ "factcheck": {
+  "ok": true,
+  "by": "claude + web research",
+  "checked_at": "2026-11-15"
+ }
+}

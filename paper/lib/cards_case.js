@@ -189,6 +189,33 @@ PF.cards = (function () {
       L("M0 -88 L-92 -10 M0 -88 L-46 -10 M0 -88 L46 -10 M0 -88 L92 -10", K.orD, 3) +
       L("M-70 -10 L0 46 M-24 -10 L0 46 M24 -10 L0 46 M70 -10 L0 46", INK, 2.5) +
       man(0, 58, 0.38, K.bl); },
+    // ---- v2 (15.11.): predmety, kody, poklady
+    gear: function () {   // korodovane bronzove koliesko (Antikythera)
+      var d = "", n = 14, q = function (r, a) { a *= Math.PI / 180; return f1(r * Math.cos(a)) + " " + f1(r * Math.sin(a)); };
+      for (var k = 0; k < n; k++) { var a = k * 360 / n; d += (k ? " L" : "M") + q(70, a - 8) + " L" + q(92, a - 4.5) + " L" + q(92, a + 4.5) + " L" + q(70, a + 8); }
+      var holes = [45, 135, 225, 315].map(function (a) { var r = a * Math.PI / 180; return C(38 * Math.cos(r), 38 * Math.sin(r), 15, "#34413a"); }).join("");
+      return CUT(P(d + " Z", "#6f8a6a") + C(0, 0, 72, "#6f8a6a")) + RING(0, 0, 56, "#4f6650", 6) + holes + C(0, 0, 13, "#34413a") +
+        C(-30, -58, 7, "#9cb48f") + C(52, 20, 5, "#9cb48f") + C(-58, 26, 6, "#a8763f") + C(18, 62, 5, "#a8763f"); },
+    scroll: function () {   // stary zvitok / medeny plech s textom
+      var rows = [-34, -16, 2, 20, 38].map(function (y, i) { return R(-50, y, [92, 78, 96, 70, 60][i], 6, "#6b4029", 3); }).join("");
+      return CUT(R(-66, -60, 132, 120, "#d9a066") + R(-92, -70, 30, 140, "#a8642c", 14) + R(62, -70, 30, 140, "#a8642c", 14)) +
+        R(-86, -66, 8, 132, "#c98b4f", 4) + R(68, -66, 8, 132, "#c98b4f", 4) + rows + L("M-62 -50 L-40 -56", "#f2c98f", 4); },
+    cipher: function () {   // list papiera s riadkami neznamych znakov
+      var G6 = ["M-6 4 A6 6 0 0 1 6 4", "M-6 -4 A6 6 0 0 0 6 -4", "M-5 -6 V6", "M-6 0 H6", "M-6 6 L6 -6", "M-5 -6 L5 6 M5 -6 L-5 6", "M-6 4 A6 6 0 0 1 6 4 M0 -7 V-2"],
+        m = "";
+      for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++) {
+        var g = G6[(r * 5 + c * 3 + (r * c) % 4) % G6.length];
+        m += G(L(g, INK, 3.2), ' transform="translate(' + (-50 + c * 20) + " " + (-58 + r * 23) + ')"'); }
+      return CUT(P("M-74 -92 L72 -96 L78 92 L-70 96 Z", K.wh)) + R(-62, -82, 120, 2.5, K.rd, 0, ' opacity="0.7"') + m; },
+    chest: function () {   // truhlica s pokladom
+      return CUT(R(-84, -8, 168, 84, K.wd, 6) + P("M-84 -8 V-30 C-84 -78 84 -78 84 -30 V-8 Z", K.wdD)) +
+        R(-84, -14, 168, 10, K.br) + R(-54, -70, 12, 146, K.br) + R(42, -70, 12, 146, K.br) +
+        R(-14, -22, 28, 34, K.brD, 4) + C(0, -8, 5, INK) + R(-2, -6, 4, 10, INK) +
+        CUT(C(-30, -76, 13, K.yl) + C(-6, -84, 13, K.yl) + C(22, -78, 13, K.yl)) + RING(-6, -84, 8, K.ylD, 3); },
+    tablet: function () {   // kamenna doska s vytesanymi pismenami
+      return CUT(P("M-86 -74 L84 -80 L90 76 L-90 80 Z", "#9aa3ad")) + P("M-70 -58 L68 -62 L72 58 L-72 62 Z", "#b4bcc4") +
+        T(0, -12, "O U O S", 28, INK) + T(0, 26, "V A V V", 28, INK) + T(-52, 54, "D", 20, "#5d6670") + T(52, 54, "M", 20, "#5d6670") +
+        L("M-90 30 L-74 22 M86 -40 L72 -30", "#6f7883", 3); },
     bones: function () { var kn = function (f) { return R(-72, -9, 144, 18, f, 9) + C(-80, -13, 16, f) + C(-80, 13, 16, f) + C(80, -13, 16, f) + C(80, 13, 16, f); };
       var one = kn(K.moD) + G(kn(K.cr), ' transform="scale(0.9)"');
       return CUT(G(one, ' transform="rotate(45)"') + G(one, ' transform="rotate(-45)"')); }

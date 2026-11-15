@@ -1,0 +1,139 @@
+{
+ "case": "101",
+ "slug": "antikythera-mechanism",
+ "topic": "Antikythera Mechanism",
+ "title": "The Antikythera Mechanism",
+ "hook": "A lump of bronze from a Greek shipwreck was full of gears.",
+ "hook_style": "shock",
+ "headline": "The Shipwreck Lump That Was Full of Gears",
+ "banner": [
+  "2,000 YEARS OLD.",
+  "FULL OF GEARS."
+ ],
+ "site": "none",
+ "evidence": {
+  "icon": "gear",
+  "caption": "FRAGMENT A"
+ },
+ "place": "ANTIKYTHERA, GREECE",
+ "date": "WRECK C. 70-60 BC",
+ "folder": "ANTIKYTHERA",
+ "mood_music": "wonder",
+ "beats": [
+  {
+   "label": "THE CASE",
+   "line": "Divers found the wreck in 1900, but nobody spotted the gears until 1902.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "found",
+     "icon": "ship",
+     "caption": "WRECK, 45 M DEEP"
+    },
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "spotted",
+     "big": "1902",
+     "small": "GEAR SPOTTED",
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
+   "line": "Scans later revealed thirty gears with teeth barely 1.6 millimetres apart.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "millimetres",
+     "big": "1.6 MM",
+     "small": "BETWEEN TEETH",
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "CLUE 2",
+   "line": "It tracked the Sun and Moon and predicted eclipses on its dials.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "eclipses",
+     "icon": "moon",
+     "caption": "ECLIPSE DIAL"
+    },
+    {
+     "t": "stamp",
+     "at": "dials",
+     "text": "EVIDENCE"
+    }
+   ]
+  },
+  {
+   "label": "THE TWIST",
+   "line": "Nobody knows who built it, and its planet gears are lost.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "note",
+     "at": "built",
+     "lines": [
+      "MAKER: UNKNOWN"
+     ]
+    },
+    {
+     "t": "stamp",
+     "at": "lost",
+     "text": "MISSING"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "line": "Who could build this 2,000 years ago?",
+  "stamp": "UNSOLVED"
+ },
+ "description": "A corroded bronze lump from a Greek shipwreck turned out to be a geared machine that tracked the Sun, the Moon and eclipses.",
+ "tags": [
+  "#unexplained",
+  "#mystery",
+  "#archaeology",
+  "#history"
+ ],
+ "facts": [
+  {
+   "claim": "Sponge divers found the Antikythera wreck in 1900 at about 45 m depth",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+  },
+  {
+   "claim": "Valerios Stais noticed a gear wheel in a lump of rock in May 1902",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+  },
+  {
+   "claim": "2005 CT scans showed about 30 surviving bronze gears with triangular teeth of about 1.6 mm pitch",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+  },
+  {
+   "claim": "It tracked the Sun and Moon, showed Moon phases and predicted eclipses via the Saros cycle",
+   "source": "https://the-past.com/news/ancient-greek-calculator-reconstructed/"
+  },
+  {
+   "claim": "The wreck dates to about 70-60 BC and the maker is unknown; planetary gearing does not survive",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+  }
+ ],
+ "cta": "COMMENT YOUR THEORY",
+ "voice": "en-GB-RyanNeural",
+ "rate": "-4%",
+ "source": "claude",
+ "v2": true,
+ "factcheck": {
+  "ok": true,
+  "by": "claude + web research",
+  "checked_at": "2026-11-15"
+ }
+}

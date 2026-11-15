@@ -97,6 +97,7 @@ PF.envCase = function (o) {
   var tfs = Math.max(30, Math.min(TL.length > 1 ? 50 : 76, Math.floor(520 / (0.6 * Math.max(5, TL[0].length, (TL[1] || "").length)))));
   var titleM = TL.map(function (s, i) { return tx(540, TL.length > 1 ? 630 + tfs * (0.9 + i) : 686 + tfs * 0.36, s, serif(tfs, null, { "text-anchor": "middle" })); }).join("");
   var coverP = poly([[FX0, FY0 + 10], [FX0 + FW - 8, FY0 + 10], [FX0 + FW - 8, FY0 + FH], [FX0, FY0 + FH]]);
+  var EV = o.evidence && o.evidence.icon && PF.cards && PF.cards.icon ? o.evidence : null;   // v2: velka fotka dokazu namiesto fotky miesta
   var MINI = {   // mala fotka na harku (box 166 x 160)
     mountains: pa(poly([[0, 160], [48, 74], [76, 112], [112, 52], [166, 160]]), "#3b4a6b") + pa(poly([[48, 74], [38, 94], [60, 90]]) + poly([[112, 52], [98, 78], [128, 74]]), "#eef2f7") +
       re(0, 134, 166, 26, "#dfe6ee") + pa(poly([[66, 142], [84, 118], [102, 142]]), "#e0742c") + ci(136, 30, 11, "#f3e9c8"),
@@ -110,8 +111,11 @@ PF.envCase = function (o) {
     [0.92, 0.86, 0.97, 0.5].map(function (w, i) { return re(248, 962 + i * 30, 584 * w, 10, "#c9bda3"); }).join("") +
     g({ transform: rot(-8, 410, 1214), opacity: 0.8 }, re(270, 1172, 282, 80, "none", { stroke: "#c9382d", "stroke-width": 6, rx: 6 }) +
       tx(411, 1227, "CLASSIFIED", mono(40, "#c9382d", { "text-anchor": "middle" }))) + tx(252, 1352, "FILED BY: ________", mono(24, "#7a6a55")) +
-    g({ transform: rot(6, 712, 1186), filter: "url(#cf_sh)" }, re(620, 1070, 190, 226, "#fbf7ee") + re(632, 1082, 166, 160, "#17203a") +
-      g({ transform: "translate(632 1082)" }, MINI[SITE]) + re(632, 1082, 166, 160, "none", { stroke: "#0d1224", "stroke-width": 2 })) + clip(704, 1064, -6));
+    (EV ? g({ transform: rot(4, 630, 1110), filter: "url(#cf_sh)" }, re(470, 922, 320, 372, "#fbf7ee") + re(486, 938, 288, 278, "#e9dfc6") +   // v2: hlavny dokaz (o.evidence), mimo lupy vpravo dole
+        g({ transform: "translate(630 1077) scale(1.22)" }, PF.cards.icon(EV.icon)) + re(486, 938, 288, 278, "none", { stroke: "#b9ab8c", "stroke-width": 2 }) +
+        (EV.caption ? tx(630, 1266, EV.caption, mono(Math.min(30, Math.floor(280 / (0.64 * EV.caption.length))), "#3a2d26", { "text-anchor": "middle" })) : "")) + clip(630, 912, -4)
+      : g({ transform: rot(6, 712, 1186), filter: "url(#cf_sh)" }, re(620, 1070, 190, 226, "#fbf7ee") + re(632, 1082, 166, 160, "#17203a") +
+        g({ transform: "translate(632 1082)" }, MINI[SITE]) + re(632, 1082, 166, 160, "none", { stroke: "#0d1224", "stroke-width": 2 })) + clip(704, 1064, -6)));
   var cvOut = g({ id: "cf_cvOut" }, pa(coverP, "#c9a677") + re(FX0 + 16, FY0 + 26, FW - 40, FH - 42, "none", { stroke: "#a8875a", "stroke-width": 3, opacity: 0.55, rx: 6 }) +
     re(FX0 + 36, FY0 + 10, 3, FH - 10, "#a8875a", { opacity: 0.6 }) +
     g({ transform: rot(-1.5, 540, 660) }, re(250, 560, 580, 200, "#f6edd9", { filter: "url(#cf_sh)" }) + re(236, 548, 92, 30, "#efe4c4", { opacity: 0.75, transform: rot(-28, 282, 563) }) +

@@ -6,6 +6,19 @@ nočná dioráma miesta činu. Spis = jeden JSON v `case/specs/<slug>.json`:
 (hlas, titulky, zvuk) → `--render` → `out/<slug>.mp4`. Kontrakt knižníc: `case/CONTRACT.md`. Vzor, ktorý používa každý
 záber: `case/specs/_test_case.json` (fiktívny prípad).
 
+## v2 (od 15. 11. 2026) – platí pred všetkým nižšie
+Postup a dôvody: `case/V2.md`. Selftest (`case_rules.v2_problems`) pustí do renderu len spis, ktorý toto spĺňa:
+- **Hák = oznamovacia veta s predmetom**, nie otázka („A lump of bronze from a Greek shipwreck was full of gears.“).
+  Žiadny dátum na začiatku háku ani prvého beatu – dátum ide na hárok (`date`) a na kartu.
+- **`evidence: {"icon", "caption"}`** = hlavný predmet, nakreslený veľký na hárku od prvého snímku (kamera naň najede).
+  Nové ikony: `gear`, `scroll`, `cipher`, `chest`, `tablet`. Tú istú ikonu nedávaj znova na nástenku.
+- **≥ 3 fakty** v `facts` (tvrdenie ≥ 4 slová + `http` zdroj), overené pred písaním (Wikipedia + ďalší zdroj).
+  Mýty, ktoré koluje internet, nepíš (napr. Antikythera „3 500 znakov“, Piri Reis „Antarktída bez ľadu“ ako fakt).
+- **Témy:** predmet, kód, poklad, mapa. Nie séria zmiznutí („Who vanished…?“ mal najhorší odchod v 4.–9. s).
+- **`site`**: len ak dioráma naozaj sedí (more pri vraku, hory pri výprave), inak `"none"` (žiadna scéna site).
+- **Dĺžka:** 4 beaty, 60–80 slov spolu (~25–32 s), max 5 kariet na video. Prvá karta 1. beatu príde hneď po prechode.
+- `source: "claude"`, `v2: true`; Groq spisy sú odložené v `case/queue_groq_parked/`.
+
 ## Formát jedného spisu
 ```json
 {

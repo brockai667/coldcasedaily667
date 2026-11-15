@@ -75,7 +75,9 @@ def main():
     name = None
     if got is None:
         if "--groq" not in sys.argv:
-            raise SystemExit("Fronta case/queue je prazdna. Doplnit spisy (Claude) alebo spustit s --groq.")
+            print("Fronta case/queue je prazdna -> dnes ziadne video (v2: radsej nic nez neovereny spis). "
+                  "Doplnit davku podla case/V2.md alebo spustit s --groq.")
+            return                                    # v2 (15.11.): prazdna fronta nezhodi beh, publikovanie nic nenajde
         import refill_case  # noqa: E402  (nacita sa az tu, aby prikaz bez --groq nepotreboval kluc)
         S = refill_case.write_spec(args[0] if args else refill_case.next_topic())
         if case_dedup.is_dup(case_dedup.spec_keys(S), case_dedup.published_keys()):
