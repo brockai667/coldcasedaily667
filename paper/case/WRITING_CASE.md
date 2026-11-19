@@ -6,6 +6,10 @@ nočná dioráma miesta činu. Spis = jeden JSON v `case/specs/<slug>.json`:
 (hlas, titulky, zvuk) → `--render` → `out/<slug>.mp4`. Kontrakt knižníc: `case/CONTRACT.md`. Vzor, ktorý používa každý
 záber: `case/specs/_test_case.json` (fiktívny prípad).
 
+## v3 (od 19. 11. 2026) – platí pred v2 aj všetkým nižšie
+Detektív + skutočné fotky z Commons + príbeh v jasnom oblúku, titulky po frázach, rýchlejšie tempo. Všetko v `case/V3.md`,
+vzor `case/queue/101-antikythera-mechanism.json`. Spis vo fronte bez `"v3": true` selftest nepustí.
+
 ## v2 (od 15. 11. 2026) – platí pred všetkým nižšie
 Postup a dôvody: `case/V2.md`. Selftest (`case_rules.v2_problems`) pustí do renderu len spis, ktorý toto spĺňa:
 - **Hák = oznamovacia veta s predmetom**, nie otázka („A lump of bronze from a Greek shipwreck was full of gears.“).

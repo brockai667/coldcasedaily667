@@ -1,0 +1,56 @@
+{
+ "fragment-a.jpg": {
+  "title": "Antikythera Fragment A (Front).webp",
+  "artist": "Logg Tandy",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_A_(Front).webp"
+ },
+ "gear-layers.jpg": {
+  "title": "The Antikythera Mechanism (3471987204).jpg",
+  "artist": "Tilemahos Efthimiadis",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Antikythera_Mechanism_(3471987204).jpg"
+ },
+ "statue-youth.jpg": {
+  "title": "Ancient Greece Bronze Statue of a Youth, from Antikythera Shipwreck, c. 340-330 BC.jpg",
+  "artist": "Gary Todd from Xinzheng, China",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ancient_Greece_Bronze_Statue_of_a_Youth,_from_Antikythera_Shipwreck,_c._340-330_BC.jpg"
+ },
+ "dial-recon.jpg": {
+  "title": "41598 2021 84310 Fig1 HTML.png",
+  "artist": "Freeth, T., Higgon, D., Dacanalis, A. et al.",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:41598_2021_84310_Fig1_HTML.png"
+ },
+ "gears-recon.jpg": {
+  "title": "41598 2021 84310 Fig6 HTML.jpg",
+  "artist": "Freeth, T., Higgon, D., Dacanalis, A. et al.",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:41598_2021_84310_Fig6_HTML.jpg"
+ },
+ "xray-gears.jpg": {
+  "title": "41598 2021 84310 Fig4 HTML.jpg",
+  "artist": "Freeth, T., Higgon, D., Dacanalis, A. et al.",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:41598_2021_84310_Fig4_HTML.jpg"
+ },
+ "eclipse.jpg": {
+  "title": "April 8 2024 Solar Eclipse Totality.jpg",
+  "artist": "Lambda",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:April_8_2024_Solar_Eclipse_Totality.jpg"
+ },
+ "astro-clock.jpg": {
+  "title": "Czech-2013-Prague-Astronomical clock face.jpg",
+  "artist": "Godot13",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Czech-2013-Prague-Astronomical_clock_face.jpg"
+ },
+ "archimedes.jpg": {
+  "title": "Domenico-Fetti Archimedes 1620.jpg",
+  "artist": "Domenico Fetti",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg"
+ }
+}

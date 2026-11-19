@@ -5,6 +5,8 @@
   - "headline" = zvedavy titulok pre YouTube/TikTok (title ostava nazov pripadu pre dedup, popis a tagy)
   - poradie tem: menej zname + nebo/hory najprv, top-20 najznamejsich az nakoniec
 Pouziva refill_case.write_spec (enforce) a compose_case (headline -> nazov videa); testy: engine/test_case_rules.py."""
+import json
+import os
 import re
 
 TARGET_BEATS = 4
@@ -194,4 +196,65 @@ def v2_problems(S):
     w = spoken_words(S)
     if w > SOFT_WORDS:
         out.append(f"{w} words (max {SOFT_WORDS})")
+    return out + v3_problems(S)
+
+
+PHOTO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "case", "photos")
+V3_MAX_CARDS, V3_LINE_WORDS = 5, 18
+
+
+def _free(lic):
+    u = lic.upper().replace("-", " ")
+    return u.startswith(("CC0", "PD", "PUBLIC DOMAIN", "CC BY")) and not ({"NC", "ND"} & set(u.split()))
+
+
+def _norm(w):
+    return re.sub(r"[^a-z0-9]", "", str(w or "").lower())
+
+
+def _has_word(line, at):
+    ws, a = [_norm(x) for x in str(line or "").split()], _norm(at)
+    return bool(a) and (a in ws or any(ws[i] + ws[i + 1] == a for i in range(len(ws) - 1)))
+
+
+def v3_problems(S, photo_dir=None):
+    """v3 (19. 11., Damian schvalil Antikytheru): detektiv + skutocne fotky + jasny pribeh. Kazdy spis vo fronte musi byt v3:
+    fotky existuju a maju volnu licenciu v credits.json, max 5 kariet, prva karta 1. beatu na prvom slove, kotvy su slova z vety"""
+    if not S.get("v3"):
+        return ["not v3 (since 19. 11. every queued case is v3: detective + real photos, see case/V3.md)"]
+    out, d = [], os.path.join(photo_dir or PHOTO_DIR, str(S.get("slug") or ""))
+    try:
+        cred = json.load(open(os.path.join(d, "credits.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        cred = {}
+
+    def photo_ok(name, where):
+        if not os.path.isfile(os.path.join(d, str(name))):
+            out.append(f"{where}: photo {name} missing in case/photos/{S.get('slug')}/")
+        elif not _free(str((cred.get(name) or {}).get("license") or "")):
+            out.append(f"{where}: photo {name} has no free license in credits.json (CC0/PD/CC BY/CC BY-SA)")
+
+    ev = S.get("evidence") or {}
+    if not ev.get("photo"):
+        out.append("evidence has no photo (v3: the detective holds a real photo of the object)")
+    else:
+        photo_ok(ev["photo"], "evidence")
+    beats = [b for b in (S.get("beats") or []) if isinstance(b, dict)]
+    cards = 0
+    for bi, b in enumerate(beats):
+        line, shots = b.get("line") or "", [s for s in (b.get("shots") or []) if isinstance(s, dict)]
+        if len(line.split()) > V3_LINE_WORDS:
+            out.append(f"beat {bi + 1}: {len(line.split())} words (v3 max {V3_LINE_WORDS}: one idea per line)")
+        for s in shots:
+            if s.get("at") and not _has_word(line, s["at"]):
+                out.append(f"beat {bi + 1}: anchor '{s['at']}' is not a word of the line")
+            if s.get("t") == "card":
+                cards += 1
+                if s.get("photo"):
+                    photo_ok(s["photo"], f"beat {bi + 1}")
+        first = next((s for s in shots if s.get("t") == "card"), None)
+        if bi == 0 and not (first and _norm(first.get("at")) == _norm((line.split() or [""])[0])):
+            out.append("beat 1: first card must sit on the first word (the file is never empty after the hook)")
+    if cards > V3_MAX_CARDS:
+        out.append(f"{cards} cards (v3 max {V3_MAX_CARDS})")
     return out

@@ -252,6 +252,21 @@ PF.cards = (function () {
   var BODY = {
     photo: function (o, W, H, q, rr) {   // polaroid: biely ram, nocna "fotka" s ikonou, popis pisacim strojom
       var S = 412, x0 = -206, y0 = -246, gy = y0 + S * 0.8, cap = String(o.caption || "").toUpperCase().slice(0, 22), fs = fit(cap.length, 40, 430), st = "";
+      if (o.img) {                       // v3: skutocna fotka dokazu (data URI) + volitelny cerveny kruh o.mark [x, y, r] v 0..1 + drobny kredit
+        var mk = null, mm = "", cr = String(o.credit || "").slice(0, 46);
+        if (o.mark && o.mark.length >= 2) {
+          var mx = x0 + S * Math.max(0.1, Math.min(0.9, +o.mark[0])), my = y0 + S * Math.max(0.1, Math.min(0.9, +o.mark[1])), mr = S * Math.max(0.06, Math.min(0.3, +(o.mark[2] || 0.14)));
+          mm = '<g id="' + q + '_mk">' + L("M" + f1(mx - mr * 1.08) + " " + f1(my - mr * 0.1) + " C" + f1(mx - mr * 1.1) + " " + f1(my - mr * 1.05) + " " + f1(mx + mr * 1.12) + " " + f1(my - mr * 1.06) + " " + f1(mx + mr * 1.06) + " " + f1(my + mr * 0.05) +
+            " C" + f1(mx + mr * 1.0) + " " + f1(my + mr * 1.08) + " " + f1(mx - mr * 1.12) + " " + f1(my + mr * 1.02) + " " + f1(mx - mr * 0.98) + " " + f1(my - mr * 0.32), K.rd, 7, ' stroke-linecap="round" opacity="0.92"') + "</g>";
+          mk = [q + "_mk", mx, my];
+        }
+        return { m: R(-W / 2, -H / 2, W, H, K.wh, 3) + '<g clip-path="url(#cd_clipPh)">' + R(x0, y0, S, S, "#1a1410") +
+            '<image href="' + o.img + '" x="' + x0 + '" y="' + y0 + '" width="' + S + '" height="' + S + '" preserveAspectRatio="xMidYMid slice"/>' +
+            R(x0, y0, S, S, "url(#cd_gVig)", 0, ' opacity="0.6"') + P("M-206 -246 H-30 L-206 -70 Z", "#ffffff", ' opacity="0.08"') + "</g>" +
+            R(x0, y0, S, S, "none", 0, ' stroke="#000" stroke-opacity="0.25" stroke-width="2"') +
+            (cr ? T(x0 + S, y0 + S + 15, ESC(cr), 11, "#8d847b", TW, "end") : "") + mm +
+            TXT(q + "_t0", -tw(cap.length, fs) / 2, 223 + fs * 0.3, fs, INK), typed: [[q + "_t0", cap]], mk: mk };
+      }
       for (var i = 0; i < 22; i++) { var sx = x0 + 8 + rr() * (S - 16), sy = y0 + 8 + rr() * S * 0.6;
         if (Math.abs(sx) > 130 || sy < y0 + 70) st += C(sx, sy, 0.9 + rr() * 2, "#fff6d6", ' opacity="' + f1(0.45 + rr() * 0.55) + '"'); }
       return { m: R(-W / 2, -H / 2, W, H, K.wh, 3) + '<g clip-path="url(#cd_clipPh)">' + R(x0, y0, S, S, "url(#cd_gNight)") + st + C(0, y0 + S * 0.48, 205, "url(#cd_gGlow)") +
@@ -393,6 +408,7 @@ PF.cards = (function () {
     PF.X(id, { s: z * 1.035 }, t + 0.12, 0.05, "power2.out"); PF.X(id, { s: z }, t + 0.17, 0.16, "power2.inOut");   // drobny odraz
     STAMPS.push({ id: id, on: true, S0: S0 }); return id;
   }
+  function stampsOff(t) { STAMPS.forEach(function (s) { stampOff(s.id, t); }); }   // v3: pred 5. kartou a pred verdiktom
   function stampOff(id, t) { STAMPS.forEach(function (s) { if (s.id === id && s.on) { s.on = false; PF.O("#" + id, 0.92, 0, t, 0.25); PF.X(id, s.S0, t + 0.26, 0); } }); }
 
   // ---------- pisaci stroj: znak po znaku cez tl.set textContent, blikajuci blokovy kurzor, na konci zmizne; vracia cas konca
@@ -429,6 +445,6 @@ PF.cards = (function () {
     MAGS.forEach(function (m) { if (m.t0 <= t && m.t1 > t) PF.O("#" + m.id, 1, 0, t, 0.15); });
     PF.S("#cd_flash", { opacity: 0 }, t);
   }
-  return { make: make, string: string, stringsOff: stringsOff, stamp: stamp, stampOff: stampOff, typewrite: typewrite, magnify: magnify, flash: flash,
+  return { make: make, string: string, stringsOff: stringsOff, stamp: stamp, stampOff: stampOff, stampsOff: stampsOff, typewrite: typewrite, magnify: magnify, flash: flash,
     clear: clear, icon: icon, icons: Object.keys(ICONS), SIZE: SIZE };
 })();

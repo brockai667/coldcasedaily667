@@ -45,10 +45,13 @@ ICONS = set(("tent mountain footprints snowflake thermometer radiation avalanche
            ).split())
 LIM = {"banner": 18, "label": 14, "caption": 22, "big": 8, "small": 18, "note": 20, "stamp": 12, "sheet": 24, "cta": 24, "folder": 22, "doc": 16}
 MAX_CARDS, MAX_SHOTS, MAX_BEATS = 5, 4, 7
-GAP, TAIL = 0.15, 1.6   # v2 (15.11.): pauza medzi vetami 0.55 -> 0.15 (polovica divakov odchadzala v 4.-9. s)
+GAP, TAIL = 0.15, 1.6
+TAIL_V3, RATE_V3 = 1.15, "+8%"   # v3 (19. 11., Damian: "zrychlit zaciatok, koniec aj stred")   # v2 (15.11.): pauza medzi vetami 0.55 -> 0.15 (polovica divakov odchadzala v 4.-9. s)
 CHROME_SFX = dict(compose.CHROME_SFX, file=("tick.wav", 0.9))   # zvuk nadpisu beatu v chrome file (compose.py sa nemeni)
 KIT = {"chrome": "file", "trans": "page", "pres": "full", "cam": "calm"}
-LIBS = ["core.js", "fx.js", "env_case.js", "cards_case.js"]
+LIBS = ["core.js", "fx.js", "env_case.js", "cards_case.js", "detective.js"]
+PHOTOS = os.path.join(FACTORY, "case", "photos")   # v3 (19.11.): skutocne fotky dokazov case/photos/<slug>/<subor> + credits.json
+FREE_LIC = ("CC0", "PD", "PUBLIC DOMAIN")          # tieto netreba uvadzat v popise (ostatne CC BY ano, licencia to vyzaduje)
 # kolko s zaber drzi nastenku: dalsi zaber pocka a pred prepnutim sceny sa stihne dokoncit
 BUSY = {"card": 0.55, "string": 1.0, "redact": 1.05, "stamp": 0.3, "focus": 1.45, "magnify": 1.0, "flash": 0.35, "site": 0.5}
 STAMP_ROT = (-8, 7, -5, 9, -11, 6)
@@ -169,6 +172,43 @@ class CaseComposer(compose.Composer):
                 sh["_pos"] = min(shots[j - 1]["_pos"] + 1, n - 1)
             sh["_at"] = self.word(k, line, sh["_pos"])
 
+    # ---------- v3: skutocne fotky (case/photos/<slug>/), data URI do SVG, kredit z credits.json
+    def photo(self, name, where):
+        """(data URI, kratky kredit na karte) alebo None (+ varovanie); pouzite CC BY fotky si pamata pre popis"""
+        import base64
+        if not hasattr(self, "_ph"):
+            self._ph, self.credits = {}, []
+            try:
+                with open(os.path.join(PHOTOS, self.S["slug"], "credits.json"), encoding="utf-8") as f:
+                    self._cred = json.load(f)
+            except (OSError, ValueError):
+                self._cred = {}
+        name = os.path.basename(str(name))
+        if name in self._ph:
+            return self._ph[name]
+        p = os.path.join(PHOTOS, self.S["slug"], name)
+        ext = os.path.splitext(name)[1].lower()
+        mime = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}.get(ext)
+        c = self._cred.get(name) if isinstance(self._cred.get(name), dict) else None
+        if not (mime and os.path.isfile(p)):
+            self.warn.append(f"{where}: fotka {name} nie je v case/photos/{self.S['slug']}/ -> kreslena ikona")
+            self._ph[name] = None
+            return None
+        if not c or not c.get("license"):
+            self.warn.append(f"{where}: fotka {name} nema licenciu v credits.json -> kreslena ikona (bez licencie nic nepouzijeme)")
+            self._ph[name] = None
+            return None
+        with open(p, "rb") as f:
+            uri = f"data:{mime};base64," + base64.b64encode(f.read()).decode("ascii")
+        lic = str(c["license"]).upper()
+        free = any(lic.startswith(x) for x in FREE_LIC)
+        artist = re.sub(r"\s+", " ", str(c.get("artist") or "unknown")).strip()
+        short = "" if free else txt(f"{artist[:30]} / {c['license']}")
+        if not free and not any(x["file"] == name for x in self.credits):
+            self.credits.append({"file": name, "artist": artist, "license": c["license"], "page": c.get("page", "")})
+        self._ph[name] = (uri, short)
+        return self._ph[name]
+
     # ---------- validacia a doplnenie spec
     def card_ok(self, k, sc, sh):
         W = self.warn.append
@@ -182,7 +222,15 @@ class CaseComposer(compose.Composer):
             return None
         w = f"{k} {kind}"
         o = {"t": "card", "kind": kind, "at": sh.get("at"), "string": sh.get("string") in (True, 1, "true", "yes")}
-        if kind == "photo":
+        if kind == "photo" and sh.get("photo") and self.photo(sh["photo"], w):
+            o["img"], o["credit"] = self.photo(sh["photo"], w)
+            o["caption"] = self.cut(w, up(sh.get("caption")), LIM["caption"])
+            m = sh.get("mark")
+            if isinstance(m, (list, tuple)) and len(m) >= 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in m[:3]):
+                o["mark"] = [num(m[0], 0.5, 0.1, 0.9), num(m[1], 0.5, 0.1, 0.9), num(m[2] if len(m) > 2 else 0.14, 0.14, 0.06, 0.3)]
+            elif m:
+                W(f"{w}: mark = [x, y, r] v 0..1 -> bez kruhu")
+        elif kind == "photo":
             ic = str(sh.get("icon") or "").lower()
             if ic not in ICONS:
                 W(f"{k}: neznama ikona '{sh.get('icon')}' -> question")
@@ -300,9 +348,12 @@ class CaseComposer(compose.Composer):
         S["props"] = list(dict.fromkeys(p for p in props if p in SITES[site][0]))
         ev = S.get("evidence") if isinstance(S.get("evidence"), dict) else {}   # v2: hlavny dokaz, nakresleny na harku od prveho snimku
         ic = str(ev.get("icon") or "").lower()
-        if ev and ic not in ICONS:
+        evp = self.photo(ev["photo"], "evidence") if ev.get("photo") else None   # v3: skutocna fotka na obale fascikla
+        if ev and not evp and ic not in ICONS:
             W(f"evidence: neznama ikona '{ev.get('icon')}' -> bez dokazu (fotka miesta)")
-        S["evidence"] = {"icon": ic, "caption": self.cut("evidence", up(ev.get("caption")), LIM["caption"])} if ic in ICONS else None
+        cap = self.cut("evidence", up(ev.get("caption")), LIM["caption"])
+        S["evidence"] = {"img": evp[0], "caption": cap} if evp else {"icon": ic, "caption": cap} if ic in ICONS else None
+        S["_v3"] = bool(evp) or S.get("detective") in (True, 1, "true", "yes")   # v3 = detektiv + vnutro spisu
         S["place"] = self.cut("place", up(S.get("place")), LIM["sheet"])
         S["date"] = self.cut("date", up(S.get("date")), LIM["sheet"])
         S["folder"] = self.cut("folder", up(S.get("folder") or S["topic"]), LIM["folder"])
@@ -447,8 +498,10 @@ class CaseComposer(compose.Composer):
                 n = sh["ci"] + 1
                 c, cid = f"C{n}", f"cd{n}"
                 o = {"id": cid, "kind": sh["kind"]}
-                o.update({x: sh[x] for x in ("icon", "caption", "big", "small", "lines", "redact", "title", "map", "place") if x in sh})
+                o.update({x: sh[x] for x in ("icon", "caption", "big", "small", "lines", "redact", "title", "map", "place", "img", "mark", "credit") if x in sh})
                 E(f"var {c} = PF.cards.make({js(o)[:-1]}, slot: env.slot({sh['ci']}) }});")
+                if sh["ci"] == 4:                         # 5. karta ide do stredu navrch: skorsie peciatky by lezali cez nu
+                    E(f"PF.cards.stampsOff({v});")
                 E(f"{c}.pin({v}); BOARD.push({c}.id || {js(cid)});")
                 self.fx("paper.wav", sfx, 0, 0.55)
                 self.fx("pinpush.wav", sfx, 0.42, 0.8)
@@ -514,7 +567,7 @@ class CaseComposer(compose.Composer):
         E(f"// AUTO z compose_case.py: {S['title']}  (spis #{S['case']}, site {S['site']}, kit file/page/full/calm)")
         E('var at = PF.at, s0 = function (k) { return PF.seg(k)[0]; }, TT = PF.VO.total;')
         E("var env = PF.envCase(" + js({"scene": "desk", "site": S["site"], "props": S["props"], "caseNo": S["case"], "title": S["folder"], "stamp": S.get("stamp") or "TOP SECRET",
-                                       "evidence": S["evidence"]}) + ");")
+                                       "evidence": S["evidence"], "inside": "file" if S["_v3"] else None}) + ");")
         E('if (!document.getElementById("du0")) PF.fx.dust(16, 314, "#ffe2b0");   // prach vo svetle lampy (ak ho nespravilo prostredie)')
         E("var BOARD = [];   // prvky nastenky (karty, snurky, peciatky): pri odchode zo sceny board sa skryju, pri navrate ukazu")
         E('function boardVis(on, t) { BOARD.forEach(function (id) { if (id && document.getElementById(id)) PF.S("#" + id, { opacity: on ? 1 : 0 }, t); }); }')
@@ -525,17 +578,24 @@ class CaseComposer(compose.Composer):
 
         # ---------- HOOK
         E("\n// ===== HOOK: stol, fascikel sa otvori, pisaci stroj (prvy snimok = posledny)")
-        if S["evidence"]:                                 # v2: najazd na dokaz (velka fotka na harku)
+        if S["_v3"]:                                      # v3: detektiv povie hak pri zatvorenom spise s fotkou dokazu, potom spis otvori
+            E('PF.CAM(1.08, 700, 1010, 0, T.b1 - 0.05, "sine.inOut");   // pomaly najazd na fotku dokazu')
+            E('PF.det.idle(0, T.b1 - 0.75); PF.det.talk("hook");')
+            E("PF.det.open(T.b1 - 0.7); env.folder(true, T.b1 - 0.62);   // detektiv otvori spis")
+            E("PF.det.hide(T.b1 - 0.4, 0.4);")
+            self.fx("paper.wav", "b1", -0.62, 0.6)
+        elif S["evidence"]:                               # v2: najazd na dokaz (velka fotka na harku)
             E('PF.CAM(1.18, 590, 1020, 0, T.b1 - 0.05, "sine.inOut");   // pomaly najazd na dokaz')
         else:
             E('PF.CAM(1.07, 540, 940, 0, T.b1 - 0.05, "sine.inOut");   // pomaly najazd')
-        E("env.folder(true, 0.35);")
-        E(f'env.sheet({js([x for x in (S["date"], S["place"], "STATUS: OPEN") if x])}, 0.7);')
-        tt = 0.7                                          # kliky pisacieho stroja k harku (22 zn/s, medzera 0.18 s medzi riadkami)
-        for ln in [x for x in (S["date"], S["place"], "STATUS: OPEN") if x]:
-            for i in range(-(-len(ln) // 3)):
-                self.fx("typekey.wav", "t:0", round(tt + i * 3 / 22, 3), 0.45)
-            tt += len(ln) / 22 + 0.18
+        if not S["_v3"]:
+            E("env.folder(true, 0.35);")
+            E(f'env.sheet({js([x for x in (S["date"], S["place"], "STATUS: OPEN") if x])}, 0.7);')
+            tt = 0.7                                      # kliky pisacieho stroja k harku (22 zn/s, medzera 0.18 s medzi riadkami)
+            for ln in [x for x in (S["date"], S["place"], "STATUS: OPEN") if x]:
+                for i in range(-(-len(ln) // 3)):
+                    self.fx("typekey.wav", "t:0", round(tt + i * 3 / 22, 3), 0.45)
+                tt += len(ln) / 22 + 0.18
         E('PF.O("#hook", 1, 0, T.b1 - 0.15, 0.2);')
 
         # ---------- BEATY
@@ -575,7 +635,12 @@ class CaseComposer(compose.Composer):
         E(f"T.e1 = Math.max({a2}, T.end + 0.2);")
         E('PF.DAY("VERDICT", T.end);')
         self.fx("tick.wav", "end", 0.02, 0.9)
-        E(f'PF.cards.stamp({js(end["stamp"])}, 540, 1000, T.e1, {{ size: 1.7, rot: -12 }});   // verdikt')
+        if S["_v3"]:                                      # v3: detektiv sa vrati a polozi otazku; peciatka vyssie, mimo neho
+            E('PF.det.show(T.end - 0.25, 0.45); PF.det.talk("end"); PF.det.idle(T.end + 0.3, T.tot);')
+            self.fx("paper.wav", "end", -0.25, 0.4)
+            E(f'PF.cards.stampsOff(T.e1 - 0.1); PF.cards.stamp({js(end["stamp"])}, 620, 840, T.e1, {{ size: 1.3, rot: -12 }});   // verdikt sam')
+        else:
+            E(f'PF.cards.stamp({js(end["stamp"])}, 540, 1000, T.e1, {{ size: 1.7, rot: -12 }});   // verdikt')
         self.fx("stampslam.wav", s2, 0, 0.9)
         self.fx("reveal_tone.wav", "end", 0, 0.5)
 
@@ -583,16 +648,17 @@ class CaseComposer(compose.Composer):
         wl = words(end["line"])
         last, lastn = wl[-1], wl.count(wl[-1]) - 1
         E("\n// ===== SLUCKA: spat na stol, fascikel sa zatvori (snimok T.tot = snimok 0)")
-        E(f'var tc = Math.min(at("end", "{last}", {lastn}, "e") + 0.9, T.tot - 1.3);')
+        E(f'var tc = Math.min(at("end", "{last}", {lastn}, "e") + 0.9, T.tot - {0.95 if S["_v3"] else 1.3});')
         if S["cta"]:
             E(f'PF.CTA({js(S["cta"])}, T.end + 0.6, tc - 0.05);')
         E('PF.O("#day", 1, 0, tc, 0.3);')
-        E("PF.DRIFTTO(1.06, 540, 1000, T.end, Math.max(0.5, tc - T.end));   // verdikt: pomaly najazd na peciatku")
+        E(f"PF.DRIFTTO(1.06, {'620, 840' if S['_v3'] else '540, 1000'}, T.end, Math.max(0.5, tc - T.end));   // verdikt: pomaly najazd na peciatku")
         E("PF.cards.clear(tc);")
         E('env.scene("desk", tc + 0.15); PF.CAM(1, 540, 960, tc + 0.15, 0); PF.DRIFT(1, 0, 0, tc + 0.15, 0);')
-        E("env.folder(false, tc + 0.55);")
-        E("env.lamp(1, tc + 0.55, 0.3);")
-        E('PF.O("#hook", 0, 1, T.tot - 0.8, 0.4);')
+        q = 0.3 if S["_v3"] else 0.55
+        E(f"env.folder(false, tc + {q});")
+        E(f"env.lamp(1, tc + {q}, 0.3);")
+        E('PF.O("#hook", 0, 1, T.tot - 0.6, 0.35);' if S["_v3"] else 'PF.O("#hook", 0, 1, T.tot - 0.8, 0.4);')
 
         # ---------- episode.json (rovnaky kontrakt ako compose.py)
         have = lambda k: os.path.exists(os.path.join(FACTORY, "assets", "music", MUSIC[k][0]))   # repo nema vsetky skladby (19. 10.: "wonder" -> Inspired.mp3 chyba, render padol)
@@ -611,6 +677,9 @@ class CaseComposer(compose.Composer):
             ctag = "#" + re.sub(r"[^A-Za-z0-9]", "", S["topic"].title())
             if 3 < len(ctag) <= 30 and ctag.lower() not in [t.lower() for t in tags]:
                 tags.append(ctag)
+        cr = getattr(self, "credits", [])
+        if cr:                                            # v3: CC BY fotky - licencia vyzaduje uvedenie autora (CC0/PD nie)
+            desc = (desc + "\nPhotos (Wikimedia Commons): " + "; ".join(dict.fromkeys(f"{c['artist']}, {c['license']}" for c in cr)) + ".").strip()
         ep = {
             "title": S.get("headline") or S["title"], "hook": S["banner"], "voice": S["voice"], "rate": S["rate"], "gap": GAP, "tail": TAIL,
             "bg": "#2a1c16", "accent": "#c9382d", "kit": dict(KIT), "libs": list(LIBS),
@@ -618,6 +687,9 @@ class CaseComposer(compose.Composer):
             "music": {"file": mf, "at": mat, "vol": music_vol(mf, mat),
                       "credit": music_credit(mname)},
             "lines": lines, "sfx": self.sfx}
+        if S.get("_v3"):
+            ep.update({"tight": True, "tail": TAIL_V3, "rate": RATE_V3})
+            ep["caps"] = "line"                          # v3: cela fraza, hovorene slovo zvyraznene (Damian 19. 11.: 2 slova sa nedaju sledovat)
         return ep, "\n".join(self.js) + "\n"
 
 

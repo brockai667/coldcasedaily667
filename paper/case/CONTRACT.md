@@ -15,6 +15,18 @@ Vrstvy s paralaxou: `PF.add("B"|"M"|"F", markup)` (B = pozadie, M = stred, F = p
 **Slučka:** snímok v čase `PF.VO.total` musí byť zhodný s prvým snímkom (kompilátor zavolá upratanie; každá knižnica musí
 vedieť svoje veci vrátiť do stavu 0). Žiadne `Math.random` bez `PF.rnd(seed)`.
 
+## v3 (19. 11. 2026) – doplnky kontraktu (popis formátu: `case/V3.md`)
+- `lib/detective.js` → `PF.det`: `init`, `talk(key)` (ústa podľa `PF.VO.words[key]`), `idle(t0, t1)` (dych/mrkanie, končí
+  v neutrále), `open(t)`, `hide(t, dur)`, `show(t, dur)`. Vlastné `<svg id="det">` nad scénou, pod titulkami (z-index 6).
+- `env_case`: `o.evidence.img` = polaroid so skutočnou fotkou na fascikli; `o.inside === "file"` = scéna board je otvorený
+  fascikel (namiesto korkovej nástenky), bez lupy na stole.
+- `cards_case`: karta `photo` s `o.img` (data URI, výrez 412×412 slice), `o.credit` (malý text), `o.mark = [x, y, r]`
+  (červený krúžok, 0–1); `PF.cards.stampsOff(t)` odloží všetky pečiatky.
+- `compose_case`: `photo(name)` načíta `case/photos/<slug>/` + `credits.json` (bez licencie = ikona a varovanie),
+  `S._v3` → detektív, `inside: "file"`, `episode.json` dostane `caps: "line"`, `tight: true`, `tail` 1,15, `rate` +8 %.
+- `build.py`: `caps: "line"` = titulky po frázach (vyrovnané ~24 znakov) s práve hovoreným slovom žltým;
+  `tts.narrate(tight=True)` = bodka uprostred riadku sa hlasu pošle ako čiarka (kratšia pauza, titulky z pôvodného textu).
+
 ## Paleta (papier, tmavý stôl)
 | Použitie | Farby |
 |---|---|

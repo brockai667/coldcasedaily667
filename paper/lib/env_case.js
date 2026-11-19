@@ -97,7 +97,14 @@ PF.envCase = function (o) {
   var tfs = Math.max(30, Math.min(TL.length > 1 ? 50 : 76, Math.floor(520 / (0.6 * Math.max(5, TL[0].length, (TL[1] || "").length)))));
   var titleM = TL.map(function (s, i) { return tx(540, TL.length > 1 ? 630 + tfs * (0.9 + i) : 686 + tfs * 0.36, s, serif(tfs, null, { "text-anchor": "middle" })); }).join("");
   var coverP = poly([[FX0, FY0 + 10], [FX0 + FW - 8, FY0 + 10], [FX0 + FW - 8, FY0 + FH], [FX0, FY0 + FH]]);
-  var EV = o.evidence && o.evidence.icon && PF.cards && PF.cards.icon ? o.evidence : null;   // v2: velka fotka dokazu namiesto fotky miesta
+  var EVP = o.evidence && o.evidence.img ? o.evidence : null;   // v3: skutocna fotka dokazu, pripnuta NA obale fascikla (vidno od snimku 0)
+  var EV = !EVP && o.evidence && o.evidence.icon && PF.cards && PF.cards.icon ? o.evidence : null;   // v2: velka fotka dokazu namiesto fotky miesta
+  var evPol = EVP ? (function () {   // polaroid 460 x 548: fotka 424 x 424, popis pisacim strojom (staticky), spinka
+    var x = 478, y = 742, cap = String(EVP.caption || "").toUpperCase().slice(0, 22), fs = Math.min(34, Math.floor(400 / (0.64 * Math.max(4, cap.length))));
+    return g({ id: "cf_evPol", transform: rot(5, x + 230, y + 274) }, re(x + 14, y + 22, 460, 548, "#000", { opacity: 0.35, filter: "url(#soft6)" }) + re(x, y, 460, 548, "#fbf7ee") +
+      re(x + 18, y + 18, 424, 424, "#1a1410") + E("image", { href: EVP.img, x: x + 18, y: y + 18, width: 424, height: 424, preserveAspectRatio: "xMidYMid slice" }) +
+      re(x + 18, y + 18, 424, 424, "none", { stroke: "#000", "stroke-opacity": 0.25, "stroke-width": 2 }) +
+      (cap ? tx(x + 230, y + 500, cap, mono(fs, "#3a2d26", { "text-anchor": "middle" })) : "")) + clip(x + 230, y - 8, -4); })() : "";
   var MINI = {   // mala fotka na harku (box 166 x 160)
     mountains: pa(poly([[0, 160], [48, 74], [76, 112], [112, 52], [166, 160]]), "#3b4a6b") + pa(poly([[48, 74], [38, 94], [60, 90]]) + poly([[112, 52], [98, 78], [128, 74]]), "#eef2f7") +
       re(0, 134, 166, 26, "#dfe6ee") + pa(poly([[66, 142], [84, 118], [102, 142]]), "#e0742c") + ci(136, 30, 11, "#f3e9c8"),
@@ -133,7 +140,7 @@ PF.envCase = function (o) {
   var folder = g({ id: "cf_folder", transform: rot(-2, 540, 930) },
     g({ filter: "url(#cf_sh)" }, pa(poly([[FX0, FY0], [596, FY0], [614, FY0 - 42], [866, FY0 - 42], [884, FY0], [FX0 + FW, FY0], [FX0 + FW, FY0 + FH], [FX0, FY0 + FH]]), "#b08d5f") +
       re(640, FY0 - 34, 206, 28, "#efe3c6", { transform: rot(-1, 743, FY0 - 20) }) + tx(743, FY0 - 12, "CASE #" + o.caseNo, mono(22, null, { "text-anchor": "middle" }))) +
-    sheet + g({ id: "cf_cover", filter: "url(#cf_sh)" }, cvOut + cvIn) +
+    sheet + g({ id: "cf_cover", filter: "url(#cf_sh)" }, cvOut + cvIn) + evPol +
     g({ id: "cf_band", filter: "url(#cf_sh)" }, line(bandD, "#8c2c20", 11) + line(bandD, "#c1493b", 3, { opacity: 0.7, transform: "translate(-2 -2)" })));
   var mug = g({ filter: "url(#cf_sh)" }, line("M40 578 C 0 610 10 662 58 640", "#e6dccb", 20) + ci(96, 520, 88, "#ece4d3") + ci(96, 520, 72, "#d6cab2") +
     ci(96, 520, 63, "#2b170c") + ci(96, 520, 63, "none", { stroke: "#5f3c22", "stroke-width": 6 }) + el(122, 494, 22, 9, LAMP, { opacity: 0.55, transform: rot(-40, 122, 494) }));
@@ -145,7 +152,7 @@ PF.envCase = function (o) {
   var loupe = g({ opacity: 0.45, filter: "url(#soft6)", transform: "translate(26 34)" }, ci(LX, LY, LR + 9, "none", { stroke: "#000", "stroke-width": 18 }) + loupeHandle) +
     loupeHandle + ci(LX, LY, LR, "#d9edf2", { opacity: 0.14 }) + ci(LX, LY, LR + 8, "none", { stroke: "#241a14", "stroke-width": 16 }) +
     ci(LX, LY, LR - 1, "none", { stroke: "#d8a94a", "stroke-width": 4 }) + line("M" + (LX - 60) + " " + (LY - 40) + " a72 72 0 0 1 58 -40", "#ffffff", 7, { opacity: 0.45 });
-  scene("desk", { B: wood + FULL("url(#cf_gLamp)", { id: "cf_lamp" }), M: folder + mug + pencil, F: loupe + FULL("url(#cf_gVigD)") + lampHead("cf_lampGlowD") });
+  scene("desk", { B: wood + FULL("url(#cf_gLamp)", { id: "cf_lamp" }), M: folder + mug + pencil, F: (o.inside === "file" ? "" : loupe) + FULL("url(#cf_gVigD)") + lampHead("cf_lampGlowD") });
 
   // ---------- BOARD: korok cez celu obrazovku, dreveny ram, par starych vecicok mimo slotov kariet
   var cork = (function () { var rr = PF.rnd(44), m = re(30, 30, 1020, 1860, "#c58f5a", { filter: "url(#cf_cork)" }), h = "";
@@ -160,7 +167,20 @@ PF.envCase = function (o) {
   var frame = re(30, 30, 1020, 1860, "none", { stroke: "#1c110a", "stroke-width": 28, opacity: 0.55, filter: "url(#soft6)" }) +
     pa("M-300 -300 H1380 V2220 H-300 Z M36 36 V1884 H1044 V36 Z", "#4a3527", { "fill-rule": "evenodd" }) + re(36, 36, 1008, 1848, "none", { stroke: "#6e5140", "stroke-width": 4 }) +
     line("M0 -300 V2220 M14 -300 V2220 M1066 -300 V2220 M1080 -300 V2220 M-300 10 H1380 M-300 1906 H1380", "#3a291e", 2, { opacity: 0.8 });
-  scene("board", { B: cork + news + card + pin(990, 1640, "#d94a3b") + line("M990 1646 q -34 60 -14 128", "#c8352b", 3) + frame + FULL("url(#cf_gLampB)", { id: "cf_lampB" }),
+  // v3 (o.inside = "file"): sme VO VNUTRI otvoreneho fascikla - hore vnutro prednej dosky, dole zadna doska s harkami; karty lezia na nich
+  var inFile = function () { var rr = PF.rnd(71), ruled = function (x, y, w, h, r, n) { var m = re(x, y, w, h, "#f6edd9");
+      for (var i = 0; i < n; i++) m += re(x + 30, y + 90 + i * 46, w - 60, 2, "#c7d3dc", { opacity: 0.8 });
+      return g({ transform: rot(r, x + w / 2, y + h / 2), filter: "url(#cf_sh)" }, m + re(x + 70, y, 2.5, h, "#d98b80", { opacity: 0.6 })); };
+    var fib = ""; for (var i = 0; i < 60; i++) { var x = 60 + rr() * 960, y = 160 + rr() * 1680; fib += "M" + f1(x) + " " + f1(y) + " l" + f1(16 + rr() * 40) + " " + f1((rr() - 0.5) * 10); }
+    return FULL("#22160f") + g({ filter: "url(#cf_sh)" }, re(36, 120, 1008, 846, "#b99a6a", { rx: 10 }) + re(36, 950, 1008, 920, "#cfae7c", { rx: 10 }) +
+        pa(poly([[600, 1870], [628, 1906], [960, 1906], [988, 1870]]), "#cfae7c")) +
+      line(fib, "#a98a5e", 2, { opacity: 0.45 }) + re(36, 940, 1008, 26, "#8a6a42", { opacity: 0.55, filter: "url(#soft6)" }) + re(36, 950, 1008, 3, "#7d5f3a") +
+      re(60, 150, 960, 790, "none", { stroke: "#a8875a", "stroke-width": 3, opacity: 0.5, rx: 6 }) +
+      ruled(150, 260, 760, 640, -1.6, 12) + ruled(120, 1010, 820, 800, 1.2, 15) + re(560, 1030, 380, 520, "#e9e1cc", { transform: rot(-3, 750, 1290), filter: "url(#cf_sh)" }) +
+      ci(904, 1690, 70, "none", { stroke: "#7a5230", "stroke-width": 8, opacity: 0.22 }) + clip(250, 262, 4) + clip(820, 1006, -3) +
+      tx(160, 1840, "CASE #" + o.caseNo + "  ·  " + String(o.title || "").toUpperCase().slice(0, 24), mono(26, "#6b5a48", { "letter-spacing": "0.16em" })); };
+  if (o.inside === "file") scene("board", { B: inFile() + FULL("url(#cf_gLampB)", { id: "cf_lampB" }), F: FULL("url(#cf_gVigB)") + lampHead("cf_lampGlowB") });
+  else scene("board", { B: cork + news + card + pin(990, 1640, "#d94a3b") + line("M990 1646 q -34 60 -14 128", "#c8352b", 3) + frame + FULL("url(#cf_gLampB)", { id: "cf_lampB" }),
     F: FULL("url(#cf_gVigB)") + lampHead("cf_lampGlowB") });
 
   // ---------- SITE: spolocne kusy nocnej diorámy (B daleko / M stred / F blizko -> paralaxa kamery)

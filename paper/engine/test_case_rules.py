@@ -146,7 +146,28 @@ def t_levers():
     assert names[0] == "title_short" and len(names) == len(set(names))
 
 
-TESTS = [t_limits, t_trim_and_rewrite, t_too_long_rejected, t_hook_dates, t_headline_style, t_topics, t_render_four_beats, t_levers]
+def t_v3_rules():                        # v3 (19. 11.): fotky s licenciou, prva karta na prvom slove, kotvy zo slov vety, max 5 kariet
+    import json as _j, tempfile
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "x"))
+    for f in ("a.jpg", "b.jpg"):
+        open(os.path.join(d, "x", f), "wb").write(b"\xff\xd8")
+    _j.dump({"a.jpg": {"license": "CC BY 4.0"}, "b.jpg": {"license": "CC BY-NC 2.0"}}, open(os.path.join(d, "x", "credits.json"), "w"))
+    ok = {"v3": True, "slug": "x", "evidence": {"photo": "a.jpg", "icon": "gear"},
+          "beats": [{"line": "Divers pulled it from a shipwreck, X-rays found gears.",
+                     "shots": [{"t": "card", "kind": "stat", "at": "divers"}, {"t": "card", "kind": "photo", "at": "X-rays", "photo": "a.jpg"}]}]}
+    assert cr.v3_problems(ok, d) == [], cr.v3_problems(ok, d)
+    assert cr.v3_problems({"slug": "x"}, d)[0].startswith("not v3")
+    bad = copy.deepcopy(ok)
+    bad["beats"][0]["shots"][0]["at"] = "shipwreck"                      # prva karta nie na prvom slove
+    bad["beats"][0]["shots"][1].update({"photo": "b.jpg", "at": "rocks"})  # NC licencia + kotva mimo vety
+    bad["evidence"]["photo"] = "missing.jpg"
+    p = " | ".join(cr.v3_problems(bad, d))
+    for k in ("first word", "free license", "not a word", "missing"):
+        assert k in p, (k, p)
+
+
+TESTS = [t_limits, t_trim_and_rewrite, t_too_long_rejected, t_hook_dates, t_headline_style, t_topics, t_render_four_beats, t_levers, t_v3_rules]
 
 
 def run():

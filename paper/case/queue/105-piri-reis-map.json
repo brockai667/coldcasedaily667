@@ -3,17 +3,18 @@
  "slug": "piri-reis-map",
  "topic": "Piri Reis Map",
  "title": "The Piri Reis Map",
- "hook": "An Ottoman admiral drew America on gazelle skin just 21 years after Columbus.",
+ "hook": "This gazelle-skin map shows America, and an Ottoman admiral drew it.",
  "hook_style": "shock",
  "headline": "The Admiral's Map Drawn on Gazelle Skin",
  "banner": [
   "GAZELLE SKIN.",
-  "MAP OF 1513."
+  "AMERICA?"
  ],
  "site": "none",
  "evidence": {
+  "photo": "map-full.jpg",
   "icon": "scroll",
-  "caption": "PIRI REIS, 1513"
+  "caption": "PIRI REIS MAP"
  },
  "place": "GALLIPOLI",
  "date": "1513 (919 AH)",
@@ -22,81 +23,83 @@
  "beats": [
   {
    "label": "THE CASE",
-   "line": "Piri Reis compiled it in Gallipoli from about twenty older maps, one linked to Columbus.",
+   "line": "Admiral Piri Reis drew it in 1513, copying about twenty older maps, even one linked to Columbus.",
    "shots": [
     {
      "t": "card",
-     "kind": "photo",
-     "at": "Reis",
-     "icon": "person",
-     "caption": "ADMIRAL PIRI REIS"
+     "kind": "stat",
+     "at": "Admiral",
+     "big": "1513",
+     "small": "PIRI REIS DREW IT"
     }
    ]
   },
   {
    "label": "CLUE 1",
-   "line": "It was then forgotten until 1929, when it turned up in the Topkapi Palace library.",
+   "line": "Then it sat forgotten in a palace library until 1929.",
    "shots": [
     {
      "t": "card",
-     "kind": "stat",
-     "at": "forgotten",
-     "big": "1929",
-     "small": "REDISCOVERED"
-    },
-    {
-     "t": "card",
      "kind": "photo",
-     "at": "library",
-     "icon": "book",
-     "caption": "TOPKAPI LIBRARY",
+     "at": "palace",
+     "photo": "topkapi.jpg",
+     "icon": "scroll",
+     "caption": "TOPKAPI PALACE",
      "string": true
     }
    ]
   },
   {
    "label": "CLUE 2",
-   "line": "Only a third survives, and its south coast inspired claims of ice-free Antarctica.",
+   "line": "Its southern coast runs sideways, so some claim it shows Antarctica. Historians disagree.",
    "shots": [
     {
      "t": "card",
-     "kind": "map",
-     "at": "coast",
-     "map": "sea",
-     "place": {
-      "x": 0.45,
-      "y": 0.78
-     },
-     "caption": "SOUTH COAST",
+     "kind": "photo",
+     "at": "southern",
+     "photo": "map-south.jpg",
+     "icon": "scroll",
+     "caption": "THE SOUTH COAST",
+     "mark": [
+      0.62,
+      0.78,
+      0.14
+     ],
      "string": true
+    },
+    {
+     "t": "stamp",
+     "at": "disagree",
+     "text": "DISPUTED"
     }
    ]
   },
   {
    "label": "THE TWIST",
-   "line": "Historians reject that: it is most likely South America, drawn turned sideways.",
+   "line": "Only one third of the map survives. The rest is missing.",
    "shots": [
     {
-     "t": "stamp",
-     "at": "reject",
-     "text": "DEBUNKED"
+     "t": "card",
+     "kind": "photo",
+     "at": "third",
+     "photo": "map-full.jpg",
+     "icon": "scroll",
+     "caption": "WHAT SURVIVES",
+     "string": true
     },
     {
-     "t": "card",
-     "kind": "note",
-     "at": "America",
-     "lines": [
-      "SOUTH AMERICA"
-     ]
+     "t": "stamp",
+     "at": "missing",
+     "text": "MISSING"
     }
    ]
   }
  ],
  "end": {
-  "line": "So where did the rest of the map go?",
+  "line": "Where is the rest? Tell me your theory.",
   "stamp": "MISSING"
  },
- "description": "In 1513 Ottoman admiral Piri Reis drew the Atlantic coasts on gazelle skin from about 20 older maps. Two thirds of it are still missing.",
+ "description": "Ottoman admiral Piri Reis drew the Atlantic coasts on gazelle skin in 1513, copying about 20 older maps. Only a third of the map survives, and the rest is missing.",
  "tags": [
   "#unexplained",
   "#mystery",
@@ -123,6 +126,18 @@
   {
    "claim": "The ice-free Antarctica claim by Hapgood is rejected; the coast is likely South America drawn sideways",
    "source": "https://archive.aramcoworld.com/issue/198001/piri.reis.and.the.hapgood.hypotheses.htm"
+  },
+  {
+   "claim": "The surviving part is about one third of the original world map",
+   "source": "https://en.wikipedia.org/wiki/Piri_Reis_map"
+  },
+  {
+   "claim": "Piri Reis cited about 20 maps, including one from Columbus, as his sources",
+   "source": "https://en.wikipedia.org/wiki/Piri_Reis_map"
+  },
+  {
+   "claim": "Piri Reis was an Ottoman admiral; the surviving fragment shows the coasts of South America, the Caribbean and western Europe/Africa",
+   "source": "https://en.wikipedia.org/wiki/Piri_Reis_map"
   }
  ],
  "cta": "COMMENT YOUR THEORY",
@@ -134,5 +149,6 @@
   "ok": true,
   "by": "claude + web research",
   "checked_at": "2026-11-15"
- }
+ },
+ "v3": true
 }

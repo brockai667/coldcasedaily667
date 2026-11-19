@@ -3,17 +3,18 @@
  "slug": "copper-scroll",
  "topic": "Copper Scroll",
  "title": "The Copper Scroll",
- "hook": "One Dead Sea Scroll is made of copper and lists 64 hiding places for treasure.",
+ "hook": "This green metal strip is a list of hidden treasure.",
  "hook_style": "shock",
- "headline": "The Dead Sea Scroll That Is a Treasure List",
+ "headline": "The Dead Sea Scroll That Lists Hidden Treasure",
  "banner": [
-  "COPPER SCROLL.",
-  "64 HIDING PLACES."
+  "64 HIDING PLACES.",
+  "FOUND ANY?"
  ],
  "site": "none",
  "evidence": {
+  "photo": "scroll-strip.jpg",
   "icon": "scroll",
-  "caption": "3Q15, CAVE 3"
+  "caption": "COPPER SCROLL"
  },
  "place": "QUMRAN, CAVE 3",
  "date": "FOUND 14 MAR 1952",
@@ -22,66 +23,65 @@
  "beats": [
   {
    "label": "THE CASE",
-   "line": "Archaeologists found it at the back of Cave 3 near Qumran in March 1952.",
+   "line": "Explorers found it in a Dead Sea cave. Too brittle to open, it was sawed into strips.",
    "shots": [
     {
      "t": "card",
      "kind": "photo",
-     "at": "found",
+     "at": "Explorers",
+     "photo": "qumran-caves.jpg",
      "icon": "scroll",
-     "caption": "COPPER, 2.4 M LONG"
-    }
-   ]
-  },
-  {
-   "label": "CLUE 1",
-   "line": "The metal was too brittle to unroll, so a Manchester engineer sawed it into 23 strips.",
-   "shots": [
-    {
-     "t": "stamp",
-     "at": "brittle",
-     "text": "SEALED"
-    },
-    {
-     "t": "card",
-     "kind": "stat",
-     "at": "strips",
-     "big": "23",
-     "small": "STRIPS"
-    }
-   ]
-  },
-  {
-   "label": "CLUE 2",
-   "line": "One entry alone lists nine hundred talents of silver, roughly thirty tons.",
-   "shots": [
-    {
-     "t": "card",
-     "kind": "stat",
-     "at": "talents",
-     "big": "900",
-     "small": "TALENTS OF SILVER",
+     "caption": "QUMRAN CAVES",
      "string": true
     },
     {
      "t": "card",
      "kind": "photo",
-     "at": "tons",
-     "icon": "coin",
-     "caption": "ABOUT 30 TONS"
+     "at": "sawed",
+     "photo": "strips-three.jpg",
+     "icon": "scroll",
+     "caption": "SAWED INTO STRIPS",
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
+   "line": "It lists sixty-four hiding places, almost all with gold or silver.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "sixty-four",
+     "big": "64",
+     "small": "HIDING PLACES"
+    }
+   ]
+  },
+  {
+   "label": "CLUE 2",
+   "line": "One spot alone holds about thirty tons of silver.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "thirty",
+     "big": "30 tons",
+     "small": "OF SILVER"
     }
    ]
   },
   {
    "label": "THE TWIST",
-   "line": "In 1962 John Allegro dug at the listed sites and found nothing.",
+   "line": "In 1962 John Allegro dug at the listed spots and found nothing.",
    "shots": [
     {
      "t": "card",
      "kind": "photo",
      "at": "Allegro",
+     "photo": "allegro.jpg",
      "icon": "chest",
-     "caption": "ALLEGRO DIG, 1962"
+     "caption": "JOHN ALLEGRO"
     },
     {
      "t": "stamp",
@@ -92,10 +92,10 @@
   }
  ],
  "end": {
-  "line": "Was the treasure real, or just a list?",
+  "line": "Was the treasure real? Tell me your theory.",
   "stamp": "UNSOLVED"
  },
- "description": "The only Dead Sea Scroll made of metal lists 64 hiding places of gold and silver. Nobody has found any of it.",
+ "description": "A Dead Sea Scroll made of copper lists 64 hiding places for gold and silver. In 1962 a dig at the listed spots found nothing, so was the treasure ever real?",
  "tags": [
   "#unexplained",
   "#mystery",
@@ -122,6 +122,14 @@
   {
    "claim": "John Allegro led a 1962 expedition to the listed sites and found nothing",
    "source": "https://en.wikipedia.org/wiki/Copper_Scroll"
+  },
+  {
+   "claim": "The scroll lists 64 hiding places, 63 of them with gold or silver",
+   "source": "https://en.wikipedia.org/wiki/Copper_Scroll"
+  },
+  {
+   "claim": "It was found in a cave at Qumran near the Dead Sea",
+   "source": "https://en.wikipedia.org/wiki/Copper_Scroll"
   }
  ],
  "cta": "COMMENT YOUR THEORY",
@@ -133,5 +141,6 @@
   "ok": true,
   "by": "claude + web research",
   "checked_at": "2026-11-15"
- }
+ },
+ "v3": true
 }

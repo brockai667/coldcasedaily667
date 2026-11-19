@@ -90,7 +90,7 @@ def main():
     # ---------- hlas + casy slov (cache v build/)
     kit = Kit(os.path.join(B, "x"), voice=E.get("voice", "en-US-AndrewNeural"), rate=E.get("rate", "+0%"))
     lines = E["lines"]
-    vo = kit.narrate(lines, gap=E.get("gap", 0.5), start=0.15)
+    vo = kit.narrate(lines, gap=E.get("gap", 0.5), start=0.15, tight=E.get("tight", False))
     keys = list(lines)
     seg = {}
     for i, k in enumerate(keys):
@@ -124,9 +124,45 @@ def main():
             print(f"  varovanie: sfx kotva {a} nenajdena")
             return seg[k][0] + 0.5
 
-    # ---------- titulky (1-2 slova na papierovom pruzku)
+    # ---------- titulky (1-2 slova na papierovom pruzku; caps="line" = cela fraza, aktualne slovo zvyraznene)
     cap_html, cap_js, n = "", "", 0
-    for k in keys:
+    line_caps = E.get("caps") == "line"
+    for k in (keys if line_caps else []):
+        ws, i, groups, cl = vo.words(k), 0, [], []
+        for w in ws:                                   # klauzuly po interpunkcii -> vyrovnane frazy do ~24 znakov (1 riadok)
+            cl.append(w)
+            L = len(" ".join(x["disp"] for x in cl))
+            if w is ws[-1] or w["disp"].endswith((".", "?", "!", ";", ":")) or (w["disp"].endswith(",") and L >= 14):
+                parts = -(-L // 24)
+                while True:                            # slovo ide do casti podla polohy svojho stredu -> rovnako dlhe riadky
+                    tgt, pos, chunks = L / parts, 0, [[] for _ in range(parts)]
+                    for x in cl:
+                        chunks[min(parts - 1, int((pos + len(x["disp"]) / 2) / tgt))].append(x); pos += len(x["disp"]) + 1
+                    if parts >= len(cl) or max(len(" ".join(y["disp"] for y in c)) for c in chunks) <= 26:
+                        break                          # riadok > 26 znakov by sa zalomil na dva (54 px mono)
+                    parts += 1
+                groups += [c for c in chunks if c]; cl = []
+        txt = lambda g: " ".join(x["disp"] for x in g)
+        for gi in range(len(groups) - 1, 0, -1):       # osamotene kratke slovo ("Dora.") prilepit k predchadzajucemu riadku
+            if len(txt(groups[gi])) < 8 and len(txt(groups[gi - 1] + groups[gi])) <= 26:
+                groups[gi - 1:gi + 1] = [groups[gi - 1] + groups[gi]]
+        for grp in groups:
+            a = vo.start[k] + grp[0]["s"]
+            b = vo.start[k] + (ws[i + len(grp)]["s"] if i + len(grp) < len(ws) else grp[-1]["e"] + 0.25)
+            b = min(b, seg[k][1] - 0.03)
+            spans = " ".join(f'<span class="w" id="c{n}w{j}">{g["disp"]}</span>' for j, g in enumerate(grp))
+            cap_html += f'  <div class="cap line" id="c{n}"><span class="strip">{spans}</span></div>\n'
+            cap_js += (f'tl.set("#c{n}",{{opacity:1}},{a:.3f});tl.fromTo("#c{n} .strip",{{scale:0.94}},{{scale:1,duration:0.12,'
+                       f'ease:"power2.out",immediateRender:false}},{a:.3f});')
+            for j, g in enumerate(grp):
+                t = max(a, vo.start[k] + g["s"])
+                cap_js += f'tl.set("#c{n}w{j}",{{opacity:1,color:"#ffcf4a"}},{t:.3f});'
+                if j:
+                    cap_js += f'tl.set("#c{n}w{j - 1}",{{color:"#f6edd9"}},{t:.3f});'
+            cap_js += f'tl.set("#c{n}",{{opacity:0}},{b:.3f});\n'
+            n += 1
+            i += len(grp)
+    for k in ([] if line_caps else keys):
         ws = vo.words(k)
         i = 0
         while i < len(ws):

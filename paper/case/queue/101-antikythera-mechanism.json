@@ -3,15 +3,16 @@
  "slug": "antikythera-mechanism",
  "topic": "Antikythera Mechanism",
  "title": "The Antikythera Mechanism",
- "hook": "A lump of bronze from a Greek shipwreck was full of gears.",
+ "hook": "This ugly green lump is a computer made of gears.",
  "hook_style": "shock",
- "headline": "The Shipwreck Lump That Was Full of Gears",
+ "headline": "A Rock Pulled From a Shipwreck Was a Computer",
  "banner": [
   "2,000 YEARS OLD.",
-  "FULL OF GEARS."
+  "A COMPUTER?"
  ],
  "site": "none",
  "evidence": {
+  "photo": "fragment-a.jpg",
   "icon": "gear",
   "caption": "FRAGMENT A"
  },
@@ -22,82 +23,86 @@
  "beats": [
   {
    "label": "THE CASE",
-   "line": "Divers found the wreck in 1900, but nobody spotted the gears until 1902.",
+   "line": "Divers pulled it from a shipwreck. It looked like rock, but X-rays found about thirty gears inside.",
    "shots": [
     {
      "t": "card",
-     "kind": "photo",
-     "at": "found",
-     "icon": "ship",
-     "caption": "WRECK, 45 M DEEP"
+     "kind": "stat",
+     "at": "divers",
+     "big": "1901",
+     "small": "PULLED FROM WRECK"
     },
     {
      "t": "card",
-     "kind": "stat",
-     "at": "spotted",
-     "big": "1902",
-     "small": "GEAR SPOTTED",
+     "kind": "photo",
+     "at": "X-rays",
+     "photo": "xray-gears.jpg",
+     "icon": "gear",
+     "caption": "X-RAY: A GEAR",
      "string": true
     }
    ]
   },
   {
    "label": "CLUE 1",
-   "line": "Scans later revealed thirty gears with teeth barely 1.6 millimetres apart.",
-   "shots": [
-    {
-     "t": "card",
-     "kind": "stat",
-     "at": "millimetres",
-     "big": "1.6 MM",
-     "small": "BETWEEN TEETH",
-     "string": true
-    }
-   ]
-  },
-  {
-   "label": "CLUE 2",
-   "line": "It tracked the Sun and Moon and predicted eclipses on its dials.",
+   "line": "You turned a crank, and dials showed the sun, the moon's phase, and coming eclipses.",
    "shots": [
     {
      "t": "card",
      "kind": "photo",
-     "at": "eclipses",
+     "at": "dials",
+     "photo": "dial-recon.jpg",
      "icon": "moon",
-     "caption": "ECLIPSE DIAL"
+     "caption": "THE DIALS (MODEL)",
+     "string": true
     },
     {
      "t": "stamp",
-     "at": "dials",
+     "at": "eclipses",
      "text": "EVIDENCE"
     }
    ]
   },
   {
-   "label": "THE TWIST",
-   "line": "Nobody knows who built it, and its planet gears are lost.",
+   "label": "CLUE 2",
+   "line": "Nothing this complex appears again for 1,400 years, until medieval astronomical clocks.",
    "shots": [
     {
      "t": "card",
-     "kind": "note",
-     "at": "built",
-     "lines": [
-      "MAKER: UNKNOWN"
-     ]
+     "kind": "photo",
+     "at": "complex",
+     "photo": "astro-clock.jpg",
+     "icon": "gear",
+     "caption": "1,400 YEARS LATER",
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "THE TWIST",
+   "line": "Cicero said Archimedes built a sky machine. But nobody knows who made this one.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Archimedes",
+     "photo": "archimedes.jpg",
+     "icon": "scroll",
+     "caption": "ARCHIMEDES?"
     },
     {
      "t": "stamp",
-     "at": "lost",
-     "text": "MISSING"
+     "at": "nobody",
+     "text": "UNKNOWN"
     }
    ]
   }
  ],
  "end": {
-  "line": "Who could build this 2,000 years ago?",
+  "line": "Who built it? Tell me your theory.",
   "stamp": "UNSOLVED"
  },
- "description": "A corroded bronze lump from a Greek shipwreck turned out to be a geared machine that tracked the Sun, the Moon and eclipses.",
+ "description": "A corroded lump from a Greek shipwreck turned out to hold gears that tracked the sun, the moon and eclipses. Who built the Antikythera mechanism is still unknown.",
  "tags": [
   "#unexplained",
   "#mystery",
@@ -124,6 +129,26 @@
   {
    "claim": "The wreck dates to about 70-60 BC and the maker is unknown; planetary gearing does not survive",
    "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+  },
+  {
+   "claim": "It is described as the oldest known example of an analogue computer",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+  },
+  {
+   "claim": "Devices of similar complexity did not appear again until 14th-century European astronomical clocks",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+  },
+  {
+   "claim": "Cicero wrote that Archimedes built a mechanical sphere showing the motions of the heavens",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+  },
+  {
+   "claim": "X-ray and CT imaging revealed the gearing hidden inside the corroded fragments; about 30 gears survive",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+  },
+  {
+   "claim": "It was operated by a hand crank and showed the positions of the sun and moon, the moon's phase and predicted eclipses",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
   }
  ],
  "cta": "COMMENT YOUR THEORY",
@@ -135,5 +160,6 @@
   "ok": true,
   "by": "claude + web research",
   "checked_at": "2026-11-15"
- }
+ },
+ "v3": true
 }

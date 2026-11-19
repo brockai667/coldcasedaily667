@@ -3,17 +3,18 @@
  "slug": "dorabella-cipher",
  "topic": "Dorabella Cipher",
  "title": "The Dorabella Cipher",
- "hook": "Composer Edward Elgar sent a young woman a note of 87 squiggles nobody can read.",
- "hook_style": "mystery",
- "headline": "The Composer's Note Nobody Has Ever Read",
+ "hook": "This scrap of paper is a secret message nobody can read.",
+ "hook_style": "shock",
+ "headline": "A Composer's Secret Note That Nobody Can Read",
  "banner": [
   "87 SYMBOLS.",
-  "NEVER READ."
+  "NOBODY CAN READ."
  ],
  "site": "none",
  "evidence": {
+  "photo": "cipher-note.jpg",
   "icon": "cipher",
-  "caption": "MISS PENNY"
+  "caption": "THE NOTE"
  },
  "place": "MALVERN, ENGLAND",
  "date": "14 JULY 1897",
@@ -22,69 +23,63 @@
  "beats": [
   {
    "label": "THE CASE",
-   "line": "The note went to Dora Penny, then in her early twenties, with a letter dated July 1897.",
+   "line": "Edward Elgar, a famous composer, sent it to a young woman, Dora.",
    "shots": [
     {
      "t": "card",
      "kind": "photo",
-     "at": "went",
-     "icon": "envelope",
-     "caption": "TO: DORA PENNY"
-    },
-    {
-     "t": "card",
-     "kind": "note",
-     "at": "letter",
-     "lines": [
-      "14 JULY 1897"
-     ],
-     "string": true
+     "at": "Edward",
+     "photo": "elgar.jpg",
+     "icon": "person",
+     "caption": "EDWARD ELGAR"
     }
    ]
   },
   {
    "label": "CLUE 1",
-   "line": "It has three lines built from about twenty-four symbols, little loops turned eight ways.",
+   "line": "It has 87 symbols in three lines, little loops turned in different ways.",
    "shots": [
     {
      "t": "card",
-     "kind": "stat",
-     "at": "ways",
-     "big": "8",
-     "small": "DIRECTIONS",
+     "kind": "photo",
+     "at": "87",
+     "photo": "cipher-detail.jpg",
+     "icon": "cipher",
+     "caption": "87 LITTLE LOOPS",
      "string": true
     }
    ]
   },
   {
    "label": "CLUE 2",
-   "line": "Dora kept it for forty years and never decoded it.",
+   "line": "Even Dora could not read it. She kept it for forty years.",
    "shots": [
     {
      "t": "card",
      "kind": "stat",
-     "at": "years",
+     "at": "forty",
      "big": "40",
      "small": "YEARS KEPT",
      "string": true
     },
     {
      "t": "stamp",
-     "at": "decoded",
+     "at": "read",
      "text": "UNREAD"
     }
    ]
   },
   {
    "label": "THE TWIST",
-   "line": "A 2007 Elgar Society contest ended with no winner, and no claimed solution is accepted.",
+   "line": "A 2007 contest ended with no winner. Nobody has a solution.",
    "shots": [
     {
      "t": "card",
-     "kind": "photo",
+     "kind": "stat",
      "at": "contest",
-     "icon": "book",
-     "caption": "ELGAR SOCIETY, 2007"
+     "big": "2007",
+     "small": "THE CONTEST",
+     "string": true
     },
     {
      "t": "stamp",
@@ -95,10 +90,10 @@
   }
  ],
  "end": {
-  "line": "What did Elgar write to her?",
+  "line": "What did Elgar write? Tell me your theory.",
   "stamp": "UNSOLVED"
  },
- "description": "In 1897 Edward Elgar sent Dora Penny a note of 87 looping symbols. More than 125 years later nobody can read it.",
+ "description": "In 1897 composer Edward Elgar sent a young woman a note of 87 looping symbols. Even she could not read it, and more than 125 years later nobody can.",
  "tags": [
   "#unexplained",
   "#mystery",
@@ -125,6 +120,14 @@
   {
    "claim": "No proposed solution, including Sams 1970 and later claims, is accepted",
    "source": "https://en.wikipedia.org/wiki/Dorabella_Cipher"
+  },
+  {
+   "claim": "Elgar was a composer; his Enigma Variations Variation 10 is titled Dorabella for Dora Penny",
+   "source": "https://en.wikipedia.org/wiki/Dorabella_Cipher"
+  },
+  {
+   "claim": "Dora Penny was in her early twenties; she was the daughter of Rev. Alfred Penny of Wolverhampton",
+   "source": "https://en.wikipedia.org/wiki/Dorabella_Cipher"
   }
  ],
  "cta": "COMMENT YOUR THEORY",
@@ -136,5 +139,6 @@
   "ok": true,
   "by": "claude + web research",
   "checked_at": "2026-11-15"
- }
+ },
+ "v3": true
 }

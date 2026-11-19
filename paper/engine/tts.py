@@ -56,28 +56,31 @@ class Kit:
                     words.append({"w": ch["text"], "s": round(s, 3), "e": round(s + ch["duration"] / 1e7, 3)})
         return words
 
-    def narrate(self, lines, gap=0.22, start=0.1):
+    def narrate(self, lines, gap=0.22, start=0.1, tight=False):
         cache_f = os.path.join(self.root, "vo_cache.json")
         cache = json.load(open(cache_f, encoding="utf-8")) if os.path.exists(cache_f) else {}
         recs = {}
         for k, text in lines.items():
             mp3 = os.path.join(self.root, "assets", "vo", f"{k}.mp3")
-            ck = f"{self.voice}|{self.rate}|{self.pitch}|{text}"
+            say = re.sub(r"(\w)\.\s+(?=[A-Z])", r"\1, ", text) if tight else text   # v3: kratka pauza medzi vetami v riadku
+            ck = f"{self.voice}|{self.rate}|{self.pitch}|{say}"
             if ck in cache and os.path.exists(mp3) and cache[ck].get("file") == k:
                 rec = cache[ck]
             else:
                 ws = []
                 for att in range(4):                 # edge-tts obcas vrati prazdno -> skus znova
-                    ws = asyncio.run(self._tts(text, mp3))
+                    ws = asyncio.run(self._tts(say, mp3))
                     if ws:
                         break
                 if not ws:
                     raise RuntimeError(f"edge-tts nevratil casy slov pre: {text}")
                 rec = {"file": k, "dur": round(probe(mp3), 3), "words": ws}
                 cache[ck] = rec
-            toks = text.split()
-            for i, w in enumerate(rec["words"]):
-                w["disp"] = toks[i] if len(toks) == len(rec["words"]) else w["w"]
+            toks, j = text.split(), 0                # edge-tts niekedy spoji 2 slova ("in 2004", "Bletchley Park")
+            spans = [len(w["w"].split()) or 1 for w in rec["words"]]
+            for w, n in zip(rec["words"], spans):    # -> text so spravnou interpunkciou (inak by titulky stratili bodky)
+                w["disp"] = " ".join(toks[j:j + n]) if sum(spans) == len(toks) else w["w"]
+                j += n
             recs[k] = rec
         json.dump(cache, open(cache_f, "w", encoding="utf-8"), indent=1)
         return VO(lines, recs, start, gap)
