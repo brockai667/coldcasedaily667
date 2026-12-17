@@ -1,12 +1,5 @@
 [
  {
-  "slug": "the-kaspar-hauser-mystery",
-  "date": "2026-10-21",
-  "site": "sky",
-  "music": null,
-  "title": "The Kaspar Hauser Mystery"
- },
- {
   "slug": "the-dendera-light-relief",
   "date": "2026-10-22",
   "site": "mountains",
@@ -208,5 +201,12 @@
   "site": "mountains",
   "music": null,
   "title": "Kettle Moraine UFO Sightings"
+ },
+ {
+  "slug": "antikythera-mechanism",
+  "date": "2026-12-17",
+  "site": "mountains",
+  "music": null,
+  "title": "The Antikythera Mechanism"
  }
 ]

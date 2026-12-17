@@ -10,7 +10,7 @@
       0
      ],
      "latest": [
-      31.95,
+      60.84,
       8
      ],
      "likes": 1,
@@ -40,7 +40,7 @@
       7
      ],
      "latest": [
-      8.87,
+      60.84,
       31
      ],
      "likes": 0,
@@ -62,7 +62,7 @@
       57
      ],
      "latest": [
-      32.95,
+      61.84,
       58
      ],
      "likes": 4,
@@ -92,7 +92,7 @@
       17
      ],
      "latest": [
-      9.87,
+      61.84,
       17
      ],
      "likes": 0,
@@ -116,7 +116,7 @@
      "v48": 14,
      "age48": 2.85,
      "latest": [
-      33.95,
+      62.84,
       19
      ],
      "likes": 0,
@@ -146,7 +146,7 @@
      "v48": 98,
      "age48": 2.85,
      "latest": [
-      10.87,
+      62.84,
       98
      ],
      "likes": 1,
@@ -168,7 +168,7 @@
      "v48": 12,
      "age48": 3.85,
      "latest": [
-      34.95,
+      63.84,
       12
      ],
      "likes": 0,
@@ -198,7 +198,7 @@
      "v48": 70,
      "age48": 3.85,
      "latest": [
-      11.87,
+      63.84,
       70
      ],
      "likes": 0,
@@ -219,7 +219,7 @@
      ],
      "late": true,
      "latest": [
-      35.95,
+      64.84,
       27
      ],
      "likes": 0,
@@ -247,7 +247,7 @@
      ],
      "late": true,
      "latest": [
-      12.87,
+      64.84,
       17
      ],
      "likes": 0,
@@ -268,7 +268,7 @@
      ],
      "late": true,
      "latest": [
-      37.95,
+      66.84,
       5
      ],
      "likes": 0,
@@ -296,7 +296,7 @@
      ],
      "late": true,
      "latest": [
-      14.87,
+      66.84,
       89
      ],
      "likes": 1,
@@ -317,7 +317,7 @@
      ],
      "late": true,
      "latest": [
-      38.95,
+      67.84,
       9
      ],
      "likes": 0,
@@ -345,7 +345,7 @@
      ],
      "late": true,
      "latest": [
-      15.87,
+      67.84,
       2
      ],
      "likes": 0,
@@ -366,7 +366,7 @@
      ],
      "late": true,
      "latest": [
-      39.95,
+      68.84,
       4
      ],
      "likes": 0,
@@ -394,7 +394,7 @@
      ],
      "late": true,
      "latest": [
-      16.87,
+      68.84,
       110
      ],
      "likes": 0,
@@ -415,8 +415,8 @@
      ],
      "late": true,
      "latest": [
-      40.95,
-      27
+      69.84,
+      36
      ],
      "likes": 0,
      "comments": 0
@@ -443,7 +443,7 @@
      ],
      "late": true,
      "latest": [
-      17.87,
+      69.84,
       139
      ],
      "likes": 1,
@@ -464,7 +464,7 @@
      ],
      "late": true,
      "latest": [
-      41.95,
+      70.84,
       70
      ],
      "likes": 0,
@@ -492,7 +492,7 @@
      ],
      "late": true,
      "latest": [
-      18.87,
+      70.84,
       119
      ],
      "likes": 1,
@@ -513,7 +513,7 @@
      ],
      "late": true,
      "latest": [
-      42.95,
+      71.84,
       18
      ],
      "likes": 0,
@@ -541,7 +541,7 @@
      ],
      "late": true,
      "latest": [
-      19.87,
+      71.84,
       34
      ],
      "likes": 0,
@@ -562,7 +562,7 @@
      ],
      "late": true,
      "latest": [
-      43.95,
+      72.84,
       6
      ],
      "likes": 0,
@@ -590,7 +590,7 @@
      ],
      "late": true,
      "latest": [
-      20.87,
+      72.84,
       9
      ],
      "likes": 0,
@@ -611,7 +611,7 @@
      ],
      "late": true,
      "latest": [
-      44.95,
+      73.84,
       30
      ],
      "likes": 0,
@@ -639,7 +639,7 @@
      ],
      "late": true,
      "latest": [
-      21.87,
+      73.84,
       1
      ],
      "likes": 0,
@@ -660,7 +660,7 @@
      ],
      "late": true,
      "latest": [
-      45.95,
+      74.84,
       26
      ],
      "likes": 0,
@@ -688,7 +688,7 @@
      ],
      "late": true,
      "latest": [
-      22.87,
+      74.84,
       6
      ],
      "likes": 0,
@@ -709,7 +709,7 @@
      ],
      "late": true,
      "latest": [
-      46.95,
+      75.84,
       63
      ],
      "likes": 0,
@@ -737,7 +737,7 @@
      ],
      "late": true,
      "latest": [
-      23.87,
+      75.84,
       1
      ],
      "likes": 0,
@@ -758,7 +758,7 @@
      ],
      "late": true,
      "latest": [
-      47.95,
+      76.84,
       11
      ],
      "likes": 0,
@@ -786,7 +786,7 @@
      ],
      "late": true,
      "latest": [
-      24.87,
+      76.84,
       41
      ],
      "likes": 0,
@@ -807,7 +807,7 @@
      ],
      "late": true,
      "latest": [
-      48.95,
+      77.84,
       12
      ],
      "likes": 0,
@@ -835,7 +835,7 @@
      ],
      "late": true,
      "latest": [
-      25.87,
+      77.84,
       12
      ],
      "likes": 1,
@@ -856,7 +856,7 @@
      ],
      "late": true,
      "latest": [
-      49.95,
+      78.84,
       72
      ],
      "likes": 1,
@@ -884,7 +884,7 @@
      ],
      "late": true,
      "latest": [
-      26.87,
+      78.84,
       6
      ],
      "likes": 0,
@@ -933,7 +933,7 @@
      ],
      "late": true,
      "latest": [
-      27.87,
+      79.84,
       13
      ],
      "likes": 1,
@@ -954,7 +954,7 @@
      ],
      "late": true,
      "latest": [
-      66.95,
+      95.84,
       13
      ],
      "likes": 0,
@@ -974,8 +974,8 @@
       17
      ],
      "latest": [
-      29.95,
-      22
+      58.84,
+      23
      ],
      "likes": 0,
      "comments": 0,
@@ -1004,7 +1004,7 @@
       3
      ],
      "latest": [
-      6.87,
+      58.84,
       7
      ],
      "likes": 0,
@@ -1026,7 +1026,7 @@
       25
      ],
      "latest": [
-      29.95,
+      58.84,
       30
      ],
      "likes": 2,
@@ -1056,7 +1056,7 @@
       12
      ],
      "latest": [
-      6.87,
+      58.84,
       15
      ],
      "likes": 0,
@@ -1078,7 +1078,7 @@
       25
      ],
      "latest": [
-      28.95,
+      57.84,
       29
      ],
      "likes": 0,
@@ -1108,7 +1108,7 @@
       9
      ],
      "latest": [
-      5.87,
+      57.84,
       13
      ],
      "likes": 0,
@@ -1130,7 +1130,7 @@
       1
      ],
      "latest": [
-      27.95,
+      56.84,
       15
      ],
      "likes": 0,
@@ -1160,7 +1160,7 @@
       12
      ],
      "latest": [
-      4.87,
+      56.84,
       64
      ],
      "likes": 0,
@@ -1182,7 +1182,7 @@
       72
      ],
      "latest": [
-      26.95,
+      55.84,
       113
      ],
      "likes": 1,
@@ -1212,7 +1212,7 @@
       72
      ],
      "latest": [
-      3.87,
+      55.84,
       113
      ],
      "likes": 0,
@@ -1234,7 +1234,7 @@
       330
      ],
      "latest": [
-      25.95,
+      54.84,
       342
      ],
      "likes": 5,
@@ -1264,7 +1264,7 @@
       129
      ],
      "latest": [
-      2.87,
+      54.84,
       129
      ],
      "likes": 0,
@@ -1286,7 +1286,7 @@
       140
      ],
      "latest": [
-      24.95,
+      53.84,
       175
      ],
      "likes": 2,
@@ -1316,11 +1316,12 @@
       102
      ],
      "latest": [
-      1.87,
+      53.84,
       113
      ],
      "likes": 0,
-     "comments": 0
+     "comments": 0,
+     "late": true
     }
    },
    "title": "The Patterson-Gimlin Bigfoot Film",
@@ -1336,7 +1337,7 @@
       172
      ],
      "latest": [
-      23.95,
+      52.84,
       183
      ],
      "likes": 5,
@@ -1351,7 +1352,7 @@
       0
      ],
      "latest": [
-      23.95,
+      52.84,
       0
      ],
      "likes": 0,
@@ -1366,11 +1367,12 @@
       31
      ],
      "latest": [
-      0.87,
-      31
+      52.84,
+      43
      ],
      "likes": 0,
-     "comments": 0
+     "comments": 0,
+     "late": true
     }
    },
    "title": "The Mexican Zone of Silence",
@@ -1386,7 +1388,7 @@
       27
      ],
      "latest": [
-      22.95,
+      51.84,
       30
      ],
      "likes": 0,
@@ -1401,13 +1403,27 @@
       0
      ],
      "latest": [
-      22.95,
+      51.84,
       0
      ],
      "likes": 0,
      "comments": 0,
      "v48": 0,
      "age48": 2.86
+    },
+    "instagram": {
+     "id": "17909256429580634",
+     "first": [
+      51.84,
+      87
+     ],
+     "late": true,
+     "latest": [
+      51.84,
+      87
+     ],
+     "likes": 1,
+     "comments": 0
     }
    },
    "title": "The Green Children of Woolpit",
@@ -1423,13 +1439,27 @@
       14
      ],
      "latest": [
-      21.95,
+      50.84,
       15
      ],
      "likes": 0,
      "comments": 1,
      "v48": 15,
      "age48": 2.84
+    },
+    "instagram": {
+     "id": "18096176609174517",
+     "first": [
+      50.84,
+      40
+     ],
+     "late": true,
+     "latest": [
+      50.84,
+      40
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The Kensington Runestone",
@@ -1445,13 +1475,27 @@
       93
      ],
      "latest": [
-      20.95,
+      49.84,
       99
      ],
      "likes": 0,
      "comments": 0,
      "v48": 99,
      "age48": 2.82
+    },
+    "instagram": {
+     "id": "17962821191998003",
+     "first": [
+      49.84,
+      44
+     ],
+     "late": true,
+     "latest": [
+      49.84,
+      44
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The Coso Artifact",
@@ -1467,7 +1511,7 @@
       44
      ],
      "latest": [
-      19.95,
+      48.84,
       68
      ],
      "likes": 1,
@@ -1482,13 +1526,27 @@
       84
      ],
      "latest": [
-      19.95,
+      48.84,
       86
      ],
      "likes": 1,
      "comments": 0,
      "v48": 86,
      "age48": 2.83
+    },
+    "instagram": {
+     "id": "18027931001864494",
+     "first": [
+      48.84,
+      30
+     ],
+     "late": true,
+     "latest": [
+      48.84,
+      30
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The Rongorongo Script Enigma",
@@ -1504,7 +1562,7 @@
       913
      ],
      "latest": [
-      18.95,
+      47.84,
       915
      ],
      "likes": 5,
@@ -1519,13 +1577,27 @@
       34
      ],
      "latest": [
-      18.95,
+      47.84,
       97
      ],
      "likes": 1,
      "comments": 0,
      "v48": 96,
      "age48": 2.97
+    },
+    "instagram": {
+     "id": "18077638673743770",
+     "first": [
+      47.84,
+      123
+     ],
+     "late": true,
+     "latest": [
+      47.84,
+      123
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The Phaistos Disc Mystery",
@@ -1541,7 +1613,7 @@
       34
      ],
      "latest": [
-      17.95,
+      46.84,
       37
      ],
      "likes": 0,
@@ -1556,13 +1628,27 @@
       95
      ],
      "latest": [
-      17.95,
+      46.84,
       277
      ],
      "likes": 5,
      "comments": 0,
      "v48": 277,
      "age48": 2.89
+    },
+    "instagram": {
+     "id": "18174401077480753",
+     "first": [
+      46.84,
+      116
+     ],
+     "late": true,
+     "latest": [
+      46.84,
+      116
+     ],
+     "likes": 1,
+     "comments": 0
     }
    },
    "title": "The Battle of Los Angeles",
@@ -1578,8 +1664,8 @@
       0
      ],
      "latest": [
-      16.95,
-      0
+      45.84,
+      1
      ],
      "likes": 0,
      "comments": 0,
@@ -1593,13 +1679,27 @@
       144
      ],
      "latest": [
-      16.95,
+      45.84,
       267
      ],
      "likes": 5,
      "comments": 0,
      "v48": 267,
      "age48": 2.9
+    },
+    "instagram": {
+     "id": "17968104168195868",
+     "first": [
+      45.84,
+      73
+     ],
+     "late": true,
+     "latest": [
+      45.84,
+      73
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The Hoia Baciu Forest Mystery",
@@ -1615,7 +1715,7 @@
       175
      ],
      "latest": [
-      15.95,
+      44.84,
       179
      ],
      "likes": 5,
@@ -1630,13 +1730,27 @@
       251
      ],
      "latest": [
-      14.95,
+      43.84,
       251
      ],
      "likes": 10,
      "comments": 0,
      "v48": 251,
      "age48": 2.88
+    },
+    "instagram": {
+     "id": "18465082825142287",
+     "first": [
+      44.84,
+      155
+     ],
+     "late": true,
+     "latest": [
+      44.84,
+      155
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The 1911 Mona Lisa Theft",
@@ -1652,8 +1766,8 @@
       12
      ],
      "latest": [
-      14.95,
-      16
+      43.84,
+      17
      ],
      "likes": 0,
      "comments": 0,
@@ -1667,13 +1781,27 @@
       248
      ],
      "latest": [
-      14.95,
+      43.84,
       248
      ],
      "likes": 1,
      "comments": 0,
      "v48": 248,
      "age48": 2.88
+    },
+    "instagram": {
+     "id": "18141710995626006",
+     "first": [
+      43.84,
+      115
+     ],
+     "late": true,
+     "latest": [
+      43.84,
+      115
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The 2010 Paris Modern Art Heist",
@@ -1689,8 +1817,8 @@
       19
      ],
      "latest": [
-      13.95,
-      26
+      42.84,
+      27
      ],
      "likes": 1,
      "comments": 0,
@@ -1704,13 +1832,27 @@
       802
      ],
      "latest": [
-      13.95,
+      42.84,
       804
      ],
      "likes": 5,
      "comments": 0,
      "v48": 804,
      "age48": 2.82
+    },
+    "instagram": {
+     "id": "17987938463892041",
+     "first": [
+      42.84,
+      3
+     ],
+     "late": true,
+     "latest": [
+      42.84,
+      3
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The 1792 French Crown Jewels Theft",
@@ -1726,7 +1868,7 @@
       0
      ],
      "latest": [
-      12.95,
+      41.84,
       1
      ],
      "likes": 0,
@@ -1741,13 +1883,27 @@
       242
      ],
      "latest": [
-      12.95,
+      41.84,
       245
      ],
      "likes": 5,
      "comments": 0,
      "v48": 245,
      "age48": 2.84
+    },
+    "instagram": {
+     "id": "17893701177616327",
+     "first": [
+      41.84,
+      45
+     ],
+     "late": true,
+     "latest": [
+      41.84,
+      45
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The Amber Room",
@@ -1763,13 +1919,27 @@
       184
      ],
      "latest": [
-      11.95,
-      192
+      40.84,
+      193
      ],
      "likes": 4,
      "comments": 0,
      "v48": 191,
      "age48": 3.0
+    },
+    "instagram": {
+     "id": "17918797161467297",
+     "first": [
+      40.84,
+      127
+     ],
+     "late": true,
+     "latest": [
+      40.84,
+      127
+     ],
+     "likes": 2,
+     "comments": 0
     }
    },
    "title": "The Lost Dutchman's Gold Mine",
@@ -1785,7 +1955,7 @@
       0
      ],
      "latest": [
-      10.95,
+      39.84,
       10
      ],
      "likes": 0,
@@ -1800,7 +1970,7 @@
       787
      ],
      "latest": [
-      10.95,
+      39.84,
       787
      ],
      "likes": 8,
@@ -1822,7 +1992,7 @@
       55
      ],
      "latest": [
-      9.95,
+      38.84,
       55
      ],
      "likes": 1,
@@ -1837,13 +2007,27 @@
       102
      ],
      "latest": [
-      9.95,
+      38.84,
       698
      ],
      "likes": 14,
      "comments": 0,
      "v48": 697,
      "age48": 2.93
+    },
+    "instagram": {
+     "id": "17967440376239994",
+     "first": [
+      38.84,
+      4
+     ],
+     "late": true,
+     "latest": [
+      38.84,
+      4
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The Disappearance of Ambrose Bierce",
@@ -1859,8 +2043,8 @@
       28
      ],
      "latest": [
-      8.95,
-      33
+      37.84,
+      42
      ],
      "likes": 1,
      "comments": 0,
@@ -1874,13 +2058,27 @@
       253
      ],
      "latest": [
-      7.95,
+      36.84,
       255
      ],
      "likes": 6,
      "comments": 0,
      "v48": 253,
      "age48": 2.91
+    },
+    "instagram": {
+     "id": "17880471360565265",
+     "first": [
+      37.84,
+      100
+     ],
+     "late": true,
+     "latest": [
+      37.84,
+      100
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The Disappearance of Rudolf Diesel",
@@ -1896,13 +2094,27 @@
       32
      ],
      "latest": [
-      7.95,
+      36.84,
       37
      ],
      "likes": 0,
      "comments": 0,
      "v48": 37,
      "age48": 2.91
+    },
+    "instagram": {
+     "id": "18134325628746627",
+     "first": [
+      36.84,
+      89
+     ],
+     "late": true,
+     "latest": [
+      36.84,
+      89
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The Disappearance of Benjamin Bathurst",
@@ -1918,7 +2130,7 @@
       29
      ],
      "latest": [
-      6.95,
+      35.84,
       53
      ],
      "likes": 1,
@@ -1933,13 +2145,27 @@
       247
      ],
      "latest": [
-      6.95,
+      35.84,
       249
      ],
      "likes": 4,
      "comments": 0,
      "v48": 247,
      "age48": 2.84
+    },
+    "instagram": {
+     "id": "18647747671034966",
+     "first": [
+      35.84,
+      110
+     ],
+     "late": true,
+     "latest": [
+      35.84,
+      110
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "Theodosia Burr Alston Disappearance",
@@ -1955,13 +2181,27 @@
       19
      ],
      "latest": [
-      5.95,
+      34.84,
       62
      ],
      "likes": 1,
      "comments": 0,
      "v48": 62,
      "age48": 2.86
+    },
+    "instagram": {
+     "id": "18029858822696388",
+     "first": [
+      34.84,
+      110
+     ],
+     "late": true,
+     "latest": [
+      34.84,
+      110
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The Mad Trapper of Rat River",
@@ -1977,8 +2217,8 @@
       141
      ],
      "latest": [
-      4.95,
-      167
+      33.84,
+      170
      ],
      "likes": 0,
      "comments": 0,
@@ -1992,13 +2232,27 @@
       250
      ],
      "latest": [
-      4.95,
+      33.84,
       251
      ],
      "likes": 3,
      "comments": 0,
      "v48": 250,
      "age48": 3.0
+    },
+    "instagram": {
+     "id": "18353935609249483",
+     "first": [
+      33.84,
+      110
+     ],
+     "late": true,
+     "latest": [
+      33.84,
+      110
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The Piltdown Man Hoax",
@@ -2014,7 +2268,7 @@
       70
      ],
      "latest": [
-      3.95,
+      32.84,
       80
      ],
      "likes": 0,
@@ -2029,13 +2283,27 @@
       267
      ],
      "latest": [
-      3.95,
+      32.84,
       269
      ],
      "likes": 0,
      "comments": 0,
      "v48": 269,
      "age48": 2.97
+    },
+    "instagram": {
+     "id": "18037361813669988",
+     "first": [
+      32.84,
+      95
+     ],
+     "late": true,
+     "latest": [
+      32.84,
+      95
+     ],
+     "likes": 0,
+     "comments": 0
     }
    },
    "title": "The Hope Diamond Curse",
@@ -2051,7 +2319,7 @@
       56
      ],
      "latest": [
-      2.95,
+      31.84,
       68
      ],
      "likes": 0,
@@ -2066,10 +2334,25 @@
       252
      ],
      "latest": [
-      1.95,
+      30.84,
       252
      ],
      "likes": 8,
+     "comments": 0,
+     "late": true
+    },
+    "instagram": {
+     "id": "18121427602989306",
+     "first": [
+      31.84,
+      111
+     ],
+     "late": true,
+     "latest": [
+      31.84,
+      111
+     ],
+     "likes": 0,
      "comments": 0
     }
    },
@@ -2086,11 +2369,12 @@
       78
      ],
      "latest": [
-      1.95,
-      78
+      30.84,
+      81
      ],
      "likes": 0,
-     "comments": 0
+     "comments": 0,
+     "late": true
     },
     "tiktok": {
      "id": "7709228148126207254",
@@ -2099,10 +2383,25 @@
       252
      ],
      "latest": [
-      1.95,
+      30.84,
       254
      ],
      "likes": 5,
+     "comments": 0,
+     "late": true
+    },
+    "instagram": {
+     "id": "18267666652307805",
+     "first": [
+      30.84,
+      55
+     ],
+     "late": true,
+     "latest": [
+      30.84,
+      55
+     ],
+     "likes": 0,
      "comments": 0
     }
    },
@@ -2119,11 +2418,12 @@
       45
      ],
      "latest": [
-      0.95,
-      45
+      29.84,
+      61
      ],
      "likes": 1,
-     "comments": 0
+     "comments": 0,
+     "late": true
     },
     "tiktok": {
      "id": "7709546269613624598",
@@ -2132,16 +2432,80 @@
       227
      ],
      "latest": [
-      0.95,
-      227
+      29.84,
+      228
      ],
      "likes": 3,
+     "comments": 0,
+     "late": true
+    },
+    "instagram": {
+     "id": "18360353569172471",
+     "first": [
+      29.84,
+      50
+     ],
+     "late": true,
+     "latest": [
+      29.84,
+      50
+     ],
+     "likes": 0,
      "comments": 0
     }
    },
    "title": "The Gobi Desert Lights Mystery",
    "exp": "copy-958-groq-the-1792-french-crown-jewels-theft"
+  },
+  "982-groq-kettle-moraine-ufo-sightings": {
+   "published": "2026-11-19",
+   "platforms": {
+    "youtube": {
+     "id": "l0CcsC85wZ0",
+     "first": [
+      28.84,
+      82
+     ],
+     "late": true,
+     "latest": [
+      28.84,
+      82
+     ],
+     "likes": 0,
+     "comments": 0
+    },
+    "tiktok": {
+     "id": "7709894944751652098",
+     "first": [
+      28.84,
+      206
+     ],
+     "late": true,
+     "latest": [
+      28.84,
+      206
+     ],
+     "likes": 5,
+     "comments": 0
+    },
+    "instagram": {
+     "id": "18120129050521609",
+     "first": [
+      28.84,
+      35
+     ],
+     "late": true,
+     "latest": [
+      28.84,
+      35
+     ],
+     "likes": 0,
+     "comments": 0
+    }
+   },
+   "title": "Kettle Moraine UFO Sightings",
+   "exp": "copy-958-groq-the-1792-french-crown-jewels-theft"
   }
  },
- "updated": "2026-11-18T22:45:55Z"
+ "updated": "2026-12-17T20:07:11Z"
 }
