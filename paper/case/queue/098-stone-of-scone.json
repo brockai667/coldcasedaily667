@@ -1,0 +1,144 @@
+{
+ "case": "098",
+ "slug": "stone-of-scone",
+ "topic": "Stone of Scone",
+ "title": "The Christmas Theft of the Stone of Scone",
+ "hook": "Four students stole a king's stone on Christmas Day.",
+ "hook_style": "shock",
+ "headline": "Students Stole a King's Stone on Christmas",
+ "banner": [
+  "STOLEN ON XMAS.",
+  "REAL OR FAKE?"
+ ],
+ "site": "none",
+ "evidence": {
+  "photo": "coronation-chair.jpg",
+  "icon": "safe",
+  "caption": "CORONATION CHAIR"
+ },
+ "place": "WESTMINSTER ABBEY",
+ "date": "25 DEC 1950",
+ "folder": "STONE OF SCONE",
+ "mood_music": "tense",
+ "beats": [
+  {
+   "label": "THE CASE",
+   "line": "England took it from Scotland in 1296. It sat in Westminster Abbey for over 650 years.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "England",
+     "big": "1296",
+     "small": "FROM SCOTLAND"
+    },
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Westminster",
+     "photo": "westminster-abbey.jpg",
+     "icon": "house",
+     "caption": "WESTMINSTER ABBEY",
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
+   "line": "The students dragged it out, and it snapped in two.",
+   "shots": [
+    {
+     "t": "stamp",
+     "at": "dragged",
+     "text": "STOLEN"
+    }
+   ]
+  },
+  {
+   "label": "CLUE 2",
+   "line": "A Glasgow stonemason repaired it in secret. Months later, it turned up at Arbroath Abbey.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Arbroath",
+     "photo": "arbroath-abbey.jpg",
+     "icon": "house",
+     "caption": "ARBROATH ABBEY",
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "THE TWIST",
+   "line": "Rumors say copies were made, and the stone that went back was a fake.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "copies",
+     "photo": "replica.jpg",
+     "icon": "question",
+     "caption": "A KNOWN REPLICA"
+    },
+    {
+     "t": "stamp",
+     "at": "fake",
+     "text": "COPY?"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "line": "Is the real stone still out there? Tell me your theory.",
+  "stamp": "UNSOLVED"
+ },
+ "description": "On Christmas Day 1950 four Scottish students took the Stone of Scone from Westminster Abbey. It broke in two, was secretly repaired and turned up at Arbroath Abbey in April 1951. Rumours say copies were made and the stone returned was not the original.",
+ "tags": [
+  "#christmas",
+  "#heist",
+  "#mystery",
+  "#history"
+ ],
+ "facts": [
+  {
+   "claim": "On Christmas Day 1950 four Scottish students (Ian Hamilton, Gavin Vernon, Kay Matheson, Alan Stuart) removed the Stone of Scone from Westminster Abbey",
+   "source": "https://en.wikipedia.org/wiki/Stone_of_Scone"
+  },
+  {
+   "claim": "Scottish monarchs were inaugurated on the stone; Edward I of England seized it in 1296 and it was kept in the Coronation Chair at Westminster Abbey until 1996",
+   "source": "https://en.wikipedia.org/wiki/Stone_of_Scone"
+  },
+  {
+   "claim": "The stone broke into two pieces during the removal; it is red sandstone weighing about 152 kg",
+   "source": "https://en.wikipedia.org/wiki/Stone_of_Scone"
+  },
+  {
+   "claim": "Robert Gray arranged for a Glasgow stonemason to repair it; a mason secretly repaired the split stone",
+   "source": "https://www.nationalgeographic.com/history/article/stone-of-destiny-fragments"
+  },
+  {
+   "claim": "The stone was left on the altar of Arbroath Abbey on 11 April 1951 and went back to Westminster",
+   "source": "https://en.wikipedia.org/wiki/Stone_of_Scone"
+  },
+  {
+   "claim": "Afterwards rumours circulated that copies had been made and that the returned stone was not the original",
+   "source": "https://en.wikipedia.org/wiki/Stone_of_Scone"
+  },
+  {
+   "claim": "The four students were never prosecuted",
+   "source": "https://gla.ac.uk/explore/avenue/ourpast/thedaringcaptureofthestoneofdestiny"
+  }
+ ],
+ "cta": "COMMENT YOUR THEORY",
+ "voice": "en-GB-RyanNeural",
+ "rate": "-4%",
+ "source": "claude",
+ "v2": true,
+ "factcheck": {
+  "ok": true,
+  "by": "claude + web research",
+  "checked_at": "2026-12-17"
+ },
+ "v3": true
+}

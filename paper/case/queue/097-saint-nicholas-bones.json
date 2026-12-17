@@ -1,0 +1,140 @@
+{
+ "case": "097",
+ "slug": "saint-nicholas-bones",
+ "topic": "Bones of Saint Nicholas",
+ "title": "The Bones of Saint Nicholas",
+ "hook": "The man who became Santa Claus is buried under a church in Italy.",
+ "hook_style": "shock",
+ "headline": "The Real Santa's Bones Are in Italy",
+ "banner": [
+  "SANTA'S BONES?",
+  "STOLEN IN 1087."
+ ],
+ "site": "none",
+ "evidence": {
+  "photo": "nicholas-icon.jpg",
+  "icon": "bones",
+  "caption": "SAINT NICHOLAS"
+ },
+ "place": "BARI, ITALY",
+ "date": "TAKEN 1087",
+ "folder": "SAINT NICHOLAS",
+ "mood_music": "wonder",
+ "beats": [
+  {
+   "label": "THE CASE",
+   "line": "His tomb was in Turkey. Sailors from Bari took his bones in 1087.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "His",
+     "photo": "myra-tomb.jpg",
+     "icon": "bones",
+     "caption": "MYRA, TURKEY"
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
+   "line": "Every December, priests draw a clear liquid from his tomb in Bari. They call it manna.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "liquid",
+     "photo": "bari-tomb.jpg",
+     "icon": "bones",
+     "caption": "THE TOMB IN BARI",
+     "string": true
+    },
+    {
+     "t": "stamp",
+     "at": "manna",
+     "text": "EVIDENCE"
+    }
+   ]
+  },
+  {
+   "label": "CLUE 2",
+   "line": "But Venice says its sailors took the rest of his bones.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Venice",
+     "photo": "venice-lido.jpg",
+     "icon": "house",
+     "caption": "SAN NICOLO, VENICE",
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "THE TWIST",
+   "line": "Oxford dated a bone said to be his to the right century. Only DNA could prove it.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "Oxford",
+     "big": "1,700",
+     "small": "YEARS OLD (OXFORD)"
+    },
+    {
+     "t": "stamp",
+     "at": "DNA",
+     "text": "UNPROVEN"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "line": "Is it really him? Tell me what you think.",
+  "stamp": "UNSOLVED"
+ },
+ "description": "Sailors from Bari took the bones of Saint Nicholas from Myra in 1087, and Venice says it got the rest. A liquid called manna is drawn from the Bari tomb every 6 December, and in 2017 Oxford dated one of his relics to the fourth century. Only DNA could prove it is him.",
+ "tags": [
+  "#christmas",
+  "#santa",
+  "#mystery",
+  "#history"
+ ],
+ "facts": [
+  {
+   "claim": "Saint Nicholas, the model for Santa Claus, is buried in the Basilica di San Nicola in Bari, Italy, where his bones have been since 1087",
+   "source": "https://en.wikipedia.org/wiki/Saint_Nicholas"
+  },
+  {
+   "claim": "In 1087 sailors from Bari seized part of his remains from his burial church in Myra (Demre, Turkey); they arrived in Bari on 9 May 1087",
+   "source": "https://en.wikipedia.org/wiki/Saint_Nicholas"
+  },
+  {
+   "claim": "A flask of manna, a clear liquid, is extracted from his tomb in Bari every year on 6 December",
+   "source": "https://en.wikipedia.org/wiki/Saint_Nicholas"
+  },
+  {
+   "claim": "According to a Venetian chronicle, Venetian sailors took the remaining bones from Myra to Venice in 1100 (San Nicolo al Lido)",
+   "source": "https://en.wikipedia.org/wiki/Saint_Nicholas"
+  },
+  {
+   "claim": "In 2017 Oxford researchers Tom Higham and Georges Kazan radiocarbon-dated a pelvis fragment attributed to Saint Nicholas to the fourth century AD, when he is thought to have died (c. 343)",
+   "source": "https://www.ox.ac.uk/node/1421950"
+  },
+  {
+   "claim": "The researchers said science can only prove a relic is not authentic; they want DNA tests against the Bari and Venice relics to show it is the same person",
+   "source": "https://archaeology.org/news/2017/12/06/171206-saint-nicholas-relic/"
+  }
+ ],
+ "cta": "COMMENT YOUR THEORY",
+ "voice": "en-GB-RyanNeural",
+ "rate": "-4%",
+ "source": "claude",
+ "v2": true,
+ "factcheck": {
+  "ok": true,
+  "by": "claude + web research",
+  "checked_at": "2026-12-17"
+ },
+ "v3": true
+}

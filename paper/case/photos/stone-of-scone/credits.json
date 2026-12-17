@@ -1,0 +1,26 @@
+{
+ "coronation-chair.jpg": {
+  "title": "Coronation Chair and Stone of Scone.jpg",
+  "artist": "Anonymous engraver",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Coronation_Chair_and_Stone_of_Scone.jpg"
+ },
+ "westminster-abbey.jpg": {
+  "title": "Westminster Abbey front, 2017.jpg",
+  "artist": "Robert-brook",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Westminster_Abbey_front,_2017.jpg"
+ },
+ "arbroath-abbey.jpg": {
+  "title": "Arbroath Abbey - view along nave.jpg",
+  "artist": "Tom Parnell",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arbroath_Abbey_-_view_along_nave.jpg"
+ },
+ "replica.jpg": {
+  "title": "Replica of the Stone of Scone, Scone Palace, Scotland (8924541883).jpg",
+  "artist": "Aaron Bradley from Vancouver, Canada",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Replica_of_the_Stone_of_Scone,_Scone_Palace,_Scotland_(8924541883).jpg"
+ }
+}

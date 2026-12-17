@@ -1,0 +1,141 @@
+{
+ "case": "096",
+ "slug": "star-of-bethlehem",
+ "topic": "Star of Bethlehem",
+ "title": "The Star of Bethlehem",
+ "hook": "A famous painter turned the Christmas star into a blazing comet.",
+ "hook_style": "shock",
+ "headline": "What Was the Christmas Star, Really?",
+ "banner": [
+  "CHRISTMAS STAR.",
+  "WHAT WAS IT?"
+ ],
+ "site": "none",
+ "evidence": {
+  "photo": "giotto-magi.jpg",
+  "icon": "comet",
+  "caption": "GIOTTO, C. 1305"
+ },
+ "place": "BETHLEHEM",
+ "date": "C. 7-5 BC",
+ "folder": "BETHLEHEM",
+ "mood_music": "wonder",
+ "beats": [
+  {
+   "label": "THE CASE",
+   "line": "Wise men followed a star to Bethlehem. Only one gospel, Matthew, tells this story.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Wise",
+     "photo": "giotto-detail.jpg",
+     "icon": "person",
+     "caption": "THE WISE MEN"
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
+   "line": "The painter, Giotto, saw Halley's comet in 1301. Then he painted it above the manger.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "comet",
+     "photo": "halley-1986.jpg",
+     "icon": "comet",
+     "caption": "HALLEY'S COMET",
+     "string": true
+    },
+    {
+     "t": "stamp",
+     "at": "painted",
+     "text": "EVIDENCE"
+    }
+   ]
+  },
+  {
+   "label": "CLUE 2",
+   "line": "Kepler had another idea. Jupiter and Saturn met three times in 7 BC.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Kepler",
+     "photo": "kepler.jpg",
+     "icon": "person",
+     "caption": "JOHANNES KEPLER",
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "THE TWIST",
+   "line": "Chinese stargazers logged a strange light for seventy days. Nobody knows which one Matthew meant.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Chinese",
+     "photo": "chinese-star-chart.jpg",
+     "icon": "star",
+     "caption": "CHINESE STAR MAP"
+    },
+    {
+     "t": "stamp",
+     "at": "Nobody",
+     "text": "UNKNOWN"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "line": "Comet, planets, or a miracle? Tell me what you believe.",
+  "stamp": "UNSOLVED"
+ },
+ "description": "Only the Gospel of Matthew mentions the Star of Bethlehem. Giotto painted it as Halley's comet, Kepler pointed to a triple meeting of Jupiter and Saturn in 7 BC, and Chinese records note a new light around 5 BC. What it really was is still debated.",
+ "tags": [
+  "#christmas",
+  "#mystery",
+  "#history",
+  "#space"
+ ],
+ "facts": [
+  {
+   "claim": "Matthew is the only one of the four gospels that mentions the Star of Bethlehem or the Magi; it says the star led the Magi to Bethlehem",
+   "source": "https://en.wikipedia.org/wiki/Star_of_Bethlehem"
+  },
+  {
+   "claim": "Giotto saw Halley's Comet in 1301 and painted the Star of Bethlehem as a comet in his Adoration of the Magi in the Scrovegni Chapel (c. 1303-1305)",
+   "source": "https://en.wikipedia.org/wiki/Star_of_Bethlehem"
+  },
+  {
+   "claim": "ESA named its Giotto probe after the painter because he depicted Halley's Comet as the star in the Adoration of the Magi; the comet was visible from mid-September to November 1301",
+   "source": "https://www.esa.int/Science_Exploration/Space_Science/Giotto_overview"
+  },
+  {
+   "claim": "In 1614 Johannes Kepler determined that a series of three conjunctions of Jupiter and Saturn occurred in 7 BC",
+   "source": "https://en.wikipedia.org/wiki/Star_of_Bethlehem"
+  },
+  {
+   "claim": "Chinese and Korean stargazers recorded an object, possibly a comet or nova, around 5 BC that was observed for over seventy days",
+   "source": "https://en.wikipedia.org/wiki/Star_of_Bethlehem"
+  },
+  {
+   "claim": "There is no agreed explanation; comet, planetary conjunction, nova and a miraculous sign are all proposed",
+   "source": "https://en.wikipedia.org/wiki/Star_of_Bethlehem"
+  }
+ ],
+ "cta": "COMMENT YOUR THEORY",
+ "voice": "en-GB-RyanNeural",
+ "rate": "-4%",
+ "source": "claude",
+ "v2": true,
+ "factcheck": {
+  "ok": true,
+  "by": "claude + web research",
+  "checked_at": "2026-12-17"
+ },
+ "v3": true
+}
