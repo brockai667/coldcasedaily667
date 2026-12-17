@@ -1,33 +1,5 @@
 [
  {
-  "slug": "the-flannan-isles-lighthouse-mystery",
-  "date": "2026-10-15",
-  "site": "sea",
-  "music": null,
-  "title": "The Flannan Isles Lighthouse Mystery"
- },
- {
-  "slug": "the-sodder-children-fire",
-  "date": "2026-10-16",
-  "site": "mountains",
-  "music": null,
-  "title": "The Sodder Children Fire"
- },
- {
-  "slug": "amelia-earhart-s-final-flight",
-  "date": "2026-10-17",
-  "site": "sky",
-  "music": null,
-  "title": "Amelia Earhart's Final Flight"
- },
- {
-  "slug": "the-carroll-a-deering-mystery",
-  "date": "2026-10-20",
-  "site": "sea",
-  "music": null,
-  "title": "The Carroll A. Deering Mystery"
- },
- {
   "slug": "the-kaspar-hauser-mystery",
   "date": "2026-10-21",
   "site": "sky",
@@ -208,5 +180,33 @@
   "site": "mountains",
   "music": null,
   "title": "The Hope Diamond Curse"
+ },
+ {
+  "slug": "the-kalahari-sky-fireballs",
+  "date": "2026-11-16",
+  "site": "sky",
+  "music": null,
+  "title": "The Kalahari Sky Fireballs"
+ },
+ {
+  "slug": "the-montserrat-vanishing-hikers",
+  "date": "2026-11-17",
+  "site": "mountains",
+  "music": null,
+  "title": "The Montserrat Vanishing Hikers"
+ },
+ {
+  "slug": "the-gobi-desert-lights-mystery",
+  "date": "2026-11-18",
+  "site": "sky",
+  "music": null,
+  "title": "The Gobi Desert Lights Mystery"
+ },
+ {
+  "slug": "kettle-moraine-ufo-sightings",
+  "date": "2026-11-19",
+  "site": "mountains",
+  "music": null,
+  "title": "Kettle Moraine UFO Sightings"
  }
 ]
