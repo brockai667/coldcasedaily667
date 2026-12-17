@@ -88,7 +88,7 @@ jobs:
           for i in $(seq 1 "$N"); do python engine/factory_case.py --out ../output || exit 1; done
           ls -la ../output 2>/dev/null || true
 
-      - name: Samoučenie – len záznam výkonu videí (v2: bez týždenných experimentov, neblokuje)
+      - name: Samoučenie – len záznam výkonu videí (v2, bez týždenných experimentov, neblokuje)
         if: always() && github.event.inputs.publish != 'check'
         continue-on-error: true      # výpadok dashboardu/Groq nesmie zastaviť video ani doplnenie fronty
         env:
