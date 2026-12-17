@@ -12,6 +12,9 @@ on:
       publish:
         description: "Publikovať cez Buffer? (yes/no/check = len overiť token)"
         default: "no"
+      slot:
+        description: "Hodina zverejnenia (Bratislava), napr. 22 = dnes o 22:00"
+        default: "12"
   schedule:                          # 21:35 UTC = 23:35 Bratislava; GitHub cron tu mešká ~6 h (29.9.: 5 h 50 min), slot 12:00 SK
     - cron: "35 21 * * *"            # (BUFFER_SLOT_HOURS) musí stihnúť -> rezerva 12 h namiesto 8 h (pôvodne 01:35 UTC)
 
@@ -129,7 +132,7 @@ jobs:
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BUFFER_SLOT_HOURS: "12"      # 1 video denne o 12:00 Bratislava (rovnaký slot, na aký bol kanál zvyknutý)
+          BUFFER_SLOT_HOURS: ${{ github.event.inputs.slot || '12' }}      # 1 video denne o 12:00 Bratislava (rovnaký slot, na aký bol kanál zvyknutý)
           TIKTOK_PER_RUN: "0"          # user 27.10.: TikTok už nie cez Buffer, nahráva ho z mobilu appkou TikTok Nahrávač (popis ide do release 'captions')
         run: |
           cp config.example.json config.json
