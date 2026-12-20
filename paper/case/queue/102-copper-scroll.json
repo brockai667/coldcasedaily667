@@ -14,7 +14,12 @@
  "evidence": {
   "photo": "scroll-strip.jpg",
   "icon": "scroll",
-  "caption": "COPPER SCROLL"
+  "caption": "COPPER SCROLL",
+  "mark": [
+   0.5,
+   0.3,
+   0.22
+  ]
  },
  "place": "QUMRAN, CAVE 3",
  "date": "FOUND 14 MAR 1952",
@@ -23,6 +28,32 @@
  "beats": [
   {
    "label": "THE CASE",
+   "line": "Sixty-four hiding places, almost all gold or silver. One holds about thirty tons.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "Sixty-four",
+     "big": "64",
+     "small": "HIDING PLACES"
+    },
+    {
+     "t": "stamp",
+     "at": "gold",
+     "text": "GOLD, SILVER"
+    },
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "thirty",
+     "big": "30 tons",
+     "small": "OF SILVER",
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
    "line": "Explorers found it in a Dead Sea cave. Too brittle to open, it was sawed into strips.",
    "shots": [
     {
@@ -31,8 +62,7 @@
      "at": "Explorers",
      "photo": "qumran-caves.jpg",
      "icon": "scroll",
-     "caption": "QUMRAN CAVES",
-     "string": true
+     "caption": "QUMRAN CAVES"
     },
     {
      "t": "card",
@@ -42,32 +72,6 @@
      "icon": "scroll",
      "caption": "SAWED INTO STRIPS",
      "string": true
-    }
-   ]
-  },
-  {
-   "label": "CLUE 1",
-   "line": "It lists sixty-four hiding places, almost all with gold or silver.",
-   "shots": [
-    {
-     "t": "card",
-     "kind": "stat",
-     "at": "sixty-four",
-     "big": "64",
-     "small": "HIDING PLACES"
-    }
-   ]
-  },
-  {
-   "label": "CLUE 2",
-   "line": "One spot alone holds about thirty tons of silver.",
-   "shots": [
-    {
-     "t": "card",
-     "kind": "stat",
-     "at": "thirty",
-     "big": "30 tons",
-     "small": "OF SILVER"
     }
    ]
   },

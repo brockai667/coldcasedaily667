@@ -201,6 +201,7 @@ def v2_problems(S):
 
 PHOTO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "case", "photos")
 V3_MAX_CARDS, V3_LINE_WORDS = 5, 18
+V3_HOOK_WORDS = 12   # rychly zaciatok (20. 12.): dlhsi hak = spis sa otvori az po ~3,5 s (tam odchadzala 1/3 divakov)
 
 
 def _free(lic):
@@ -239,6 +240,8 @@ def v3_problems(S, photo_dir=None):
         out.append("evidence has no photo (v3: the detective holds a real photo of the object)")
     else:
         photo_ok(ev["photo"], "evidence")
+    if len(str(S.get("hook") or "").split()) > V3_HOOK_WORDS:
+        out.append(f"hook: {len(str(S.get('hook')).split())} words (v3 max {V3_HOOK_WORDS}: the file must open with the photo by ~3 s)")
     beats = [b for b in (S.get("beats") or []) if isinstance(b, dict)]
     cards = 0
     for bi, b in enumerate(beats):

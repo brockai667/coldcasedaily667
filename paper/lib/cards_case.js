@@ -344,7 +344,8 @@ PF.cards = (function () {
     PF.add(document.getElementById("cd_cards"), '<g id="' + q + '" opacity="0" transform="translate(' + f1(s.x) + " " + f1(s.y) + ')"><g id="' + q + '_b">' +
       R(-W / 2 + 16, -H / 2 + 36, W, H, "#120a06", 4, ' id="' + q + '_ss" opacity="0" filter="url(#soft)"') + R(-W / 2 + 5, -H / 2 + 11, W, H, "#120a06", 4, ' id="' + q + '_hs" opacity="0" filter="url(#soft6)"') +
       b.m + '<g id="' + q + '_pin">' + pinHead(0, py, 0) + "</g></g></g>");
-    var S0 = { tx: 0, ty: -140, r: s.r + 4, s: 1.08 };   // stav pred pripnutim (a po out/clear): vyssie, blizsie ku kamere
+    var K1 = +o.scale > 0 ? +o.scale : 1;   // v3 rychly zaciatok: velka karta (fotka dokazu), inak 1
+    var S0 = { tx: 0, ty: -140, r: s.r + 4, s: 1.08 * K1 };   // stav pred pripnutim (a po out/clear): vyssie, blizsie ku kamere
     PF.P(q + "_b", 0, 0, S0); PF.P(q + "_pin", 0, py, { s: 0 });
     reds.forEach(function (z) { PF.P(z[0], z[1], z[2], { sx: 0 }); });
     if (b.mk) PF.P(b.mk[0], b.mk[1], b.mk[2], { s: 0 });
@@ -352,8 +353,8 @@ PF.cards = (function () {
     c.pin = function (t) {               // spadne zhora (0.42 s, tien z mekkeho na tvrdy), dosadne, spendlik sa zabodne; potom pise stroj
       if (c.on) return; c.on = true;
       PF.O("#" + q, 0, 1, t, 0.08); PF.O("#" + q + "_ss", 0.6, 0, t, 0.42, "power1.in"); PF.O("#" + q + "_hs", 0, 0.5, t + 0.16, 0.26);
-      PF.X(q + "_b", { ty: 0, s: 1, r: s.r }, t, 0.42, "power2.out");
-      PF.X(q + "_b", { s: 0.982, r: s.r - 0.6 }, t + 0.42, 0.06, "power1.out"); PF.X(q + "_b", { s: 1, r: s.r }, t + 0.48, 0.24, "back.out(3)");
+      PF.X(q + "_b", { ty: 0, s: K1, r: s.r }, t, 0.42, "power2.out");
+      PF.X(q + "_b", { s: 0.982 * K1, r: s.r - 0.6 }, t + 0.42, 0.06, "power1.out"); PF.X(q + "_b", { s: K1, r: s.r }, t + 0.48, 0.24, "back.out(3)");
       PF.X(q + "_pin", { s: 1 }, t + 0.4, 0.22, "back.out(3.5)");
       if (b.mk) PF.X(b.mk[0], { s: 1 }, t + 0.72, 0.3, "back.out(2.6)");
       var tt = t + 0.62; typed.forEach(function (z) { tt = typewrite("#" + z[0], z[1], tt, 26) + 0.06; });
@@ -362,7 +363,7 @@ PF.cards = (function () {
       if (!c.on) return; c.on = false;
       var d = s.x < 540 ? -1 : 1, z = t + 0.36;
       c.strs.forEach(function (r) { strOff(r, t, 0.15); });
-      PF.X(q + "_b", { tx: d * 170, ty: -320, r: s.r + d * 22, s: 1.1 }, t, 0.35, "power2.in"); PF.O("#" + q, 1, 0, t + 0.14, 0.21);
+      PF.X(q + "_b", { tx: d * 170, ty: -320, r: s.r + d * 22, s: 1.1 * K1 }, t, 0.35, "power2.in"); PF.O("#" + q, 1, 0, t + 0.14, 0.21);
       PF.X(q + "_b", S0, z, 0); PF.X(q + "_pin", { s: 0 }, z, 0); PF.O("#" + q + "_hs", 0.5, 0, z, 0);
       reds.forEach(function (r) { PF.X(r[0], { sx: 0 }, z, 0); }); if (b.mk) PF.X(b.mk[0], { s: 0 }, z, 0);
       typed.forEach(function (y) { PF.S("#" + y[0], { textContent: "" }, z); });

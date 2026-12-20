@@ -47,6 +47,7 @@ LIM = {"banner": 18, "label": 14, "caption": 22, "big": 8, "small": 18, "note": 
 MAX_CARDS, MAX_SHOTS, MAX_BEATS = 5, 4, 7
 GAP, TAIL = 0.15, 1.6
 TAIL_V3, RATE_V3 = 1.15, "+8%"   # v3 (19. 11., Damian: "zrychlit zaciatok, koniec aj stred")   # v2 (15.11.): pauza medzi vetami 0.55 -> 0.15 (polovica divakov odchadzala v 4.-9. s)
+FAST_CAM, FAST_Z = (2.3, 713, 1022), 1.95   # v3 rychly zaciatok: kamera snimku 0 (zoom, stred fotky dokazu na obale) a zoom po usadeni
 CHROME_SFX = dict(compose.CHROME_SFX, file=("tick.wav", 0.9))   # zvuk nadpisu beatu v chrome file (compose.py sa nemeni)
 KIT = {"chrome": "file", "trans": "page", "pres": "full", "cam": "calm"}
 LIBS = ["core.js", "fx.js", "env_case.js", "cards_case.js", "detective.js"]
@@ -354,6 +355,14 @@ class CaseComposer(compose.Composer):
         cap = self.cut("evidence", up(ev.get("caption")), LIM["caption"])
         S["evidence"] = {"img": evp[0], "caption": cap} if evp else {"icon": ic, "caption": cap} if ic in ICONS else None
         S["_v3"] = bool(evp) or S.get("detective") in (True, 1, "true", "yes")   # v3 = detektiv + vnutro spisu
+        # v3 rychly zaciatok (20. 12., analytika: 1/3 divakov odchadzala v 4.-5. s pri prazdnom spise): snimok 0 = velka fotka dokazu,
+        # spis sa otvori uz s pripnutou fotkou dokazu (karta 0, slot 0). "open": "classic" = povodny zaciatok.
+        S["_fast"] = bool(evp) and S["_v3"] and str(S.get("open") or "").lower() != "classic"
+        if S["_fast"]:
+            S["_evcard"] = {"kind": "photo", "img": evp[0], "credit": evp[1], "caption": cap}
+            m = ev.get("mark")
+            S["_evmark"] = [num(m[0], 0.5, 0.1, 0.9), num(m[1], 0.5, 0.1, 0.9), num(m[2] if len(m) > 2 else 0.2, 0.2, 0.06, 0.4)] \
+                if isinstance(m, (list, tuple)) and len(m) >= 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in m[:3]) else None
         S["place"] = self.cut("place", up(S.get("place")), LIM["sheet"])
         S["date"] = self.cut("date", up(S.get("date")), LIM["sheet"])
         S["folder"] = self.cut("folder", up(S.get("folder") or S["topic"]), LIM["folder"])
@@ -502,6 +511,8 @@ class CaseComposer(compose.Composer):
                 E(f"var {c} = PF.cards.make({js(o)[:-1]}, slot: env.slot({sh['ci']}) }});")
                 if sh["ci"] == 4:                         # 5. karta ide do stredu navrch: skorsie peciatky by lezali cez nu
                     E(f"PF.cards.stampsOff({v});")
+                if sh["ci"] == 2 and self.S.get("_fast"):  # rychly zaciatok: velka fotka dokazu drzi dolnu polovicu spisu, 3. karta ju vystrieda
+                    E(f"C0.out({v} - 0.1);")
                 E(f"{c}.pin({v}); BOARD.push({c}.id || {js(cid)});")
                 self.fx("paper.wav", sfx, 0, 0.55)
                 self.fx("pinpush.wav", sfx, 0.42, 0.8)
@@ -578,7 +589,32 @@ class CaseComposer(compose.Composer):
 
         # ---------- HOOK
         E("\n// ===== HOOK: stol, fascikel sa otvori, pisaci stroj (prvy snimok = posledny)")
-        if S["_v3"]:                                      # v3: detektiv povie hak pri zatvorenom spise s fotkou dokazu, potom spis otvori
+        if S["_fast"]:                                    # v3 rychly zaciatok (20. 12.): snimok 0 = fotka dokazu cez celu sirku, hybe sa hned
+            E("var EVX = %d, EVY = %d, tP = Math.max(1.2, T.b1 - 1.0);   // stred fotky na obale (svet) -> na obrazovke ~540, 850" % FAST_CAM[1:])
+            E('PF.CAM(%s, EVX, EVY, 0, 0); PF.CAM(%s, EVX, EVY, 0, 0.45, "power3.out");   // naraz: fotka sa usadi do 0,45 s' % (FAST_CAM[0], FAST_Z))
+            mk = S.get("_evmark")
+            if mk:                                        # cerveny kruzok fixkou na detail fotky (evidence.mark [x, y, r] v 0..1)
+                x, y, r = 496 + 424 * mk[0], 760 + 424 * mk[1], 424 * mk[2]
+                d = (f"M{x - r * 1.08:.1f} {y - r * 0.1:.1f} C{x - r * 1.1:.1f} {y - r * 1.05:.1f} {x + r * 1.12:.1f} {y - r * 1.06:.1f} {x + r * 1.06:.1f} {y + r * 0.05:.1f} "
+                     f"C{x + r:.1f} {y + r * 1.08:.1f} {x - r * 1.12:.1f} {y + r * 1.02:.1f} {x - r * 0.98:.1f} {y - r * 0.32:.1f}")
+                E(f'PF.add("cf_evPol", \'<path id="cf_evMk" d="{d}" fill="none" stroke="#c9382d" stroke-width="6" stroke-linecap="round" opacity="0.92"/>\');')
+                E('var tM = Math.min(0.85, tP - 0.5); PF.draw("cf_evMk", tM, 0.4, "power1.inOut");   // krouzok sa nakresli')
+                E('PF.S("#cf_evMk", { attr: { "stroke-dashoffset": document.getElementById("cf_evMk").getAttribute("stroke-dashoffset") } }, T.b1 + 0.5);   // spat pre slucku')
+                self.fx("stringzip.wav", "t:0", 0.85, 0.4)
+                E(f'PF.CAM({FAST_Z + 0.13}, EVX, EVY - 10, 0.45, tP - 0.45, "sine.inOut");   // pomaly najazd')
+            else:                                         # bez krouzku: druhy naraz na detail (nove na obrazovke kazdu ~1 s)
+                E(f'PF.CAM({FAST_CAM[0]}, EVX, EVY - 40, Math.min(1.0, tP - 0.5), 0.25, "power2.out");')
+                E(f'PF.CAM({FAST_CAM[0] + 0.08}, EVX, EVY - 40, Math.min(1.25, tP - 0.25), Math.max(0.2, tP - 1.25), "sine.inOut");')
+            E('PF.CAM(1.1, 640, 1000, tP, 0.55, "power2.inOut");   // odjazd: detektiv a spis, spis sa otvori')
+            E('PF.det.idle(0, T.b1 - 0.75); PF.det.talk("hook");')
+            E("PF.det.open(T.b1 - 0.7); env.folder(true, T.b1 - 0.62);   // detektiv otvori spis")
+            E("PF.det.hide(T.b1 - 0.4, 0.4);")
+            self.fx("paper.wav", "b1", -0.62, 0.6)
+            ev = S["_evcard"]
+            E(f"var C0 = PF.cards.make({js(dict(ev, id='cd0'))[:-1]}, slot: {{ x: 540, y: 1150, r: -1.5 }}, scale: 1.3 }});   // velka fotka dokazu je v spise uz pri otvoreni")
+            E('C0.pin(T.b1 - 0.78); BOARD.push(C0.id || "cd0");   // pripnuta pod prechodom, po otvoreni uz lezi (dolna polovica)')
+            self.last, self.last_kind = "C0", "photo"
+        elif S["_v3"]:                                    # v3: detektiv povie hak pri zatvorenom spise s fotkou dokazu, potom spis otvori
             E('PF.CAM(1.08, 700, 1010, 0, T.b1 - 0.05, "sine.inOut");   // pomaly najazd na fotku dokazu')
             E('PF.det.idle(0, T.b1 - 0.75); PF.det.talk("hook");')
             E("PF.det.open(T.b1 - 0.7); env.folder(true, T.b1 - 0.62);   // detektiv otvori spis")
@@ -654,7 +690,11 @@ class CaseComposer(compose.Composer):
         E('PF.O("#day", 1, 0, tc, 0.3);')
         E(f"PF.DRIFTTO(1.06, {'620, 840' if S['_v3'] else '540, 1000'}, T.end, Math.max(0.5, tc - T.end));   // verdikt: pomaly najazd na peciatku")
         E("PF.cards.clear(tc);")
-        E('env.scene("desk", tc + 0.15); PF.CAM(1, 540, 960, tc + 0.15, 0); PF.DRIFT(1, 0, 0, tc + 0.15, 0);')
+        if S["_fast"]:                                    # spat na velku fotku dokazu = snimok 0 (najazd do nej)
+            E(f'env.scene("desk", tc + 0.15); PF.CAM({FAST_CAM[0] - 0.12}, EVX, EVY, tc + 0.15, 0); PF.DRIFT(1, 0, 0, tc + 0.15, 0);')
+            E(f'PF.CAM({FAST_CAM[0]}, EVX, EVY, tc + 0.16, Math.max(0.2, T.tot - tc - 0.17), "sine.in");')
+        else:
+            E('env.scene("desk", tc + 0.15); PF.CAM(1, 540, 960, tc + 0.15, 0); PF.DRIFT(1, 0, 0, tc + 0.15, 0);')
         q = 0.3 if S["_v3"] else 0.55
         E(f"env.folder(false, tc + {q});")
         E(f"env.lamp(1, tc + {q}, 0.3);")

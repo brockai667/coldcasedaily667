@@ -162,8 +162,9 @@ def t_v3_rules():                        # v3 (19. 11.): fotky s licenciou, prva
     bad["beats"][0]["shots"][0]["at"] = "shipwreck"                      # prva karta nie na prvom slove
     bad["beats"][0]["shots"][1].update({"photo": "b.jpg", "at": "rocks"})  # NC licencia + kotva mimo vety
     bad["evidence"]["photo"] = "missing.jpg"
+    bad["hook"] = "This one strange thing is a list of very many hidden places nobody found."   # 14 slov > V3_HOOK_WORDS
     p = " | ".join(cr.v3_problems(bad, d))
-    for k in ("first word", "free license", "not a word", "missing"):
+    for k in ("first word", "free license", "not a word", "missing", "hook:"):
         assert k in p, (k, p)
 
 
