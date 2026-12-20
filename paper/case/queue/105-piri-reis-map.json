@@ -3,7 +3,7 @@
  "slug": "piri-reis-map",
  "topic": "Piri Reis Map",
  "title": "The Piri Reis Map",
- "hook": "This gazelle-skin map shows America, and an Ottoman admiral drew it.",
+ "hook": "This map on gazelle skin showed America in 1513.",
  "hook_style": "shock",
  "headline": "The Admiral's Map Drawn on Gazelle Skin",
  "banner": [
@@ -14,7 +14,12 @@
  "evidence": {
   "photo": "map-full.jpg",
   "icon": "scroll",
-  "caption": "PIRI REIS MAP"
+  "caption": "PIRI REIS MAP",
+  "mark": [
+   0.45,
+   0.66,
+   0.2
+  ]
  },
  "place": "GALLIPOLI",
  "date": "1513 (919 AH)",
@@ -23,6 +28,24 @@
  "beats": [
   {
    "label": "THE CASE",
+   "line": "Only one third of this map survives. The rest is missing.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "Only",
+     "big": "1/3",
+     "small": "SURVIVES"
+    },
+    {
+     "t": "stamp",
+     "at": "missing",
+     "text": "MISSING"
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
    "line": "Admiral Piri Reis drew it in 1513, copying about twenty older maps, even one linked to Columbus.",
    "shots": [
     {
@@ -30,12 +53,13 @@
      "kind": "stat",
      "at": "Admiral",
      "big": "1513",
-     "small": "PIRI REIS DREW IT"
+     "small": "PIRI REIS DREW IT",
+     "string": true
     }
    ]
   },
   {
-   "label": "CLUE 1",
+   "label": "CLUE 2",
    "line": "Then it sat forgotten in a palace library until 1929.",
    "shots": [
     {
@@ -50,7 +74,7 @@
    ]
   },
   {
-   "label": "CLUE 2",
+   "label": "THE TWIST",
    "line": "Its southern coast runs sideways, so some claim it shows Antarctica. Historians disagree.",
    "shots": [
     {
@@ -71,26 +95,6 @@
      "t": "stamp",
      "at": "disagree",
      "text": "DISPUTED"
-    }
-   ]
-  },
-  {
-   "label": "THE TWIST",
-   "line": "Only one third of the map survives. The rest is missing.",
-   "shots": [
-    {
-     "t": "card",
-     "kind": "photo",
-     "at": "third",
-     "photo": "map-full.jpg",
-     "icon": "scroll",
-     "caption": "WHAT SURVIVES",
-     "string": true
-    },
-    {
-     "t": "stamp",
-     "at": "missing",
-     "text": "MISSING"
     }
    ]
   }

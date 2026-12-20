@@ -3,7 +3,7 @@
  "slug": "shugborough-inscription",
  "topic": "Shugborough Inscription",
  "title": "The Shugborough Inscription",
- "hook": "This garden monument hides eight letters that nobody can decode.",
+ "hook": "This garden monument hides eight letters nobody has decoded.",
  "hook_style": "shock",
  "headline": "The Garden Monument With an Unbreakable Code",
  "banner": [
@@ -14,7 +14,12 @@
  "evidence": {
   "photo": "monument.jpg",
   "icon": "tablet",
-  "caption": "SHEPHERD'S MONUMENT"
+  "caption": "SHEPHERD'S MONUMENT",
+  "mark": [
+   0.5,
+   0.84,
+   0.13
+  ]
  },
  "place": "SHUGBOROUGH, ENGLAND",
  "date": "BUILT C. 1750",
@@ -23,6 +28,20 @@
  "beats": [
   {
    "label": "THE CASE",
+   "line": "Eight letters that spell no word, between a D and an M.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Eight",
+     "photo": "letters.jpg",
+     "icon": "cipher",
+     "caption": "O U O S V A V V"
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
    "line": "Thomas Anson built it in his English garden around 1750.",
    "shots": [
     {
@@ -44,7 +63,7 @@
    ]
   },
   {
-   "label": "CLUE 1",
+   "label": "CLUE 2",
    "line": "Its carving copies a famous painting, flipped like a mirror, with small changes.",
    "shots": [
     {
@@ -54,21 +73,6 @@
      "photo": "poussin.jpg",
      "icon": "eye",
      "caption": "POUSSIN'S PAINTING",
-     "string": true
-    }
-   ]
-  },
-  {
-   "label": "CLUE 2",
-   "line": "Under it sit eight letters that spell no word, between a D and an M.",
-   "shots": [
-    {
-     "t": "card",
-     "kind": "photo",
-     "at": "letters",
-     "photo": "letters.jpg",
-     "icon": "cipher",
-     "caption": "O U O S V A V V",
      "string": true
     }
    ]

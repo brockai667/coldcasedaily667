@@ -3,7 +3,7 @@
  "slug": "dorabella-cipher",
  "topic": "Dorabella Cipher",
  "title": "The Dorabella Cipher",
- "hook": "This scrap of paper is a secret message nobody can read.",
+ "hook": "This note from a famous composer has never been read.",
  "hook_style": "shock",
  "headline": "A Composer's Secret Note That Nobody Can Read",
  "banner": [
@@ -14,7 +14,12 @@
  "evidence": {
   "photo": "cipher-note.jpg",
   "icon": "cipher",
-  "caption": "THE NOTE"
+  "caption": "THE NOTE",
+  "mark": [
+   0.35,
+   0.43,
+   0.2
+  ]
  },
  "place": "MALVERN, ENGLAND",
  "date": "14 JULY 1897",
@@ -23,6 +28,25 @@
  "beats": [
   {
    "label": "THE CASE",
+   "line": "Eighty-seven little loops. Even the woman who got it could not read it.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Eighty-seven",
+     "photo": "cipher-detail.jpg",
+     "icon": "cipher",
+     "caption": "87 LITTLE LOOPS"
+    },
+    {
+     "t": "stamp",
+     "at": "read",
+     "text": "UNREAD"
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
    "line": "Edward Elgar, a famous composer, sent it to a young woman, Dora.",
    "shots": [
     {
@@ -31,28 +55,14 @@
      "at": "Edward",
      "photo": "elgar.jpg",
      "icon": "person",
-     "caption": "EDWARD ELGAR"
-    }
-   ]
-  },
-  {
-   "label": "CLUE 1",
-   "line": "It has 87 symbols in three lines, little loops turned in different ways.",
-   "shots": [
-    {
-     "t": "card",
-     "kind": "photo",
-     "at": "87",
-     "photo": "cipher-detail.jpg",
-     "icon": "cipher",
-     "caption": "87 LITTLE LOOPS",
+     "caption": "EDWARD ELGAR",
      "string": true
     }
    ]
   },
   {
    "label": "CLUE 2",
-   "line": "Even Dora could not read it. She kept it for forty years.",
+   "line": "She kept it for forty years before the world saw it.",
    "shots": [
     {
      "t": "card",
@@ -61,11 +71,6 @@
      "big": "40",
      "small": "YEARS KEPT",
      "string": true
-    },
-    {
-     "t": "stamp",
-     "at": "read",
-     "text": "UNREAD"
     }
    ]
   },
