@@ -1,12 +1,5 @@
 [
  {
-  "slug": "the-patterson-gimlin-bigfoot-film",
-  "date": "2026-10-24",
-  "site": "mountains",
-  "music": null,
-  "title": "The Patterson-Gimlin Bigfoot Film"
- },
- {
   "slug": "the-mexican-zone-of-silence",
   "date": "2026-10-25",
   "site": "mountains",
@@ -208,5 +201,12 @@
   "site": "mountains",
   "music": null,
   "title": "The Christmas Theft of the Stone of Scone"
+ },
+ {
+  "slug": "copper-scroll",
+  "date": "2026-12-21",
+  "site": "mountains",
+  "music": null,
+  "title": "The Copper Scroll"
  }
 ]
