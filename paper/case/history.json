@@ -1,12 +1,5 @@
 [
  {
-  "slug": "the-mexican-zone-of-silence",
-  "date": "2026-10-25",
-  "site": "mountains",
-  "music": null,
-  "title": "The Mexican Zone of Silence"
- },
- {
   "slug": "the-green-children-of-woolpit",
   "date": "2026-10-27",
   "site": "mountains",
@@ -208,5 +201,12 @@
   "site": "mountains",
   "music": null,
   "title": "The Copper Scroll"
+ },
+ {
+  "slug": "dorabella-cipher",
+  "date": "2026-12-22",
+  "site": "mountains",
+  "music": null,
+  "title": "The Dorabella Cipher"
  }
 ]
