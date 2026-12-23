@@ -1,12 +1,5 @@
 [
  {
-  "slug": "the-green-children-of-woolpit",
-  "date": "2026-10-27",
-  "site": "mountains",
-  "music": null,
-  "title": "The Green Children of Woolpit"
- },
- {
   "slug": "the-kensington-runestone",
   "date": "2026-10-28",
   "site": "mountains",
@@ -208,5 +201,12 @@
   "site": "mountains",
   "music": null,
   "title": "The Dorabella Cipher"
+ },
+ {
+  "slug": "shugborough-inscription",
+  "date": "2026-12-23",
+  "site": "mountains",
+  "music": null,
+  "title": "The Shugborough Inscription"
  }
 ]
