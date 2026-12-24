@@ -1,12 +1,5 @@
 [
  {
-  "slug": "the-kensington-runestone",
-  "date": "2026-10-28",
-  "site": "mountains",
-  "music": null,
-  "title": "The Kensington Runestone"
- },
- {
   "slug": "the-coso-artifact",
   "date": "2026-10-29",
   "site": "mountains",
@@ -208,5 +201,12 @@
   "site": "mountains",
   "music": null,
   "title": "The Shugborough Inscription"
+ },
+ {
+  "slug": "piri-reis-map",
+  "date": "2026-12-24",
+  "site": "mountains",
+  "music": null,
+  "title": "The Piri Reis Map"
  }
 ]
