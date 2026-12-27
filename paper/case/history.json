@@ -1,12 +1,5 @@
 [
  {
-  "slug": "the-coso-artifact",
-  "date": "2026-10-29",
-  "site": "mountains",
-  "music": null,
-  "title": "The Coso Artifact"
- },
- {
   "slug": "the-rongorongo-script-enigma",
   "date": "2026-10-30",
   "site": "sea",
@@ -208,5 +201,12 @@
   "site": "mountains",
   "music": null,
   "title": "The Piri Reis Map"
+ },
+ {
+  "slug": "lycurgus-cup",
+  "date": "2026-12-27",
+  "site": "mountains",
+  "music": null,
+  "title": "The Lycurgus Cup"
  }
 ]
