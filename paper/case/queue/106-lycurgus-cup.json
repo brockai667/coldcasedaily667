@@ -1,0 +1,149 @@
+{
+ "case": "106",
+ "slug": "lycurgus-cup",
+ "topic": "Lycurgus Cup",
+ "title": "The Lycurgus Cup",
+ "hook": "This green Roman cup turns red when light shines through it.",
+ "hook_style": "shock",
+ "headline": "The Roman Cup That Turns From Green to Red",
+ "banner": [
+  "SHINE A LIGHT.",
+  "IT TURNS RED."
+ ],
+ "site": "none",
+ "evidence": {
+  "photo": "cup-green.jpg",
+  "icon": "question",
+  "caption": "LYCURGUS CUP"
+ },
+ "place": "ROMAN EMPIRE",
+ "date": "4TH CENTURY AD",
+ "folder": "LYCURGUS CUP",
+ "mood_music": "wonder",
+ "beats": [
+  {
+   "label": "THE CASE",
+   "line": "Blood red. It's the same cup, and it's over sixteen hundred years old.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Blood",
+     "photo": "cup-red.jpg",
+     "icon": "question",
+     "caption": "LIT FROM BEHIND"
+    },
+    {
+     "t": "focus",
+     "at": "same",
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
+   "line": "The secret is gold and silver, in specks a thousand times smaller than table salt.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "specks",
+     "big": "1/1000",
+     "small": "OF A SALT GRAIN",
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "CLUE 2",
+   "line": "Scientists recreated the glass in 2026. Just moving it inside the furnace changed the color.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "glass",
+     "photo": "furnace.jpg",
+     "icon": "question",
+     "caption": "A GLASS FURNACE"
+    },
+    {
+     "t": "focus",
+     "at": "furnace",
+     "dur": 1.3
+    }
+   ]
+  },
+  {
+   "label": "THE TWIST",
+   "line": "Nobody knows if the Romans planned this. The gold may have slipped in by accident.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "Romans",
+     "photo": "cup-top.jpg",
+     "icon": "question",
+     "caption": "PLANNED OR LUCK?",
+     "string": true
+    },
+    {
+     "t": "focus",
+     "at": "gold",
+     "dur": 1.8
+    }
+   ]
+  }
+ ],
+ "end": {
+  "line": "Genius or luck? Tell me your theory.",
+  "stamp": "UNSOLVED"
+ },
+ "description": "The Lycurgus Cup is a Roman glass cup that looks green until light shines through it, then it glows red. Tiny specks of gold and silver do it, but nobody knows if its makers planned it.",
+ "tags": [
+  "#unexplained",
+  "#mystery",
+  "#history",
+  "#ancientrome"
+ ],
+ "facts": [
+  {
+   "claim": "The cup looks green when lit from the front and blood-red when lit from behind",
+   "source": "https://www.smithsonianmag.com/history/this-1600-year-old-goblet-shows-that-the-romans-were-nanotechnology-pioneers-787224/"
+  },
+  {
+   "claim": "It is a Roman glass cage cup from the 4th century (about 290-325 AD), about 1,600-1,700 years old",
+   "source": "https://en.wikipedia.org/wiki/Lycurgus_Cup"
+  },
+  {
+   "claim": "The effect comes from gold and silver particles as small as 50 nm, less than one-thousandth the size of a grain of table salt",
+   "source": "https://www.smithsonianmag.com/history/this-1600-year-old-goblet-shows-that-the-romans-were-nanotechnology-pioneers-787224/"
+  },
+  {
+   "claim": "University of Sheffield researchers led by Lisa Hollands recreated the color-changing glass, reported October 2026 (a less exact version was made in the 1960s)",
+   "source": "https://www.smithsonianmag.com/smart-news/romans-made-color-changing-glass-with-ancient-nanotechnology-scientists-just-discovered-how-to-replicate-the-1600-year-old-marvel-180989766/"
+  },
+  {
+   "claim": "If the glass went in a different position in the furnace, the color came out differently (Ian Freestone)",
+   "source": "https://www.smithsonianmag.com/smart-news/romans-made-color-changing-glass-with-ancient-nanotechnology-scientists-just-discovered-how-to-replicate-the-1600-year-old-marvel-180989766/"
+  },
+  {
+   "claim": "Researchers still do not know whether the makers added the gold and silver on purpose or whether it entered by contamination",
+   "source": "https://www.zmescience.com/other/art-other/lycurgus-cup-recreating-sheffield-uni/"
+  },
+  {
+   "claim": "The process remains unclear and was probably discovered by accidental contamination with gold and silver dust",
+   "source": "https://en.wikipedia.org/wiki/Lycurgus_Cup"
+  }
+ ],
+ "cta": "COMMENT YOUR THEORY",
+ "voice": "en-GB-RyanNeural",
+ "rate": "-4%",
+ "source": "claude",
+ "v2": true,
+ "factcheck": {
+  "ok": true,
+  "by": "claude + web research",
+  "checked_at": "2026-12-27"
+ },
+ "v3": true
+}
