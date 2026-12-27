@@ -1,0 +1,154 @@
+{
+ "case": "107",
+ "slug": "roman-dodecahedron",
+ "topic": "Roman Dodecahedron",
+ "title": "The Roman Dodecahedron",
+ "hook": "Nobody knows what this strange Roman object was for.",
+ "hook_style": "mystery",
+ "headline": "The Roman Object Nobody Can Explain",
+ "banner": [
+  "12 HOLES.",
+  "ZERO ANSWERS."
+ ],
+ "site": "none",
+ "evidence": {
+  "photo": "dodecahedron.jpg",
+  "icon": "question",
+  "caption": "ROMAN DODECAHEDRON",
+  "mark": [
+   0.64,
+   0.45,
+   0.12
+  ]
+ },
+ "place": "TONGEREN, BELGIUM",
+ "date": "150-400 AD",
+ "folder": "DODECAHEDRON",
+ "mood_music": "wonder",
+ "beats": [
+  {
+   "label": "THE CASE",
+   "line": "About one hundred and thirty have been found. No Roman writing mentions them.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "About",
+     "photo": "strasbourg-two.jpg",
+     "icon": "question",
+     "caption": "ABOUT 130 FOUND"
+    },
+    {
+     "t": "stamp",
+     "at": "mentions",
+     "text": "NO RECORDS"
+    }
+   ]
+  },
+  {
+   "label": "CLUE 1",
+   "line": "They have twelve flat sides, holes of different sizes, and twenty little knobs.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "photo",
+     "at": "twelve",
+     "photo": "vienne-holes.jpg",
+     "icon": "magnifier",
+     "caption": "12 SIDES, 20 KNOBS",
+     "string": true,
+     "mark": [
+      0.36,
+      0.61,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "CLUE 2",
+   "line": "They turn up in France, Germany and Britain, but never in Italy.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "never",
+     "big": "0",
+     "small": "FOUND IN ITALY",
+     "string": true
+    }
+   ]
+  },
+  {
+   "label": "THE TWIST",
+   "line": "There are over fifty theories: a measuring tool, a toy, a fortune-telling gadget. Nobody can prove any.",
+   "shots": [
+    {
+     "t": "card",
+     "kind": "stat",
+     "at": "fifty",
+     "big": "50+",
+     "small": "THEORIES",
+     "string": true
+    },
+    {
+     "t": "stamp",
+     "at": "prove",
+     "text": "NO PROOF"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "line": "What was it for? Tell me your theory.",
+  "stamp": "UNSOLVED"
+ },
+ "description": "About 130 hollow bronze dodecahedra have been found across the northern Roman Empire. No Roman text mentions them, and nobody can prove what they were for.",
+ "tags": [
+  "#unexplained",
+  "#mystery",
+  "#archaeology",
+  "#history"
+ ],
+ "facts": [
+  {
+   "claim": "About 130 Roman dodecahedra are known; none is mentioned in contemporary accounts or pictures",
+   "source": "https://en.wikipedia.org/wiki/Roman_dodecahedron"
+  },
+  {
+   "claim": "About 130 dodecahedra are known and Roman literature contains no descriptions or drawings of them",
+   "source": "https://www.popsci.com/science/ancient-mystery-object/"
+  },
+  {
+   "claim": "Each has twelve flat pentagonal faces with a circular hole of varying diameter, and a knob at each of the 20 corners",
+   "source": "https://en.wikipedia.org/wiki/Roman_dodecahedron"
+  },
+  {
+   "claim": "Twelve pentagon-shaped faces with holes of varying size and a knob at each of its 20 corners",
+   "source": "https://www.popsci.com/science/ancient-mystery-object/"
+  },
+  {
+   "claim": "They have been found in France, Germany, Britain and other countries, but not in Italy",
+   "source": "https://www.livescience.com/archaeology/romans/roman-dodecahedron-a-mysterious-12-sided-object-that-has-baffled-archaeologists-for-centuries"
+  },
+  {
+   "claim": "More than fifty explanations have been published, including a survey instrument, a child's toy and a fortune-telling device; the purpose remains unknown",
+   "source": "https://en.wikipedia.org/wiki/Roman_dodecahedron"
+  },
+  {
+   "claim": "The pictured example (evidence photo) is bronze, 150-400 AD, found in Tongeren and kept in the Gallo-Roman Museum there",
+   "source": "https://commons.wikimedia.org/wiki/File:Pentagon-dodeca%C3%ABder_in_brons,_150_tot_400_NC,_vindplaats-_Tongeren,_Leopoldwal,_1939,_collectie_Gallo-Romeins_Museum_Tongeren,_4002.jpg"
+  }
+ ],
+ "cta": "COMMENT YOUR THEORY",
+ "voice": "en-GB-RyanNeural",
+ "rate": "-4%",
+ "source": "claude",
+ "v2": true,
+ "factcheck": {
+  "ok": true,
+  "by": "claude + web research",
+  "checked_at": "2026-12-27"
+ },
+ "v3": true
+}
