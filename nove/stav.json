@@ -1,6 +1,20 @@
 {
- "fronta": [
-  "case-nebra-sky-disc"
- ],
- "vydane": []
+ "fronta": [],
+ "vydane": [
+  {
+   "slug": "case-nebra-sky-disc",
+   "den": "2026-12-29",
+   "due": "2026-12-29T12:02:00+01:00",
+   "titulok": "The Nebra Sky Disc Was Taken for a Bucket Lid",
+   "popis": "Looters dug it up in Germany in 1999. It is about 3,600 years old.\n3D model, not a photo.\nSource: State Museum of Prehistory, Halle; emuseum-himmelswege.de\n#history #archaeology #nebraskydisc",
+   "video": "https://github.com/brockai667/coldcasedaily667/releases/download/media/case-nebra-sky-disc.mp4",
+   "sluzby": {
+    "instagram": "6b32d0dab3ada339868953bb"
+   },
+   "pokusy": 1,
+   "chyby": {
+    "youtube": "You have already scheduled the maximum number of posts YouTube allows in a day (0). Please consider scheduling this post for another day."
+   }
+  }
+ ]
 }
