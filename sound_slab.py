@@ -50,7 +50,7 @@ def make(ep,ev,dur):
         if e.get("up")==1: put(grind(.45,8),e["t"],.20); put(swell(sum(a*np.sin(2*np.pi*f*T(1.5)*(1+.0009*np.sin(5*T(1.5)))) for f,a in((330,1),(495,.6),(660,.4),(988,.2))),.6,.5),e["t"],.050)
         if e.get("up")==0: [put(stone(760+60*k,.2,k+40),e["t"]+.16+.035*k,.45,-.6+.3*k) for k in range(5)]
         if e.get("bend")==1: put(grind(e["dur"]+.25,12),e["t"]-.05,.62); put(thud(46,1.),e["t"]+e["dur"]*.86,.95); put(rubble(.9,9,80),e["t"]+e["dur"]*.8,.34)
-        if e.get("cf",0)>9: d=e["dur"]; n=int((d+1.3)*SR); u=np.arange(n)/SR; env=np.where(u<d,(u/d)**2.4,np.exp(-(u-d)/.42)); put((rumble(d+1.3,5,28,170)*.9+bp(r.standard_normal(n),160,2400)*.9)*env,e["t"],.62)
+        if e.get("roar") or e.get("cf",0)>9: d=e.get("roar") or e["dur"]; n=int((d+1.3)*SR); u=np.arange(n)/SR; env=np.where(u<d,(u/d)**2.4,np.exp(-(u-d)/.42)); put((rumble(d+1.3,5,28,170)*.9+bp(r.standard_normal(n),160,2400)*.9)*env,e["t"],.62)
         if e.get("copies")==1: [put(stone(420+37*((k*5)%9),.25,k+60),e["t"]+(.045*k+.45)/1.55*e["dur"],.42,(-.7,.7,-.3,.3)[k%4]) or put(thud(66,.25),e["t"]+(.045*k+.45)/1.55*e["dur"],.24) for k in range(14)]
         if e.get("copies")==0: put(whoosh(.5,160,2400,pk=.75,seed=61),e["t"],.36); put(thud(56,.6),e["t"]+e["dur"]*.9,.7); put(stone(520,.3,77),e["t"]+e["dur"]*.9,.6)
     for e in A.get("flakes",[]): put(swell(rumble(e["t1"]-e["t"],4),.5,.4),e["t"],.34); [put(rubble(.5,70+k,16),e["t"]+.3+.42*k,.16,(-.5,.5)[k%2]) for k in range(3)]

@@ -3,8 +3,8 @@
  "ep": "ep05",
  "web": "web-nadoba",
  "n": 18,
- "on": "linux",
- "parts": 6,
+ "on": "mac",
+ "parts": 4,
  "cover": 2.7,
  "geo": [
   "geo.py",
