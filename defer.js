@@ -79,7 +79,7 @@ vSpotLightCoord[ i ]=spotLightMatrix[ i ]*vSpotLightCoord[ i ];
 
 export function defer(R,sc,min=4000){
  if(!C.lights_physical_fragment.includes('abs( dFdx( nonPerturbedNormal ) )'))throw new Error('defer.js: another version of three.js');
- const quad=new THREE.BufferGeometry();quad.setAttribute('position',new THREE.BufferAttribute(new Float32Array([0,0,0,1,0,0,1,1,0,0,1,0]),3));quad.setIndex([0,1,2,0,2,3]);
+ const quad=new THREE.BufferGeometry();quad.setAttribute('position',new THREE.BufferAttribute(new Float32Array([0,0,0,1,0,0,1,1,0,0,1,0]),3));quad.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(12),3));quad.setIndex([0,1,2,0,2,3]);
  const box=new THREE.Group(),FULL=new THREE.Vector4(-1,-1,1,1),gl=R.getContext(),hide=[0,2].map(side=>new THREE.MeshBasicMaterial({side,colorWrite:false,depthWrite:false}));box.visible=false;
  const depth=(fs,u)=>new THREE.ShaderMaterial({uniforms:u,colorWrite:false,depthFunc:THREE.AlwaysDepth,vertexShader:'uniform vec4 dR;void main(){gl_Position=vec4(mix(dR.xy,dR.zw,position.xy),0.,1.);}',fragmentShader:'uniform highp sampler2D t;uniform float k;void main(){highp vec4 g=texelFetch(t,ivec2(gl_FragCoord.xy),0);gl_FragDepth='+fs+';}'});
  const add=(m,o,rs=false)=>{const q=new THREE.Mesh(quad,m);q.frustumCulled=false;q.renderOrder=o;q.receiveShadow=rs;box.add(q);return q;};
