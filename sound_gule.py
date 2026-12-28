@@ -72,7 +72,7 @@ def make(ep, ev, dur):
     put(boom(1.9, 9), l["hitT"], .82); put(thud(36, 1.3), l["hitT"], .9); put(rubble(1.1, 14, 80), l["hitT"] + .02, .34)
     # 299 more
     r0, r1 = X["rollin"]["t"], X["rollin"]["t1"]
-    for s in (-1, 1): put(fade(roll(1.75, 30 + s, 42, 360, 14), .15, .55), r0, .55, .65 * s); put(fade(roll(2.0, 34 + s, 42, 360, 14), .35, .9), r1, .50, .65 * s)
+    for s in (-1, 1): put(fade(roll(1.75, 30 + s, 42, 360, 14), .15, .55), r0, .55, .65 * s); put(fade(roll(1.6, 34 + s, 42, 360, 14), .20, .8), r1, .52, .65 * s)
     for k in range(46): x = r0 + .50 + .95 * R.random() ** .8; f = 240 + 700 * R.random() ** 2; put(knock(f, .16, 300 + k, .8), x, .09 + .12 * R.random(), R.uniform(-.9, .9))
     put(whoosh(.6, 110, 1300, pk=.7, seed=60), r0 - .1, .28)
     # leaves
@@ -82,8 +82,8 @@ def make(ep, ev, dur):
     # the plan
     put(whoosh(.8, 100, 1500, pk=.55, seed=62), p["t1"], .34); f = X["five"]
     for i in range(5):
-        x = f["t"] + .10 * i; s = (.6, .5, .6, -.6, -.6)[i]; put(fade(roll(.72, 500 + i, 50, 420, 16), .05, .25), x, .40, s); put(thud(60 + 4 * i, .4), x + .70, .30, s * .5); put(knock(260 + 30 * i, .2, 510 + i, 1.), x + .70, .18, s * .5)
-        x = f["t1"] + .19 * i; put(fade(roll(.95, 520 + i, 45, 380, 12), .06, .5), x, .46, s); put(thud(66 - 4 * i, .35), x + .02, .24, s * .4)
+        x = f["t"] + .10 * i; s = (.6, .5, .6, -.6, -.6)[i]; put(fade(roll(.72, 500 + i, 50, 420, 16), .24, .25), x, .40, s); put(thud(60 + 4 * i, .4), x + .70, .30, s * .5); put(knock(260 + 30 * i, .2, 510 + i, 1.), x + .70, .18, s * .5)
+        x = f["t1"] + .09 * i; put(fade(roll(.85, 520 + i, 45, 380, 12), .06, .45), x, .46, s); put(thud(66 - 4 * i, .35), x + .02, .24, s * .4)
     L = X["lines"]
     for i, h in enumerate((330, 392, 494)): put(ring(h, 1.3, .55, .5), L["t"] + .20 * i, .10, .4); put(whoosh(.24, 700, 4200, pk=.6, seed=70 + i), L["t"] + .20 * i, .09, .4)
     for i, h in enumerate((294, 370, 440)): put(ring(h, 1.3, .55, .5), L["twoT"] + .20 * i, .10, -.4); put(whoosh(.24, 700, 4200, pk=.6, seed=74 + i), L["twoT"] + .20 * i, .09, -.4)

@@ -52,7 +52,7 @@ jobs:
   obraz:
     needs: priprava
     runs-on: ${{ needs.priprava.outputs.stroj }}      # macos-15 (ma graficku kartu) alebo ubuntu-24.04 (posli.py --on linux)
-    timeout-minutes: 60
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       max-parallel: 8

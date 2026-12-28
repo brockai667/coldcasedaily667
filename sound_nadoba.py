@@ -92,7 +92,7 @@ def S_shake(put,e):
     for i in range(15): x=i/14; put(clay(640+460*r.random(),.9,120+i),e["t"]+d*x*.93,.10+.24*np.sin(np.pi*min(1,x*1.02)),r.uniform(-.5,.5))
     put(crumbs(.7,26,24,1.),e["t"]+.12,.30); t=T(d); put(fade(bp(r.standard_normal(len(t)),45,160)*np.sin(np.pi*t/d)),e["t"],.55)
 # balance against the voice (measured: every cue about 8 to 14 dB under it)
-GAIN=dict(open=1.75,shut=1.7,out=1.15,copper=1.15,iron=1.35,tar=.95,join=1.3,open2=1.1,into=2.1,pour=1.35,spark=2.0,down=1.1,draw=1.4,fall=1.9,lamp=2.0,pop=1.15,tubes=2.1,slide=2.6,front=2.6,unroll=2.3,rollup=2.4,close=1.55,gone=1.25,shake=1.9)
+GAIN=dict(open=1.75,shut=1.7,out=1.15,copper=1.15,iron=1.35,tar=.8,join=1.3,open2=1.1,into=2.1,pour=1.35,spark=1.6,down=1.1,draw=1.4,fall=1.9,lamp=2.0,pop=1.15,tubes=2.1,slide=1.5,front=2.6,unroll=2.3,rollup=2.4,close=1.55,gone=1.25,shake=1.9)
 def make(ep,ev,dur):
     N=int(dur*SR); fx=np.zeros((N+4*SR,2))
     def put(x,t,g=1.,pan=0.):
