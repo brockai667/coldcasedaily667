@@ -1,0 +1,116 @@
+# Vyrenderuje jednu epizodu ColdCase bez PC. Spusta ho len push vetvy case-* (posle ju posli.py). Nic nevydava, do zasoby nic nepridava.
+name: Case render
+
+on:
+  push:
+    branches: ["case-*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: case-render-${{ github.ref_name }}
+  cancel-in-progress: true          # nova verzia tej istej epizody zrusi staru
+
+env:
+  PYTHONIOENCODING: utf-8
+  VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.json
+
+jobs:
+  priprava:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      casti: ${{ steps.p.outputs.casti }}
+      slug: ${{ steps.p.outputs.slug }}
+      stroj: ${{ steps.p.outputs.stroj }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Nastroje
+        run: |
+          pip install -q -r requirements.txt &
+          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg mesa-vulkan-drivers) > /tmp/apt.log 2>&1 || { tail -20 /tmp/apt.log; exit 1; }
+          wait %1
+          playwright install --with-deps --only-shell chromium > /tmp/pw.log 2>&1 || { tail -20 /tmp/pw.log; exit 1; }
+      - id: p
+        name: Siete, hlas, zvuk, rozlozenie
+        run: python -u -X utf8 kroky.py priprava
+      - uses: actions/upload-artifact@v4
+        with:
+          name: priprava
+          path: |
+            web*/geo
+            out
+            tmp/*.wav
+            tmp/*.npy
+          retention-days: 1
+          compression-level: 1
+
+  obraz:
+    needs: priprava
+    runs-on: ${{ needs.priprava.outputs.stroj }}      # macos-15 (ma graficku kartu) alebo ubuntu-24.04 (posli.py --on linux)
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        cast: ${{ fromJSON(needs.priprava.outputs.casti) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: priprava
+      - name: Nastroje
+        run: |
+          pip install -q "$(grep '^playwright' requirements.txt)"
+          if [ "$RUNNER_OS" = Linux ]; then W=--with-deps; else W=; fi
+          playwright install $W --only-shell chromium > /tmp/pw.log 2>&1 || { tail -20 /tmp/pw.log; exit 1; }
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers > /tmp/pw.log 2>&1 || { tail -20 /tmp/pw.log; exit 1; }; fi
+      - name: Obrazky
+        run: python -u -X utf8 kroky.py obraz ${{ matrix.cast }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obraz-${{ matrix.cast }}
+          path: frames
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  spoj:
+    needs: [priprava, obraz]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: priprava
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: obraz-*
+          path: frames
+          merge-multiple: true
+      - name: Nastroje
+        run: |
+          pip install -q -r requirements.txt &
+          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg) > /tmp/apt.log 2>&1 || { tail -20 /tmp/apt.log; exit 1; }
+          wait %1
+      - name: Spojenie a kontrola
+        run: python -u -X utf8 kroky.py spoj
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ needs.priprava.outputs.slug }}
+          path: hotove
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: warn
