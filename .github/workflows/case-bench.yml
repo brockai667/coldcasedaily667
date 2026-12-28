@@ -11,8 +11,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {web: web, ep: ep02, geo: geo_disc.py, t: "6,16.6"}
-          - {web: web-sator, ep: ep03, geo: geo_slab.py, t: "7,24.4"}
+          - {web: web, ep: ep02, geo: geo_disc.py, t: "4 1,6,16.6"}
+          - {web: web-sator, ep: ep03, geo: geo_slab.py, t: "4 7,13.2,24.4"}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -29,4 +29,11 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers > /tmp/apt.log 2>&1 || { tail -20 /tmp/apt.log; exit 1; }
           mkdir -p web/geo web-sator/geo tmp
           python -u -X utf8 geo.py > /tmp/g1.log 2>&1 & python -u -X utf8 ${{ matrix.geo }}; wait
-      - run: python -u bench4.py ${{ matrix.web }} ${{ matrix.ep }} ${{ matrix.t }}
+      - run: python -u bench5.py ${{ matrix.web }} ${{ matrix.ep }} ${{ matrix.t }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench5-${{ matrix.ep }}
+          path: stills
+          retention-days: 3
+          if-no-files-found: warn
