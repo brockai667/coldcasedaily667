@@ -1,0 +1,579 @@
+{
+ "id": "ep04",
+ "title": "Stone spheres of Costa Rica",
+ "object": "sphere",
+ "voice": {
+  "name": "en-GB-RyanNeural",
+  "rate": "-4%"
+ },
+ "room": {
+  "wall": "#0A6E7C",
+  "shadow": "#031C24",
+  "light": "#FFE3BC",
+  "accent": "#FFC84A",
+  "text": "#FFF6E6"
+ },
+ "sat": 0.92,
+ "beats": [
+  {
+   "id": "hook",
+   "say": "They blew this stone ball up with dynamite. They thought it was full of gold.",
+   "gap": 0.16
+  },
+  {
+   "id": "turn",
+   "say": "It was solid rock.",
+   "gap": 0.52
+  },
+  {
+   "id": "carve",
+   "say": "Carved by hand, over five hundred years ago.",
+   "gap": 0.24
+  },
+  {
+   "id": "size",
+   "say": "The biggest are two and a half metres wide, and weigh over twenty tonnes.",
+   "gap": 0.2
+  },
+  {
+   "id": "many",
+   "say": "Costa Rica has about three hundred. Most were taken away when banana farms came.",
+   "gap": 0.2
+  },
+  {
+   "id": "map",
+   "say": "But this one was on a map. Six balls, two triangles, and one line pointing north.",
+   "gap": 0.22
+  },
+  {
+   "id": "why",
+   "say": "What did it mean? Nobody knows.",
+   "gap": 0.22
+  },
+  {
+   "id": "end",
+   "say": "Five are gone. And the last one?",
+   "gap": 0.42
+  }
+ ],
+ "start": {
+  "cam": {
+   "az": 0,
+   "el": 8,
+   "d": 8.6,
+   "x": 0,
+   "y": 0.02,
+   "z": 0,
+   "f": -0.6,
+   "ap": 0.045,
+   "sy": 130
+  },
+  "light": {
+   "az": -50,
+   "el": 38,
+   "d": 14,
+   "x": 0,
+   "y": 0.1,
+   "z": -0.2,
+   "rad": 1.5,
+   "cone": 11,
+   "int": 2.3,
+   "fill": 0.16,
+   "env": 0.65,
+   "amb": 0.05,
+   "exp": 1.05
+  },
+  "inner": 20,
+  "wall": -4.6,
+  "gap": 0.042
+ },
+ "crowdcam": {
+  "el": 16,
+  "d": 17,
+  "z": -4
+ },
+ "events": [
+  {
+   "do": "text",
+   "at": 0,
+   "html": "They blew it up for <b>gold</b>"
+  },
+  {
+   "do": "blast",
+   "at": "hook:blew+0.12"
+  },
+  {
+   "do": "inner",
+   "at": "hook:blew+0.12",
+   "int": 34,
+   "dur": 0.12,
+   "ease": "out"
+  },
+  {
+   "do": "cam",
+   "at": "hook:blew+0.10",
+   "d": 11.4,
+   "el": 10,
+   "az": 5,
+   "y": 0.25,
+   "dur": 0.5,
+   "ease": "out",
+   "sy": 235
+  },
+  {
+   "do": "wall",
+   "at": "hook:blew+0.10",
+   "z": -6.5,
+   "dur": 0.5,
+   "ease": "out"
+  },
+  {
+   "do": "cam",
+   "at": "hook:stone+0.05",
+   "az": -9,
+   "el": 13,
+   "d": 10.4,
+   "dur": 3.4,
+   "ease": "sin"
+  },
+  {
+   "do": "light",
+   "at": "hook:this",
+   "az": -24,
+   "dur": 3.4,
+   "ease": "sin"
+  },
+  {
+   "do": "inner",
+   "at": "hook:dynamite",
+   "int": 24,
+   "dur": 0.8,
+   "ease": "sin"
+  },
+  {
+   "do": "text",
+   "at": "hook:thought-0.15",
+   "html": "Full of <b>gold</b>?"
+  },
+  {
+   "do": "inner",
+   "at": "hook:gold-0.15",
+   "int": 46,
+   "dur": 0.35,
+   "ease": "sin"
+  },
+  {
+   "do": "dud",
+   "at": "turn:was"
+  },
+  {
+   "do": "inner",
+   "at": "turn:was",
+   "int": 0,
+   "dur": 0.14,
+   "ease": "lin"
+  },
+  {
+   "do": "light",
+   "at": "turn:was",
+   "az": -40,
+   "el": 44,
+   "int": 2.5,
+   "dur": 0.35
+  },
+  {
+   "do": "text",
+   "at": "turn:solid-0.05",
+   "html": "Solid <b>rock</b>"
+  },
+  {
+   "do": "cam",
+   "at": "turn:solid",
+   "d": 6.6,
+   "el": 13,
+   "az": -4,
+   "x": -0.02,
+   "y": -0.45,
+   "z": 1.4,
+   "f": -0.2,
+   "dur": 0.5,
+   "sy": 70
+  },
+  {
+   "do": "mend",
+   "at": "carve:Carved-0.16",
+   "dur": 0.62
+  },
+  {
+   "do": "cam",
+   "at": "carve:Carved-0.20",
+   "az": 0,
+   "el": 12,
+   "d": 10.7,
+   "x": 0,
+   "y": 0.06,
+   "z": 0,
+   "f": -0.7,
+   "dur": 0.7,
+   "sy": 140
+  },
+  {
+   "do": "text",
+   "at": "carve:Carved-0.05",
+   "html": "Carved by <b>hand</b>"
+  },
+  {
+   "do": "rough",
+   "at": "carve:by-0.10",
+   "dur": 0.5
+  },
+  {
+   "do": "peck",
+   "at": "carve:hand+0.28",
+   "until": "carve:years+0.12",
+   "hits": 13
+  },
+  {
+   "do": "turn",
+   "at": "carve:hand+0.20",
+   "deg": 360,
+   "dur": 7.6,
+   "ease": "sin"
+  },
+  {
+   "do": "light",
+   "at": "carve:hand+0.20",
+   "az": 46,
+   "el": 36,
+   "int": 2.35,
+   "dur": 2.0,
+   "ease": "sin"
+  },
+  {
+   "do": "text",
+   "at": "carve:over",
+   "html": "<b>500+</b> years ago"
+  },
+  {
+   "do": "age",
+   "at": "carve:hundred+0.20",
+   "dur": 1.0
+  },
+  {
+   "do": "cam",
+   "at": "size:The-0.05",
+   "x": 0.5,
+   "y": 0.1,
+   "d": 12.2,
+   "el": 9,
+   "dur": 0.6
+  },
+  {
+   "do": "light",
+   "at": "size:The-0.05",
+   "az": -36,
+   "el": 40,
+   "x": 0.4,
+   "cone": 13,
+   "d": 16,
+   "dur": 0.7
+  },
+  {
+   "do": "man",
+   "at": "size:The+0.10",
+   "until": "many:Costa+0.05"
+  },
+  {
+   "do": "text",
+   "at": "size:two-0.10",
+   "html": "<b>2.5 metres</b> wide"
+  },
+  {
+   "do": "gauge",
+   "at": "size:two-0.10",
+   "until": "size:weigh-0.10"
+  },
+  {
+   "do": "lift",
+   "at": "size:weigh-0.15",
+   "hit": "size:tonnes"
+  },
+  {
+   "do": "text",
+   "at": "size:over",
+   "html": "Over <b>20 tonnes</b>"
+  },
+  {
+   "do": "cam",
+   "at": "many:Costa-0.10",
+   "x": 0,
+   "y": 0,
+   "z": -4,
+   "d": 17,
+   "el": 16,
+   "f": -3,
+   "ap": 0.05,
+   "dur": 0.8
+  },
+  {
+   "do": "wall",
+   "at": "many:Costa-0.10",
+   "z": -27,
+   "dur": 0.7
+  },
+  {
+   "do": "light",
+   "at": "many:Costa-0.10",
+   "az": -34,
+   "el": 40,
+   "d": 44,
+   "x": 0,
+   "z": -9,
+   "cone": 23,
+   "rad": 4,
+   "int": 2.4,
+   "dur": 0.8
+  },
+  {
+   "do": "rollin",
+   "at": "many:Costa",
+   "until": "many:Most+0.30"
+  },
+  {
+   "do": "text",
+   "at": "many:about-0.10",
+   "html": "About <b>300</b> known"
+  },
+  {
+   "do": "cam",
+   "at": "many:has",
+   "az": 5,
+   "dur": 4.0,
+   "ease": "sin"
+  },
+  {
+   "do": "text",
+   "at": "many:Most",
+   "html": "Most were <b>taken away</b>"
+  },
+  {
+   "do": "text",
+   "at": "many:banana-0.14",
+   "html": "for <b>banana farms</b>"
+  },
+  {
+   "do": "plants",
+   "at": "many:banana",
+   "until": "map:But"
+  },
+  {
+   "do": "cam",
+   "at": "map:But",
+   "az": 0,
+   "el": 64,
+   "d": 31,
+   "x": 0.06,
+   "y": -1,
+   "z": -4.1,
+   "f": 0,
+   "ap": 0.03,
+   "sy": 150,
+   "dur": 0.95
+  },
+  {
+   "do": "light",
+   "at": "map:But",
+   "az": -38,
+   "el": 46,
+   "z": -4,
+   "cone": 16,
+   "rad": 3,
+   "dur": 0.95
+  },
+  {
+   "do": "text",
+   "at": "map:But",
+   "html": "It was on a <b>map</b>"
+  },
+  {
+   "do": "ring",
+   "at": "map:this+0.08",
+   "until": "map:Six-0.10",
+   "dur": 0.42
+  },
+  {
+   "do": "grid",
+   "at": "map:was",
+   "until": "why:Nobody+0.4"
+  },
+  {
+   "do": "five",
+   "at": "map:map+0.12",
+   "until": "end:Five-0.02"
+  },
+  {
+   "do": "text",
+   "at": "map:Six",
+   "html": "Six balls, two <b>triangles</b>"
+  },
+  {
+   "do": "lines",
+   "at": "map:two",
+   "two": "map:triangles+0.25",
+   "line": "map:line",
+   "n": "map:north",
+   "until": "why:Nobody+0.2"
+  },
+  {
+   "do": "text",
+   "at": "map:line-0.30",
+   "html": "One line points <b>north</b>"
+  },
+  {
+   "do": "cam",
+   "at": "map:north+0.30",
+   "az": 11,
+   "d": 28,
+   "dur": 2.9,
+   "ease": "sin"
+  },
+  {
+   "do": "text",
+   "at": "why:What-0.12",
+   "html": "What did it <b>mean</b>?"
+  },
+  {
+   "do": "light",
+   "at": "why:What",
+   "az": -6,
+   "dur": 2.4,
+   "ease": "sin"
+  },
+  {
+   "do": "text",
+   "at": "why:Nobody",
+   "html": "Nobody <b>knows</b>"
+  },
+  {
+   "do": "text",
+   "at": "end:Five",
+   "html": "Five are <b>gone</b>"
+  },
+  {
+   "do": "cam",
+   "at": "end:gone",
+   "home": true,
+   "dur": 1.45
+  },
+  {
+   "do": "light",
+   "at": "end:gone",
+   "home": true,
+   "dur": 1.4
+  },
+  {
+   "do": "wall",
+   "at": "end:And",
+   "z": -4.6,
+   "dur": 0.75
+  },
+  {
+   "do": "glow",
+   "at": "end:And+0.06"
+  },
+  {
+   "do": "inner",
+   "at": "end:And+0.06",
+   "int": 20,
+   "dur": 0.6,
+   "ease": "sin"
+  },
+  {
+   "do": "text",
+   "at": "end:And-0.05",
+   "html": "And the <b>last one</b>?"
+  }
+ ],
+ "sources": [
+  {
+   "claim": "One ball of the group at Finca 4 (Lothrop's site C) was dynamited by local people who believed it held gold",
+   "urls": [
+    "https://publicaciones.banrepcultural.org/index.php/bmo/article/download/6910/7155/14009",
+    "https://revistas.tec.ac.cr/index.php/tec_marcha/article/download/1657/1514/5206"
+   ],
+   "note": "Badilla, Quintanilla (Museo Nacional de Costa Rica) and Fernandez, Boletin Museo del Oro 42, 1997: seen by archaeologists in 1996. De-Simone, Tecnologia en Marcha, 2013: some balls were destroyed with sledgehammers and dynamite because of stories about gold inside."
+  },
+  {
+   "claim": "It was solid rock",
+   "urls": [
+    "https://skeptoid.com/episodes/452",
+    "https://www.museocostarica.go.cr/wp-content/uploads/material-educativo/expedicion-delta-diquis/guia-expedicion-delta-diquis.pdf"
+   ],
+   "note": "No broken ball had anything inside. The museum guide names the rock (granodiorite), the 1997 paper gabbro or granodiorite."
+  },
+  {
+   "claim": "Carved by hand with stone tools, more than five hundred years ago",
+   "urls": [
+    "https://www.eurekalert.org/news-releases/505619",
+    "https://www.museocostarica.go.cr/wp-content/uploads/material-educativo/expedicion-delta-diquis/guia-expedicion-delta-diquis.pdf",
+    "https://www.museocostarica.go.cr/wp-content/uploads/material-educativo/finca-6/brochure-mncr-finca6-es.pdf"
+   ],
+   "note": "Pecking, hammering and grinding with stones. The museum: made from about AD 300, most of them AD 800 to 1500."
+  },
+  {
+   "claim": "The biggest are about two and a half metres wide and weigh over twenty tonnes",
+   "urls": [
+    "https://www.museocostarica.go.cr/wp-content/uploads/material-educativo/expedicion-delta-diquis/guia-expedicion-delta-diquis.pdf",
+    "https://de.visitcostarica.com/sites/default/files/legacy/pdf/Esferas.pdf"
+   ],
+   "note": "El Silencio: 2.5 m and about 24 tonnes (museum guide); 2.66 m and 16 to 24 tonnes (tourist board). Older texts say 15 to 16 tonnes. A 2.5 m ball of this rock computes to 22 to 24 tonnes."
+  },
+  {
+   "claim": "About three hundred are known",
+   "urls": [
+    "https://www.museocostarica.go.cr/wp-content/uploads/material-educativo/finca-6/brochure-mncr-finca6-es.pdf",
+    "https://www.eurekalert.org/news-releases/505619"
+   ],
+   "note": "300 registered, the total number is not known; a news text of 2023 says 350."
+  },
+  {
+   "claim": "Most were moved away when banana plantations came",
+   "urls": [
+    "https://de.visitcostarica.com/sites/default/files/legacy/pdf/Esferas.pdf",
+    "https://revistas.tec.ac.cr/index.php/tec_marcha/article/download/1657/1514/5206",
+    "https://www.eurekalert.org/news-releases/505619"
+   ],
+   "note": "United Fruit Company, from the 1930s."
+  },
+  {
+   "claim": "The group on the old plan: six balls, two triangles, one line pointing north",
+   "urls": [
+    "https://publicaciones.banrepcultural.org/index.php/bmo/article/download/6910/7155/14009"
+   ],
+   "note": "Field work of S. K. Lothrop in the 1940s, published 1963, as repeated by the archaeologists of the National Museum: two groups of three, one side of a triangle in line with a ball of the other group, that line exactly north to south according to Lothrop. The accuracy of old plans has been doubted. Our picture is a simplified drawing: distances, sizes and which of the six is left are not known to us."
+  },
+  {
+   "claim": "Five are gone, one was left",
+   "urls": [
+    "https://publicaciones.banrepcultural.org/index.php/bmo/article/download/6910/7155/14009"
+   ],
+   "note": "In 1996 the group had disappeared, only one ball was still there, and it had been dynamited."
+  },
+  {
+   "claim": "Nobody knows what they meant",
+   "urls": [
+    "https://www.eurekalert.org/news-releases/505619",
+    "https://de.visitcostarica.com/sites/default/files/legacy/pdf/Esferas.pdf"
+   ],
+   "note": "Rank and power are guesses of researchers; a link to the sky is not confirmed."
+  },
+  {
+   "claim": "Could not be opened, not used as a source",
+   "urls": [
+    "https://whc.unesco.org/en/list/1453"
+   ],
+   "note": "UNESCO page (error 403), John Hoopes' own pages web.ku.edu/~hoopes/balls (host not found), Metropolitan Museum page (429), Tico Times. No Smithsonian page found."
+  }
+ ],
+ "images": []
+}
