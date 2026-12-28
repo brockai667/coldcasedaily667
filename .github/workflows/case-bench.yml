@@ -33,13 +33,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: x64-swift, os: ubuntu-24.04, args: "--use-angle=swiftshader --enable-unsafe-swiftshader"}
-          - {name: x64-lavapipe, os: ubuntu-24.04, args: "--use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface", mesa: "1"}
-          - {name: x64-llvmpipe, os: ubuntu-24.04, args: "--use-gl=angle --use-angle=gl-egl", mesa: "1"}
-          - {name: arm-swift, os: ubuntu-24.04-arm, args: "--use-angle=swiftshader --enable-unsafe-swiftshader"}
-          - {name: arm-lavapipe, os: ubuntu-24.04-arm, args: "--use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface", mesa: "1"}
-          - {name: mac15-metal, os: macos-15, args: "--use-angle=metal --enable-gpu"}
-          - {name: win-warp, os: windows-2025, args: "--use-angle=d3d11-warp --enable-gpu"}
+          - {name: mac14-metal, os: macos-14, args: "--use-angle=metal --enable-gpu"}
+          - {name: mac26-metal, os: macos-26, args: "--use-angle=metal --enable-gpu"}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
