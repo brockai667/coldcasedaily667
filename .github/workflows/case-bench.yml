@@ -1,0 +1,73 @@
+# Meranie: kolko trva jeden obrazok ColdCase na roznych strojoch GitHubu. Nic nevydava.
+name: Case bench
+on:
+  push:
+    branches: ["case-bench*"]
+permissions:
+  contents: read
+jobs:
+  geo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy scipy numba scikit-image
+      - run: |
+          lscpu | head -20; free -g
+          mkdir -p web/geo tmp
+          time python -u -X utf8 geo.py
+          time python -u -X utf8 geo_disc.py
+          ls -l web/geo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geo
+          path: web/geo
+          retention-days: 1
+          compression-level: 1
+  bench:
+    needs: geo
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: x64-swift, os: ubuntu-24.04, args: "--use-angle=swiftshader --enable-unsafe-swiftshader"}
+          - {name: x64-lavapipe, os: ubuntu-24.04, args: "--use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface", mesa: "1"}
+          - {name: x64-llvmpipe, os: ubuntu-24.04, args: "--use-gl=angle --use-angle=gl-egl", mesa: "1"}
+          - {name: arm-swift, os: ubuntu-24.04-arm, args: "--use-angle=swiftshader --enable-unsafe-swiftshader"}
+          - {name: arm-lavapipe, os: ubuntu-24.04-arm, args: "--use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface", mesa: "1"}
+          - {name: mac15-metal, os: macos-15, args: "--use-angle=metal --enable-gpu"}
+          - {name: win-warp, os: windows-2025, args: "--use-angle=d3d11-warp --enable-gpu"}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: geo
+          path: web/geo
+      - name: Tools
+        shell: bash
+        run: |
+          pip install -q playwright==1.58.0
+          if [ "$RUNNER_OS" = "Linux" ]; then playwright install --with-deps --only-shell chromium; else playwright install --only-shell chromium; fi
+          if [ -n "${{ matrix.mesa }}" ]; then sudo apt-get install -y -qq mesa-vulkan-drivers libegl1 libgles2 libgl1-mesa-dri vulkan-tools; ls /usr/share/vulkan/icd.d; fi
+      - name: Bench
+        shell: bash
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          if [ -n "${{ matrix.mesa }}" ]; then export VK_ICD_FILENAMES=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1); export LIBGL_ALWAYS_SOFTWARE=1; vulkaninfo --summary 2>/dev/null | tail -20 || true; fi
+          python -u bench.py ${{ matrix.name }} 18 1 1,6,16.6,24.2 -- ${{ matrix.args }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-${{ matrix.name }}
+          path: stills
+          retention-days: 5
+          if-no-files-found: warn
