@@ -1,0 +1,35 @@
+{
+ "slug": "case-000-test-nadoba",
+ "ep": "ep05",
+ "web": "web-nadoba",
+ "n": 1,
+ "on": "linux",
+ "parts": 1,
+ "cover": 0,
+ "plain": false,
+ "geo": [
+  "geo.py",
+  "geo_nadoba.py"
+ ],
+ "sound": "sound_nadoba",
+ "gate": [
+  "--kind",
+  "wakeup",
+  "--min",
+  "22",
+  "--max",
+  "32",
+  "--layout",
+  "out/{ep}.layout.json",
+  "--dark",
+  "40",
+  "--still",
+  "1.2",
+  "--loop",
+  "6"
+ ],
+ "files": [
+  "web-nadoba/geo/jar.bin",
+  "web-nadoba/geo/jar.json"
+ ]
+}
