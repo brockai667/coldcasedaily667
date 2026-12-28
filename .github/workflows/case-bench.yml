@@ -1,4 +1,4 @@
-# Meranie: kolko trva jeden obrazok ColdCase na roznych strojoch GitHubu. Nic nevydava.
+# Meranie: da sa jeden obrazok na Linuxe zlacnit bez zmeny vzhladu. Nic nevydava.
 name: Case bench
 on:
   push:
@@ -6,63 +6,34 @@ on:
 permissions:
   contents: read
 jobs:
-  geo:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -q numpy scipy numba scikit-image
-      - run: |
-          lscpu | head -20; free -g
-          mkdir -p web/geo tmp
-          time python -u -X utf8 geo.py
-          time python -u -X utf8 geo_disc.py
-          ls -l web/geo
-      - uses: actions/upload-artifact@v4
-        with:
-          name: geo
-          path: web/geo
-          retention-days: 1
-          compression-level: 1
   bench:
-    needs: geo
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {name: mac14-metal, os: macos-14, args: "--use-angle=metal --enable-gpu"}
-          - {name: mac26-metal, os: macos-26, args: "--use-angle=metal --enable-gpu"}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+          - {web: web, ep: ep02, geo: geo_disc.py, t: "1,6,16.6,24.2"}
+          - {web: web-sator, ep: ep03, geo: geo_slab.py, t: "0.5,7,13.2,24.4"}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONIOENCODING: utf-8
+      VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.json
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/download-artifact@v4
-        with:
-          name: geo
-          path: web/geo
-      - name: Tools
-        shell: bash
-        run: |
-          pip install -q playwright==1.58.0
-          if [ "$RUNNER_OS" = "Linux" ]; then playwright install --with-deps --only-shell chromium; else playwright install --only-shell chromium; fi
-          if [ -n "${{ matrix.mesa }}" ]; then sudo apt-get install -y -qq mesa-vulkan-drivers libegl1 libgles2 libgl1-mesa-dri vulkan-tools; ls /usr/share/vulkan/icd.d; fi
-      - name: Bench
-        shell: bash
-        env:
-          PYTHONIOENCODING: utf-8
-        run: |
-          if [ -n "${{ matrix.mesa }}" ]; then export VK_ICD_FILENAMES=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1); export LIBGL_ALWAYS_SOFTWARE=1; vulkaninfo --summary 2>/dev/null | tail -20 || true; fi
-          python -u bench.py ${{ matrix.name }} 18 1 1,6,16.6,24.2 -- ${{ matrix.args }}
+      - run: |
+          pip install -q -r requirements.txt
+          playwright install --with-deps --only-shell chromium > /tmp/pw.log 2>&1 || { tail -20 /tmp/pw.log; exit 1; }
+          sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers > /tmp/apt.log 2>&1 || { tail -20 /tmp/apt.log; exit 1; }
+          mkdir -p web/geo web-sator/geo tmp
+          python -u -X utf8 geo.py > /tmp/g1.log 2>&1 & python -u -X utf8 ${{ matrix.geo }}; wait
+      - run: python -u bench2.py ${{ matrix.web }} ${{ matrix.ep }} ${{ matrix.t }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bench-${{ matrix.name }}
+          name: bench2-${{ matrix.ep }}
           path: stills
-          retention-days: 5
+          retention-days: 3
           if-no-files-found: warn
