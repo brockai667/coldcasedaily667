@@ -3,8 +3,8 @@
  "ep": "ep03",
  "web": "web-sator",
  "n": 24,
- "on": "mac",
- "parts": 4,
+ "on": "linux",
+ "parts": 8,
  "cover": 0,
  "geo": [
   "geo.py",
