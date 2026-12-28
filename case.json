@@ -1,0 +1,34 @@
+{
+ "slug": "case-000-test-dyka",
+ "ep": "ep06",
+ "web": "web-dyka",
+ "n": 3,
+ "on": "linux",
+ "parts": 4,
+ "cover": 1.7,
+ "geo": [
+  "geo.py",
+  "geo_dyka.py"
+ ],
+ "sound": "sound_dyka",
+ "gate": [
+  "--kind",
+  "wakeup",
+  "--min",
+  "22",
+  "--max",
+  "32",
+  "--layout",
+  "out/{ep}.layout.json",
+  "--dark",
+  "40",
+  "--still",
+  "1.2",
+  "--loop",
+  "6"
+ ],
+ "files": [
+  "web-dyka/geo/dagger.bin",
+  "web-dyka/geo/dagger.json"
+ ]
+}
