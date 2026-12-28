@@ -97,7 +97,7 @@ export function defer(R,sc,min=4000){
  return(cam,rt)=>{if(!big)setup(rt.width,rt.height);if(!big.length)return R.render(sc,cam);
   sc.updateMatrixWorld();if(!cam.parent)cam.updateMatrixWorld();cw.value.copy(cam.matrixWorld);const on=[];
   R.setRenderTarget(G);R.state.buffers.color.setMask(true);R.state.buffers.depth.setMask(true);gl.clearBufferfv(gl.COLOR,0,[0,0,0,0]);gl.clearBufferfv(gl.DEPTH,0,[1]);R.autoClear=false;
-  for(const o of big){const q=rec.get(o),y=shown(o)&&o.material===q.m&&rect(o,cam,q.dR.value);q.mark.visible=q.r.visible=y;if(!y)continue;on.push(o);for(const m of[q.w,q.r]){for(const k of PROPS)m[k]=q.m[k];m.color.copy(q.m.color);m.emissive.copy(q.m.emissive);}
+  for(const o of big){const q=rec.get(o),y=shown(o)&&o.material===q.m&&rect(o,cam,q.dR.value);q.mark.visible=q.r.visible=y;if(!y)continue;on.push(o);for(const m of[q.w,q.r.material]){for(const k of PROPS)m[k]=q.m[k];m.color.copy(q.m.color);m.emissive.copy(q.m.emissive);}
    const ch=o.children;o.children=[];o.material=q.w;R.render(o,cam);o.material=q.m;o.children=ch;}
   for(const o of on)o.material=hide[rec.get(o).m.side===THREE.DoubleSide?1:0];box.visible=true;last.visible=on.length>0;
   R.setRenderTarget(rt);R.autoClear=true;R.render(sc,cam);box.visible=false;for(const o of on)o.material=rec.get(o).m;};}
