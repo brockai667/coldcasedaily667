@@ -1,0 +1,31 @@
+{
+ "slug": "case-000-skuska-linux",
+ "ep": "ep02",
+ "web": "web",
+ "n": 1,
+ "on": "linux",
+ "parts": 3,
+ "cover": 0,
+ "geo": [
+  "geo.py",
+  "geo_disc.py"
+ ],
+ "sound": "sound",
+ "gate": [
+  "--kind",
+  "wakeup",
+  "--min",
+  "22",
+  "--max",
+  "32",
+  "--layout",
+  "out/{ep}.layout.json",
+  "--dark",
+  "40",
+  "--still",
+  "1.2",
+  "--loop",
+  "6"
+ ],
+ "files": []
+}
