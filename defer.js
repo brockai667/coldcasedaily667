@@ -97,12 +97,12 @@ export function defer(R,sc,min=4000){
  function rect(o,cam){if(!o.frustumCulled||o.isInstancedMesh)return[-1,-1,1,1];const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();v.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld).applyMatrix4(cam.matrixWorldInverse);const r=g.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis()*1.2,[x,y,z]=v.toArray();if(z+r>-cam.near)return[-1,-1,1,1];
   let a=9,b=9,c=-9,d=-9;for(let i=0;i<8;i++){v.set(x+(i&1?r:-r),y+(i&2?r:-r),z+(i&4?r:-r)).applyMatrix4(cam.projectionMatrix);a=Math.min(a,v.x);b=Math.min(b,v.y);c=Math.max(c,v.x);d=Math.max(d,v.y);}
   a=Math.max(a,-1);b=Math.max(b,-1);c=Math.min(c,1);d=Math.min(d,1);return a<c&&b<d?[a,b,c,d]:null;}
- return(cam,rt)=>{if(!big)setup(rt.width,rt.height);if(!big.length){R.setRenderTarget(rt);R.autoClear=true;return R.render(sc,cam);}
-  /*T:start*/sc.updateMatrixWorld();if(!cam.parent)cam.updateMatrixWorld();cw.value.copy(cam.matrixWorld);const on=[];
+ return(cam,rt)=>{const off=window.DEFER_OFF;if(!off&&!big)setup(rt.width,rt.height);if(off||!big.length){R.setRenderTarget(rt);R.autoClear=true;return R.render(sc,cam);}
+  sc.updateMatrixWorld();if(!cam.parent)cam.updateMatrixWorld();cw.value.copy(cam.matrixWorld);const on=[];
   for(const q of grp){q.R=null;for(const m of[q.w,q.r.material]){for(const k of PROPS)m[k]=q.m[k];m.color.copy(q.m.color);m.emissive.copy(q.m.emissive);}}
   R.setRenderTarget(G);R.state.buffers.color.setMask(true);R.state.buffers.depth.setMask(true);gl.clearBufferfv(gl.COLOR,0,[0,0,0,0]);gl.clearBufferfv(gl.DEPTH,0,[1]);R.autoClear=false;
   for(const o of big){const q=of.get(o),e=shown(o)&&o.material===q.m&&rect(o,cam);if(!e)continue;on.push(o);q.R=q.R?[Math.min(q.R[0],e[0]),Math.min(q.R[1],e[1]),Math.max(q.R[2],e[2]),Math.max(q.R[3],e[3])]:e;
    const ch=o.children;o.children=[];o.material=q.w;R.render(o,cam);o.material=q.m;o.children=ch;}
-  /*T:write*/for(const q of grp)if(q.r.visible=!!q.R)q.dR.value.fromArray(q.R);
+  for(const q of grp)if(q.r.visible=!!q.R)q.dR.value.fromArray(q.R);
   for(const o of on)o.material=hide[of.get(o).m.side===THREE.DoubleSide?1:0];box.visible=on.length>0;
-  R.setRenderTarget(rt);R.autoClear=true;R.render(sc,cam);box.visible=false;for(const o of on)o.material=of.get(o).m;/*T:draw*/};}
+  R.setRenderTarget(rt);R.autoClear=true;R.render(sc,cam);box.visible=false;for(const o of on)o.material=of.get(o).m;};}
