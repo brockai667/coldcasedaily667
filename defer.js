@@ -16,7 +16,7 @@ function writer(m,L,NT,id,R){const w=copy(m);w.onBeforeCompile=s=>{m.onBeforeCom
  w.customProgramCacheKey=()=>'dW'+NT+m.customProgramCacheKey();return w;}
 function reader(m,L,G,U,R){const r=copy(m),nt=1+Math.ceil(L.length/4),at=n=>{const i=L.indexOf(n);return`dG${1+(i>>2)},${i&3}`;};
  r.onBeforeCompile=s=>{m.onBeforeCompile(s,R);Object.assign(s.uniforms,U);for(let k=0;k<nt;k++)s.uniforms['dG'+k]={value:G.textures[k]};
-  let a='#undef varying\n#define varying\nuniform vec4 dR;uniform mat4 dCW;bool dFace;\n',b='ivec2 dP=ivec2(gl_FragCoord.xy);';
+  let a='#undef varying\n#define varying\nuniform mat4 dCW;bool dFace;\n',b='ivec2 dP=ivec2(gl_FragCoord.xy);';
   for(let k=0;k<nt;k++){a+=`uniform highp sampler2D dG${k};\n`;b+=`vec4 dA${k}=texelFetch(dG${k},dP,0);`;}
   a+=`#ifdef USE_SHADOWMAP
 #if NUM_DIR_LIGHT_SHADOWS > 0
@@ -72,32 +72,37 @@ vSpotLightCoord[ i ]=spotLightMatrix[ i ]*vSpotLightCoord[ i ];
 #pragma unroll_loop_end
 #endif
 `;
-  s.vertexShader='uniform vec4 dR;void main(){gl_Position=vec4(mix(dR.xy,dR.zw,position.xy),1.,1.);}';
+  s.vertexShader='uniform vec4 dR;uniform float dZ;void main(){gl_Position=vec4(mix(dR.xy,dR.zw,position.xy),dZ,1.);}';
   s.fragmentShader=a+s.fragmentShader.replace(/fwidth\(\s*(v\w+(?:\.\w)?)\s*\)/g,(_,n)=>`dDif(${at(n)})`).replace('#include <normal_fragment_begin>',C.normal_fragment_begin).replace(/gl_FrontFacing/g,'dFace')
    .replace('#include <lights_physical_fragment>',C.lights_physical_fragment.replace('abs( dFdx( nonPerturbedNormal ) )','dNor(ivec2(1,0))').replace('abs( dFdy( nonPerturbedNormal ) )','dNor(ivec2(0,1))')).replace('void main() {','void main() {\n'+b);};
- r.customProgramCacheKey=()=>'dR'+m.customProgramCacheKey();r.depthFunc=THREE.GreaterDepth;r.depthWrite=false;return r;}
+ r.customProgramCacheKey=()=>'dR'+m.customProgramCacheKey();r.depthFunc=THREE.EqualDepth;r.depthWrite=false;return r;}
 
 export function defer(R,sc,min=4000){
  if(!C.lights_physical_fragment.includes('abs( dFdx( nonPerturbedNormal ) )'))throw new Error('defer.js: another version of three.js');
  const quad=new THREE.BufferGeometry();quad.setAttribute('position',new THREE.BufferAttribute(new Float32Array([0,0,0,1,0,0,1,1,0,0,1,0]),3));quad.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(12),3));quad.setIndex([0,1,2,0,2,3]);
- const box=new THREE.Group(),FULL=new THREE.Vector4(-1,-1,1,1),gl=R.getContext(),hide=[0,2].map(side=>new THREE.MeshBasicMaterial({side,colorWrite:false,depthWrite:false}));box.visible=false;
- const depth=(fs,u)=>new THREE.ShaderMaterial({uniforms:u,colorWrite:false,depthFunc:THREE.AlwaysDepth,vertexShader:'uniform vec4 dR;void main(){gl_Position=vec4(mix(dR.xy,dR.zw,position.xy),0.,1.);}',fragmentShader:'uniform highp sampler2D t;uniform float k;void main(){highp vec4 g=texelFetch(t,ivec2(gl_FragCoord.xy),0);gl_FragDepth='+fs+';}'});
+ const box=new THREE.Group(),gl=R.getContext(),hide=[0,2].map(side=>new THREE.MeshBasicMaterial({side,colorWrite:false,depthWrite:false}));box.visible=false;
  const add=(m,o,rs=false)=>{const q=new THREE.Mesh(quad,m);q.frustumCulled=false;q.renderOrder=o;q.receiveShadow=rs;box.add(q);return q;};
- let G=null,big=null,NT=0,last=null;const cw={value:new THREE.Matrix4()},rec=new Map(),v=new THREE.Vector3(),PROPS=['roughness','metalness','envMapIntensity','emissiveIntensity','opacity','visible'];
+ const depth=(o,fs,t)=>add(new THREE.ShaderMaterial({uniforms:{t:{value:t}},colorWrite:false,depthFunc:THREE.AlwaysDepth,vertexShader:'void main(){gl_Position=vec4(position.xy*2.-1.,0.,1.);}',fragmentShader:'uniform highp sampler2D t;void main(){gl_FragDepth='+fs+';}'}),o);
+ let G=null,big=null,NT=0;const cw={value:new THREE.Matrix4()},grp=[],of=new Map(),v=new THREE.Vector3(),PROPS=['roughness','metalness','envMapIntensity','emissiveIntensity','opacity','visible'];
  const shown=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true;};
- function setup(w,h){big=[];const L=new Map();sc.traverse(o=>{if(!o.isMesh||Array.isArray(o.material)||!plain(o.material))return;const g=o.geometry,n=(g.index?g.index.count:g.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);if(n<min)return;const l=parts(o.material,R);if(!l||l.length>28)return;L.set(o,l);NT=Math.max(NT,1+Math.ceil(l.length/4));big.push(o);});
+ function setup(w,h){big=[];const K=new Map();sc.traverse(o=>{if(!o.isMesh||Array.isArray(o.material)||!plain(o.material))return;const g=o.geometry,n=(g.index?g.index.count:g.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);if(n<min)return;
+   const m=o.material,k=m.uuid+o.receiveShadow;if(!K.has(k)){const L=parts(m,R);K.set(k,L&&L.length<29&&grp.length<255?{m,L,rs:o.receiveShadow,id:0}:null);const q=K.get(k);if(q){grp.push(q);q.id=grp.length;NT=Math.max(NT,1+Math.ceil(L.length/4));}}
+   if(K.get(k)){big.push(o);of.set(o,K.get(k));}});
   if(!big.length)return;G=new THREE.WebGLRenderTarget(w,h,{count:NT,type:THREE.FloatType,format:THREE.RGBAFormat,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,generateMipmaps:false,depthBuffer:true,depthTexture:new THREE.DepthTexture(w,h)});
-  big.forEach((o,i)=>{const dR={value:new THREE.Vector4()},m=o.material,l=L.get(o),id=i+1;rec.set(o,{m,dR,w:writer(m,l,NT,id,R),mark:add(depth('abs(abs(g.x)-k)<.5?0.:1.',{t:{value:G.textures[0]},k:{value:id},dR}),-2e6+2*i),r:add(reader(m,l,G,{dR,dCW:cw},R),-2e6+2*i+1,o.receiveShadow)});
-   const bf=o.onBeforeRender,af=o.onAfterRender;let d=null;o.onBeforeRender=function(...a){bf.apply(this,a);if(box.visible){d=[o.geometry.drawRange.start,o.geometry.drawRange.count];o.geometry.setDrawRange(0,0);}};o.onAfterRender=function(...a){if(d){o.geometry.setDrawRange(...d);d=null;}af.apply(this,a);};});
-  last=add(depth('g.r',{t:{value:G.depthTexture},k:{value:0},dR:{value:FULL}}),-1e6);sc.add(box);window.DEFER={meshes:big.length,textures:NT};}
+  depth(-3e6,'abs(texelFetch(t,ivec2(gl_FragCoord.xy),0).x)/256.',G.textures[0]);depth(-1e6,'texelFetch(t,ivec2(gl_FragCoord.xy),0).x',G.depthTexture);
+  for(const q of grp){q.dR={value:new THREE.Vector4()};q.w=writer(q.m,q.L,NT,q.id,R);q.r=add(reader(q.m,q.L,G,{dR:q.dR,dCW:cw,dZ:{value:q.id/128-1}},R),-2e6+q.id,q.rs);}
+  for(const o of big){const bf=o.onBeforeRender,af=o.onAfterRender;let d=null;o.onBeforeRender=function(...a){bf.apply(this,a);if(box.visible){d=[o.geometry.drawRange.start,o.geometry.drawRange.count];o.geometry.setDrawRange(0,0);}};o.onAfterRender=function(...a){if(d){o.geometry.setDrawRange(...d);d=null;}af.apply(this,a);};}
+  sc.add(box);window.DEFER={meshes:big.length,materials:grp.length,textures:NT};}
  // the part of the picture that a mesh can cover
- function rect(o,cam,to){to.copy(FULL);if(!o.frustumCulled||o.isInstancedMesh)return true;const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();v.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld).applyMatrix4(cam.matrixWorldInverse);const r=g.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis()*1.2,[x,y,z]=v.toArray();if(z+r>-cam.near)return true;
+ function rect(o,cam){if(!o.frustumCulled||o.isInstancedMesh)return[-1,-1,1,1];const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();v.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld).applyMatrix4(cam.matrixWorldInverse);const r=g.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis()*1.2,[x,y,z]=v.toArray();if(z+r>-cam.near)return[-1,-1,1,1];
   let a=9,b=9,c=-9,d=-9;for(let i=0;i<8;i++){v.set(x+(i&1?r:-r),y+(i&2?r:-r),z+(i&4?r:-r)).applyMatrix4(cam.projectionMatrix);a=Math.min(a,v.x);b=Math.min(b,v.y);c=Math.max(c,v.x);d=Math.max(d,v.y);}
-  to.set(Math.max(a,-1),Math.max(b,-1),Math.min(c,1),Math.min(d,1));return to.x<to.z&&to.y<to.w;}
- return(cam,rt)=>{if(!big)setup(rt.width,rt.height);if(!big.length)return R.render(sc,cam);
-  sc.updateMatrixWorld();if(!cam.parent)cam.updateMatrixWorld();cw.value.copy(cam.matrixWorld);const on=[];
+  a=Math.max(a,-1);b=Math.max(b,-1);c=Math.min(c,1);d=Math.min(d,1);return a<c&&b<d?[a,b,c,d]:null;}
+ return(cam,rt)=>{if(!big)setup(rt.width,rt.height);if(!big.length){R.setRenderTarget(rt);R.autoClear=true;return R.render(sc,cam);}
+  /*T:start*/sc.updateMatrixWorld();if(!cam.parent)cam.updateMatrixWorld();cw.value.copy(cam.matrixWorld);const on=[];
+  for(const q of grp){q.R=null;for(const m of[q.w,q.r.material]){for(const k of PROPS)m[k]=q.m[k];m.color.copy(q.m.color);m.emissive.copy(q.m.emissive);}}
   R.setRenderTarget(G);R.state.buffers.color.setMask(true);R.state.buffers.depth.setMask(true);gl.clearBufferfv(gl.COLOR,0,[0,0,0,0]);gl.clearBufferfv(gl.DEPTH,0,[1]);R.autoClear=false;
-  for(const o of big){const q=rec.get(o),y=shown(o)&&o.material===q.m&&rect(o,cam,q.dR.value);q.mark.visible=q.r.visible=y;if(!y)continue;on.push(o);for(const m of[q.w,q.r.material]){for(const k of PROPS)m[k]=q.m[k];m.color.copy(q.m.color);m.emissive.copy(q.m.emissive);}
+  for(const o of big){const q=of.get(o),e=shown(o)&&o.material===q.m&&rect(o,cam);if(!e)continue;on.push(o);q.R=q.R?[Math.min(q.R[0],e[0]),Math.min(q.R[1],e[1]),Math.max(q.R[2],e[2]),Math.max(q.R[3],e[3])]:e;
    const ch=o.children;o.children=[];o.material=q.w;R.render(o,cam);o.material=q.m;o.children=ch;}
-  for(const o of on)o.material=hide[rec.get(o).m.side===THREE.DoubleSide?1:0];box.visible=true;last.visible=on.length>0;
-  R.setRenderTarget(rt);R.autoClear=true;R.render(sc,cam);box.visible=false;for(const o of on)o.material=rec.get(o).m;};}
+  /*T:write*/for(const q of grp)if(q.r.visible=!!q.R)q.dR.value.fromArray(q.R);
+  for(const o of on)o.material=hide[of.get(o).m.side===THREE.DoubleSide?1:0];box.visible=on.length>0;
+  R.setRenderTarget(rt);R.autoClear=true;R.render(sc,cam);box.visible=false;for(const o of on)o.material=of.get(o).m;/*T:draw*/};}

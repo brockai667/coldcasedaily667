@@ -13,7 +13,10 @@ class S(http.server.SimpleHTTPRequestHandler):
         if NEW[0] and f.endswith("/stage.js"):
             t = open(s.translate_path(s.path), encoding="utf-8").read(); assert t.count(OLD) == 1, "stage.js"
             b = ("import {defer as DEFER} from './defer.js';let DEF=null;\n" + t.replace(OLD, "(DEF??=DEFER(R,sc))(cam,rt);")).encode()
-        if f.endswith("/defer.js"): b = open(H + "/defer.js", "rb").read()
+        if f.endswith("/defer.js"):
+            t = open(H + "/defer.js", encoding="utf-8").read(); assert t.count("window.DEFER={") == 1
+            t = t.replace("window.DEFER={", "window.DR=R;window.DEFER={").replace("/*T:start*/", "TICK();").replace("/*T:write*/", "TICK('write');").replace("/*T:draw*/", "TICK('draw');")
+            t += "\nlet T0=0,TB=new Float32Array(4);function TICK(k){const p=window.PROF;if(!p)return;const g=window.DR.getContext();g.readPixels(0,0,1,1,g.RGBA,g.FLOAT,TB);const n=performance.now();if(k)p[k]=(p[k]||0)+n-T0;T0=n;}\n"; b = t.encode()
         if b is None: return super().do_GET()
         s.send_response(200); s.send_header("Content-Type", "text/javascript"); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b)
 S.extensions_map = {**S.extensions_map, ".js": "text/javascript"}
@@ -32,6 +35,12 @@ with sync_playwright() as p:
         r = time.time() - t; pg.evaluate(f"seek({T[0] + 1})"); print(k, f"ready {r:.0f} s", pg.evaluate("JSON.stringify(window.DEFER||null)+' '+(()=>{const c=document.createElement('canvas').getContext('webgl2');const e=c.getExtension('WEBGL_debug_renderer_info');return c.getParameter(e.UNMASKED_RENDERER_WEBGL)})()"), flush=True)
         for q in T:
             t = time.time(); pg.evaluate(f"seek({q})"); TM[k, q] = time.time() - t; b = pg.screenshot(); P[k, q] = np.asarray(Image.open(io.BytesIO(b)).convert("RGB")).astype(float); open(f"stills/{ep}_{k}_{q:05.2f}.png", "wb").write(b)
+        if k == "new":
+            for q in T[:2]:
+                for a in ("true", "false"):                                          # where the time goes, with and without new shadows
+                    t = time.time(); r = pg.evaluate(f"(async()=>{{window.PROF={{}};DR.shadowMap.autoUpdate={a};await seek({q}+.01);const p=JSON.stringify(PROF);window.PROF=null;DR.shadowMap.autoUpdate=true;return p}})()"); print(f"PROF t={q} shadows {a}: {time.time() - t:.2f} s in total, ms: {r}", flush=True)
+            pg.goto(f"http://127.0.0.1:{srv.server_port}/{web}/index.html?ep={ep}&n=18&s={SC}", wait_until="commit"); pg.wait_for_function("window.READY===true", timeout=900000); pg.evaluate(f"seek({T[0] + 1})")
+            for q in T: t = time.time(); pg.evaluate(f"seek({q})"); print(f"FULL new n=18 t={q}: {time.time() - t:.2f} s", flush=True)
         br.close()
 for q in T:
     d = P["old", q] - P["new", q]; m = (d ** 2).mean(); print(f"RESULT {ep} t={q:5.2f}: old {TM['old', q]:6.2f} s, new {TM['new', q]:6.2f} s = {TM['old', q] / TM['new', q]:.2f} times faster, PSNR {10 * np.log10(255 ** 2 / max(m, 1e-9)):.1f} dB, largest difference {np.abs(d).max():.0f}, points that differ by more than 8: {100 * (np.abs(d).max(2) > 8).mean():.3f} %, mean {P['old', q].mean():.2f} -> {P['new', q].mean():.2f}", flush=True)
