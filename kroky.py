@@ -7,6 +7,8 @@ C = json.load(open("case.json", encoding="utf-8")); EP, WEB, SLUG, NS, FPS = C["
 # a Mac runner has a small graphics card (about 2 s per frame); Linux draws on the processor with Mesa lavapipe (16 to 31 s, with defer.js about half; SwiftShader 120 s)
 GL = ["--ignore-gpu-blocklist"] + (["--use-angle=metal", "--enable-gpu"] if sys.platform == "darwin" else ["--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface", "--font-render-hinting=none"])
 SEEK = "(async()=>{await seek(%s);return document.querySelector('canvas').getContext('webgl2').isContextLost()})()"
+# the page draws up to ten whole pictures before it is ready, only to compile everything early; here that would cost minutes on every machine
+SKIP = "(()=>{let f,r=false;const d=(k,g,s)=>Object.defineProperty(window,k,{get:g,set:s});d('seek',()=>r?f:async()=>0,v=>{f=v});d('READY',()=>r,v=>{r=v})})()"
 
 
 def run(*c, **k):
@@ -39,13 +41,13 @@ def same(p, dur):
 
 class Page:
     """the episode's page in a headless browser; the same address and the same calls as render.py"""
-    def __init__(s, n):
+    def __init__(s, n, skip=False):
         from playwright.sync_api import sync_playwright
         class S(http.server.SimpleHTTPRequestHandler):
             def log_message(s, *x): pass
         S.extensions_map = {**S.extensions_map, ".js": "text/javascript"}
         srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(S, directory=H)); threading.Thread(target=srv.serve_forever, daemon=True).start()
-        s.url = f"http://127.0.0.1:{srv.server_port}/{WEB}/index.html?ep={EP}&n={n}&s=1"; s.errs = []; s.br = None; s.p = sync_playwright().start(); s.open()
+        s.url = f"http://127.0.0.1:{srv.server_port}/{WEB}/index.html?ep={EP}&n={n}&s=1"; s.errs = []; s.skip = skip; s.br = None; s.p = sync_playwright().start(); s.open()
 
     def log(s, m):
         if m.type not in ("error", "warning") or any(k in m.text for k in ("GPU stall", "X4122")): return
@@ -61,10 +63,11 @@ class Page:
         s.br = s.p.chromium.launch(args=GL); s.pg = s.br.new_page(viewport=dict(width=1080, height=1920)); s.pg.set_default_timeout(600000)
         s.pg.on("console", s.log); s.pg.on("pageerror", lambda e: (s.errs.append(str(e)), print("  ERR", str(e)[:900], flush=True)))
         print("browser", s.br.version, s.pg.evaluate("()=>{const g=document.createElement('canvas').getContext('webgl2'),d=g&&g.getExtension('WEBGL_debug_renderer_info');return g?g.getParameter(d?d.UNMASKED_RENDERER_WEBGL:g.RENDERER):'no webgl2'}"), flush=True)
-        t = time.time(); s.pg.goto(s.url, wait_until="commit")
+        t = time.time(); s.skip and s.pg.add_init_script(SKIP); s.pg.goto(s.url, wait_until="commit")
         while not s.pg.evaluate("window.READY===true"):
             if s.errs or time.time() - t > 1200: sys.exit("::error::page did not start: " + "; ".join(s.errs[:3]))
             time.sleep(.3)
+        if s.skip: s.pg.evaluate(SEEK % 0)
         print(f"ready {time.time() - t:.1f}s", flush=True)
 
     def close(s): s.br.close(); s.p.stop()
@@ -104,7 +107,7 @@ def obraz(i):
 
 def kresli(i, j, w):
     """every k-th frame, so that all parts take the same time; a frame depends only on its own time, never on the frame before"""
-    P = json.load(open("out/plan.json")); todo = range(i, P["frames"], P["parts"])[j::w]; p = Page(NS); t = time.time(); again = 0
+    P = json.load(open("out/plan.json")); todo = range(i, P["frames"], P["parts"])[j::w]; p = Page(NS, True); t = time.time(); again = 0
     for m, f in enumerate(todo):
         while True:
             try:
