@@ -1,0 +1,359 @@
+{
+ "id": "ep07",
+ "title": "Viking sunstone",
+ "object": "crystal",
+ "voice": {
+  "name": "en-GB-RyanNeural",
+  "rate": "-4%"
+ },
+ "room": {
+  "wall": "#8CA896",
+  "shadow": "#16211C",
+  "light": "#FFE9C8",
+  "accent": "#FFD45E",
+  "text": "#FFF8EA"
+ },
+ "sat": 0.94,
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Look through this stone, and you see everything twice.",
+   "gap": 0.14
+  },
+  {
+   "id": "use",
+   "say": "Vikings may have used it to find the sun behind clouds.",
+   "gap": 0.16
+  },
+  {
+   "id": "how",
+   "say": "Under a grey sky, one spot of light becomes two. Turn the stone until both are equally bright, and you know where the sun is.",
+   "gap": 0.14,
+   "pause": 0.2
+  },
+  {
+   "id": "deg",
+   "say": "In one test, to within one degree.",
+   "gap": 0.2,
+   "pause": 0.16
+  },
+  {
+   "id": "ship",
+   "say": "An old saga names a sunstone. A ship that sank in 1592 had a crystal like this, near its navigation tools.",
+   "gap": 0.18,
+   "pause": 0.2
+  },
+  {
+   "id": "twist",
+   "say": "But that is 500 years after the Vikings. On their ships, nobody ever found one.",
+   "gap": 0.18,
+   "pause": 0.2
+  },
+  {
+   "id": "loop",
+   "say": "So did they use it? Look again.",
+   "gap": 0.1,
+   "pause": 0.2
+  }
+ ],
+ "start": {
+  "cam": {
+   "az": 0,
+   "el": 60,
+   "d": 8.3,
+   "x": 0,
+   "y": -0.55,
+   "z": 0,
+   "f": -0.6,
+   "ap": 0.05,
+   "sy": 120
+  },
+  "light": {
+   "az": -128,
+   "el": 46,
+   "d": 14,
+   "x": 0.1,
+   "y": -0.8,
+   "z": 0.2,
+   "rad": 1.5,
+   "cone": 11,
+   "int": 2.7,
+   "fill": 0.2,
+   "env": 0.65,
+   "amb": 0.05,
+   "exp": 1.05,
+   "gr": 0
+  },
+  "wall": {
+   "z": -4.6
+  },
+  "cr": {
+   "x": -0.02,
+   "y": -0.3157,
+   "z": 0.08,
+   "ry": 140,
+   "tx": 0,
+   "tz": 0,
+   "s": 0.98,
+   "milk": 0,
+   "on": 1
+  },
+  "sky": {
+   "k": 0,
+   "lv": -2,
+   "sea": -1.006
+  },
+  "sun": {
+   "k": 0,
+   "az": 4.4,
+   "el": 10.6
+  },
+  "ship": {
+   "x": -15.5,
+   "y": 0,
+   "z": -44,
+   "w": 14.5,
+   "k": 0
+  },
+  "card": {
+   "on": 0,
+   "x": 0,
+   "y": -0.35,
+   "z": -0.45,
+   "sp": 0
+  },
+  "wedge": {
+   "d": 0,
+   "deg": 9,
+   "k": 0
+  },
+  "ring": {
+   "k": 0
+  },
+  "set": {
+   "v": 0
+  },
+  "fog": {
+   "d": 0
+  },
+  "veil": {
+   "k": 0,
+   "r": 0.22,
+   "g": 0.3,
+   "b": 0.26
+  },
+  "bub": {
+   "k": 0
+  },
+  "out": {
+   "d": 0,
+   "k": 0,
+   "ry": 100
+  }
+ },
+ "pol": {
+  "match": 270,
+  "p": 0.7
+ },
+ "props": {
+  "gun": {
+   "s": 0.58,
+   "x": -0.1,
+   "y": 0.14,
+   "z": -2.8,
+   "ry": 44,
+   "tx": 4,
+   "tz": 10
+  },
+  "div": {
+   "s": 0.54,
+   "x": 0.74,
+   "y": 0.028,
+   "z": 0.6,
+   "ry": -34,
+   "tx": 4.5,
+   "tz": 3
+  },
+  "card": {
+   "w": 0.8,
+   "t": 0.75,
+   "b": -1.6,
+   "hr": 0.032
+  },
+  "rest": -0.655
+ },
+ "cover": 0,
+ "sources": [
+  "https://micro.magnet.fsu.edu/primer/java/polarizedlight/icelandspar/index.html",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4736922/",
+  "https://arago.elte.hu/sites/default/files/VikingSynthesis_ProcA.pdf",
+  "https://phys.org/news/2011-11-viking-sunstone-myth.html",
+  "https://phys.org/news/2013-03-shipwreck-legendary-sunstone.html",
+  "https://www.nbcnews.com/id/wbna51086432",
+  "https://www.thisismast.org/projects/alderney-elizabethan-wreck.html",
+  "https://guernseydonkey.com/?p=7224",
+  "https://www.cbsnews.com/news/researchers-may-have-found-a-viking-sunstone",
+  "https://en.wikipedia.org/wiki/Sunstone_(medieval)",
+  "https://en.wikipedia.org/wiki/Rau%C3%B0%C3%BAlfs_%C3%BE%C3%A1ttr",
+  "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/"
+ ],
+ "claims": [
+  {
+   "claim": "Iceland spar (clear calcite) shows everything twice: one image stays, the other circles round it when the crystal turns",
+   "sources": [
+    "https://micro.magnet.fsu.edu/primer/java/polarizedlight/icelandspar/index.html",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4736922/"
+   ]
+  },
+  {
+   "claim": "Vikings MAY have used such a stone to find the hidden sun: a hypothesis, not a proven fact, and the voice says 'may'",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4736922/",
+    "https://phys.org/news/2011-11-viking-sunstone-myth.html"
+   ]
+  },
+  {
+   "claim": "Method: a card with a small hole on one side of the crystal gives two spots of light; the crystal is turned until both are equally bright, and from that direction the place of the sun follows",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4736922/",
+    "https://phys.org/news/2011-11-viking-sunstone-myth.html"
+   ],
+   "note": "The angle between the crystal and the direction of the sun is known beforehand (the crystal is marked once on a clear day). The picture leaves this step out."
+  },
+  {
+   "claim": "In one test the direction was right to within about one degree",
+   "sources": [
+    "https://phys.org/news/2011-11-viking-sunstone-myth.html",
+    "https://phys.org/news/2013-03-shipwreck-legendary-sunstone.html"
+   ],
+   "note": "Both pages report on the same French team (Ropars, Le Floch and others). Other tests are worse: Wikipedia names errors of about 10 degrees under cloudy skies, and Szaz et al. 2016 found real crystals less exact than theory says. That is why the voice says 'in one test'."
+  },
+  {
+   "claim": "A medieval saga about King Olaf names a sunstone (solarsteinn) that was held up under a covered sky",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4736922/",
+    "https://en.wikipedia.org/wiki/Rau%C3%B0%C3%BAlfs_%C3%BE%C3%A1ttr",
+    "https://en.wikipedia.org/wiki/Sunstone_(medieval)"
+   ],
+   "note": "Written in the 12th to 13th century, long after the Viking age, and partly allegorical."
+  },
+  {
+   "claim": "A ship that sank off Alderney in 1592 carried a calcite crystal, found less than a metre from a pair of navigation dividers",
+   "sources": [
+    "https://www.nbcnews.com/id/wbna51086432",
+    "https://phys.org/news/2013-03-shipwreck-legendary-sunstone.html"
+   ],
+   "note": "The wreck itself (late 16th century, cannon, weights of Elizabeth I): MAST page and guernseydonkey.com (letter of 29 November 1592 about a ship cast away at Alderney)."
+  },
+  {
+   "claim": "1592 is about 500 years after the Vikings (the Viking age ends about 1050)",
+   "sources": [
+    "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/",
+    "https://www.nbcnews.com/id/wbna51086432"
+   ]
+  },
+  {
+   "claim": "No sunstone has ever been found on a Viking ship",
+   "sources": [
+    "https://www.cbsnews.com/news/researchers-may-have-found-a-viking-sunstone",
+    "https://www.nbcnews.com/id/wbna51086432"
+   ],
+   "note": "A small piece of calcite was found at a Viking settlement, but not on a ship (NBC). Sceptics think that the Alderney crystal may have been a simple magnifier (CBS)."
+  }
+ ],
+ "note": "The double image is computed from the optics of calcite (n_o 1.6584, n_e 1.4864, optic axis from the real shape of the crystal): the shift is 0.109 of the thickness, and both images have half the light. The brightness of the two spots follows the law of Malus for light that is 70 % polarised, the value of a clear patch of sky; under thick cloud the difference is smaller. The board, the three equal sun signs and the runes on it ('sularstain', our own spelling of sunstone), the ship, the cannon, the dividers and the sea floor are our own drawing, not finds. The wooden board with the hole stands for the card with a hole of the tests; the spots are drawn only for light that goes straight through the stone, their weaker mirror images on its side faces are kept dark, so that one spot reads as two. The narrowing beam from 9 to 1 degree is a sign for 'exact', not a measured series. Pages that could not be opened: royalsocietypublishing.org (Ropars et al. 2011, Le Floch et al. 2013, both known only from phys.org, NBC and the abstracts), livescience.com, nature.com, doaj.org, core.ac.uk, openpolar.no, PMC3049005. Szaz and Horvath 2018 (simulated voyages) was seen only as an abstract and is not used in the video. The own site of the Alderney Maritime Trust was not found.",
+ "images": [],
+ "events": [
+  {"do": "text", "at": 0, "html": "Everything<br><i class=d>twice</i>", "until": "use:Vikings-0.02"},
+  {"do": "cr", "at": 0, "dur": 1.75, "ease": "lin", "ry": 199.5, "snd": "turn"},
+  {"do": "cam", "at": 0, "dur": 2.9, "ease": "sin", "d": 7.7},
+  {"do": "cr", "at": "hook:everything-0.05", "dur": 1.15, "ease": "io", "ry": 236, "x": 0.05, "snd": "turn"},
+  {"do": "cam", "at": "use:Vikings-0.05", "dur": 1.15, "ease": "io", "el": -4, "d": 7.4, "y": 2.2, "f": 0, "snd": "lift", "ap": 0.03},
+  {"do": "cr", "at": "use:Vikings-0.05", "dur": 1.15, "ease": "io", "x": 0, "y": 2.2, "tx": 80, "ry": 320, "z": 0},
+  {"do": "sky", "at": "use:Vikings+0.05", "dur": 0.75, "ease": "sin", "k": 1, "snd": "wind"},
+  {"do": "light", "at": "use:Vikings", "dur": 1.0, "ease": "io", "az": -150, "el": 50, "int": 1.35, "exp": 1.0},
+  {"do": "text", "at": "use:Vikings", "html": "Used by<br><i>Vikings?</i>"},
+  {"do": "text", "at": "use:find", "html": "Find the<br><b>hidden sun</b>", "more": "use:sun", "until": "how:Under+0.35"},
+  {"do": "cr", "at": "use:find", "dur": 1.7, "ease": "sin", "ry": 352, "tz": 8, "tx": 74},
+  {"do": "cam", "at": "use:find", "dur": 1.8, "ease": "sin", "d": 6.7},
+  {"do": "sun", "at": "use:sun-0.05", "dur": 0.6, "ease": "sin", "k": 0.42, "snd": "shine"},
+  {"do": "sun", "at": "use:clouds", "dur": 0.7, "ease": "sin", "k": 0},
+  {"do": "card", "at": "how:Under-0.06", "dur": 0.001, "on": 1},
+  {"do": "card", "at": "how:Under-0.05", "dur": 0.95, "ease": "out", "y": 1.93, "snd": "card"},
+  {"do": "cr", "at": "how:Under-0.05", "dur": 0.9, "ease": "io", "y": 2.72, "tx": 90, "tz": 0, "ry": 320, "s": 0.74},
+  {"do": "cam", "at": "how:Under-0.05", "dur": 0.95, "ease": "io", "d": 6.4, "el": -1},
+  {"do": "card", "at": "how:one-0.08", "dur": 0.4, "ease": "out", "sp": 2.6, "snd": "spot"},
+  {"do": "text", "at": "how:one", "html": "One spot<br><b>becomes two</b>", "more": "how:becomes"},
+  {"do": "cr", "at": "how:becomes-0.05", "dur": 0.52, "ease": "io", "y": 2.2},
+  {"do": "card", "at": "how:becomes-0.05", "dur": 0.52, "ease": "io", "y": 2.2, "snd": "split"},
+  {"do": "cam", "at": "how:becomes+0.05", "dur": 0.95, "ease": "io", "d": 4.45, "el": 0},
+  {"do": "text", "at": "how:Turn", "html": "Turn until<br><b>both match</b>", "more": "how:both"},
+  {"do": "cr", "at": "how:Turn-0.05", "dur": 1.12, "ease": "io", "ry": 225, "snd": "tones"},
+  {"do": "cr", "at": "how:both-0.02", "dur": 0.85, "ease": "io", "ry": 270},
+  {"do": "ring", "at": "how:bright-0.03", "dur": 0.14, "ease": "out", "k": 1, "snd": "match"},
+  {"do": "card", "at": "how:bright-0.03", "dur": 0.16, "ease": "out", "sp": 3.4},
+  {"do": "ring", "at": "how:and", "dur": 0.25, "ease": "sin", "k": 0},
+  {"do": "card", "at": "how:you-0.03", "dur": 0.2, "ease": "sin", "sp": 0},
+  {"do": "card", "at": "how:you-0.03", "dur": 0.62, "ease": "in", "y": -1.4},
+  {"do": "card", "at": "how:you+0.62", "dur": 0.001, "on": 0},
+  {"do": "cam", "at": "how:you", "dur": 0.95, "ease": "io", "d": 8.6, "el": -5, "x": 0.42, "y": 2.75, "ap": 0.014},
+  {"do": "cr", "at": "how:you+0.05", "dur": 0.95, "ease": "io", "tx": 78, "ry": 292, "tz": -6},
+  {"do": "wedge", "at": "how:where-0.05", "dur": 0.001, "k": 1},
+  {"do": "wedge", "at": "how:where-0.05", "dur": 0.5, "ease": "out", "d": 1, "snd": "beam"},
+  {"do": "sun", "at": "how:sun-0.12", "dur": 0.9, "ease": "out", "k": 1, "snd": "sun"},
+  {"do": "text", "at": "how:where", "html": "The sun<br><i>is there</i>"},
+  {"do": "text", "at": "deg:one", "html": "In one test:<br><b>about 1° off</b>", "more": "deg:within"},
+  {"do": "cam", "at": "deg:In", "dur": 2.3, "ease": "sin", "d": 7.8},
+  {"do": "wedge", "at": "deg:within-0.05", "dur": 0.6, "ease": "io", "deg": 1, "snd": "narrow"},
+  {"do": "cr", "at": "deg:In", "dur": 2.3, "ease": "sin", "ry": 310},
+  {"do": "wedge", "at": "ship:An-0.05", "dur": 0.35, "ease": "sin", "k": 0},
+  {"do": "sun", "at": "ship:An", "dur": 0.8, "ease": "sin", "k": 0.25},
+  {"do": "ship", "at": "ship:An-0.12", "dur": 0.001, "k": 1},
+  {"do": "ship", "at": "ship:An-0.12", "dur": 1.35, "ease": "out", "x": -0.9, "snd": "ship"},
+  {"do": "ship", "at": "ship:sunstone", "dur": 1.8, "ease": "lin", "x": 0.7},
+  {"do": "cam", "at": "ship:An-0.05", "dur": 1.1, "ease": "io", "x": 0, "y": 1.95, "d": 8.4, "el": -3.5},
+  {"do": "cr", "at": "ship:An-0.05", "dur": 1.1, "ease": "io", "y": 2.64, "ry": 340, "tx": 76, "tz": 5, "x": 0, "s": 0.62},
+  {"do": "cr", "at": "ship:names", "dur": 1.4, "ease": "sin", "ry": 372, "tz": -4},
+  {"do": "text", "at": "ship:old", "html": "sólarsteinn<br><b>= sunstone</b>", "more": "ship:sunstone", "until": "ship:ship-0.09"},
+  {"do": "sky", "at": "ship:ship-0.12", "dur": 0.001, "lv": -1.3},
+  {"do": "sky", "at": "ship:ship-0.1", "dur": 0.95, "ease": "io", "lv": 1.7, "snd": "splash"},
+  {"do": "bub", "at": "ship:ship+0.2", "dur": 0.4, "ease": "sin", "k": 1},
+  {"do": "bub", "at": "ship:had", "dur": 0.6, "ease": "sin", "k": 0.0},
+  {"do": "set", "at": "ship:sank+0.12", "dur": 0.001, "v": 1},
+  {"do": "fog", "at": "ship:sank+0.12", "dur": 0.001, "d": 0.075},
+  {"do": "light", "at": "ship:sank+0.12", "dur": 0.001, "az": -62, "el": 64, "x": 0.1, "y": -0.9, "z": -0.5, "cone": 16, "int": 3.0, "fill": 0.3, "env": 0.35, "gr": 0.75, "rad": 1.0, "exp": 1.15},
+  {"do": "cam", "at": "ship:sank+0.1", "dur": 1.62, "ease": "io", "x": 0.04, "y": -0.45, "z": -0.1, "el": 19, "az": -6, "d": 7.9, "ap": 0.035},
+  {"do": "cr", "at": "ship:sank+0.1", "dur": 1.65, "ease": "io", "y": -0.655, "tx": 8, "ry": 565, "tz": -7, "s": 0.8, "milk": 0.6, "snd": "sink", "x": -0.24},
+  {"do": "puff", "at": "ship:had+0.15", "dur": 3, "snd": "thud"},
+  {"do": "text", "at": "ship:sank", "html": "A wreck<br>from <i>1592</i>"},
+  {"do": "text", "at": "ship:had", "html": "a crystal<br><i>like this</i>"},
+  {"do": "cam", "at": "ship:near-0.05", "dur": 1.05, "ease": "io", "x": 0.18, "z": 0.1, "az": 6, "d": 7.25, "el": 23, "snd": "swim"},
+  {"do": "text", "at": "ship:near", "html": "near its<br><i>navigation tools</i>", "until": "twist:But"},
+  {"do": "text", "at": "twist:500years", "html": "500 years<br><b>too late</b>", "more": "twist:after", "until": "twist:Vikings+0.3"},
+  {"do": "cam", "at": "twist:But", "dur": 2.5, "ease": "sin", "x": 0.1, "z": 0, "az": -3, "d": 6.95, "el": 18, "snd": "low"},
+  {"do": "veil", "at": "twist:Vikings+0.28", "dur": 0.32, "ease": "sin", "k": 1, "snd": "veil"},
+  {"do": "set", "at": "twist:On-0.12", "dur": 0.001, "v": 0},
+  {"do": "sky", "at": "twist:On-0.12", "dur": 0.001, "k": 0, "lv": -2},
+  {"do": "fog", "at": "twist:On-0.12", "dur": 0.001, "d": 0},
+  {"do": "sun", "at": "twist:On-0.12", "dur": 0.001, "k": 0},
+  {"do": "ship", "at": "twist:On-0.12", "dur": 0.001, "k": 0},
+  {"do": "light", "at": "twist:On-0.12", "dur": 0.001, "home": true, "int": 1.45, "env": 0.42},
+  {"do": "cr", "at": "twist:On-0.12", "dur": 0.001, "on": 0},
+  {"do": "cam", "at": "twist:On-0.12", "dur": 0.001, "x": 0, "y": -0.55, "z": 0, "az": -7, "el": 50, "d": 7.9, "f": -0.6, "ap": 0.05},
+  {"do": "cam", "at": "twist:On-0.1", "dur": 3.9, "ease": "sin", "home": true},
+  {"do": "veil", "at": "twist:On-0.08", "dur": 0.5, "ease": "sin", "k": 0},
+  {"do": "out", "at": "twist:their-0.03", "dur": 0.05, "k": 1},
+  {"do": "out", "at": "twist:their-0.03", "dur": 1.15, "ease": "sin", "d": 1, "snd": "draw"},
+  {"do": "text", "at": "twist:their", "html": "On Viking ships:<br><b>none</b>", "more": "twist:nobody"},
+  {"do": "out", "at": "twist:found", "dur": 0.2, "ease": "out", "k": 2.1, "snd": "empty"},
+  {"do": "out", "at": "twist:found+0.25", "dur": 0.4, "ease": "sin", "k": 0.9},
+  {"do": "out", "at": "loop:So", "dur": 1.1, "ease": "io", "ry": 117.8, "snd": "turn2"},
+  {"do": "text", "at": "loop:did", "html": "Did they<br><i>use it?</i>"},
+  {"do": "cr", "at": "loop:use", "dur": 0.001, "on": 1, "milk": 0, "s": 0.98, "x": 2.4, "y": 0.9, "z": -0.5, "ry": 80, "tx": 14, "tz": -16},
+  {"do": "light", "at": "loop:use", "dur": 0.75, "ease": "sin", "home": true},
+  {"do": "cr", "at": "loop:it-0.06", "dur": 0.52, "ease": "io", "x": -0.02, "y": -0.3157, "z": 0.08, "ry": 117.8, "tx": 0, "tz": 0},
+  {"do": "out", "at": "loop:again-0.12", "dur": 0.2, "ease": "sin", "k": 0, "snd": "land"},
+  {"do": "cr", "at": "loop:again-0.06", "dur": 0.653299999999998, "ease": "lin", "ry": 140},
+  {"do": "text", "at": "loop:again", "html": "Everything<br><i class=d>twice</i>"}
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "slug": "case-007-viking-sunstone",
+ "ep": "ep07",
+ "web": "web-kamen",
+ "n": 18,
+ "on": "linux",
+ "parts": 6,
+ "cover": 0,
+ "plain": false,
+ "browsers": 2,
+ "geo": [
+  "geo.py",
+  "geo_kamen.py"
+ ],
+ "sound": "sound_kamen",
+ "gate": [
+  "--kind",
+  "wakeup",
+  "--min",
+  "22",
+  "--max",
+  "32",
+  "--layout",
+  "out/{ep}.layout.json",
+  "--dark",
+  "40",
+  "--still",
+  "1.2",
+  "--loop",
+  "6"
+ ],
+ "files": [
+  "web-kamen/geo/kamen.bin",
+  "web-kamen/geo/kamen.json"
+ ]
+}
