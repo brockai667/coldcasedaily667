@@ -1,0 +1,34 @@
+{
+ "slug": "case-004-stone-spheres",
+ "ep": "ep04",
+ "web": "web-gule",
+ "n": 24,
+ "on": "mac",
+ "parts": 4,
+ "cover": 0,
+ "geo": [
+  "geo.py",
+  "geo_gule.py"
+ ],
+ "sound": "sound_gule",
+ "gate": [
+  "--kind",
+  "wakeup",
+  "--min",
+  "22",
+  "--max",
+  "32",
+  "--layout",
+  "out/{ep}.layout.json",
+  "--dark",
+  "40",
+  "--still",
+  "1.2",
+  "--loop",
+  "6"
+ ],
+ "files": [
+  "web-gule/geo/gule.bin",
+  "web-gule/geo/gule.json"
+ ]
+}
