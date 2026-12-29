@@ -80,8 +80,12 @@ def priprava():
         if not os.path.exists(f): print(f"::warning::{f} is on the PC, but no geo script of this run made it (posli.py --geo or --plus)", flush=True)
     if not (os.path.exists(f"tmp/{EP}.voice.npy") and os.path.exists(f"out/{EP}.words.json")):
         import voice; voice.make(EP); print("voice made here", flush=True)
-    fast = C["on"] == "linux" and not C.get("plain") and once(); p = Page(1); dur = p.pg.evaluate("DUR"); json.dump(p.pg.evaluate("LAYOUT"), open(f"out/{EP}.layout.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    json.dump(p.pg.evaluate("EV"), open(f"out/{EP}.events.json", "w"), indent=0); fast, how = same(p, dur) if fast else (False, "drawn the plain way"); print(how, flush=True); p.close()
+    how = "drawn the plain way"; fast = C["on"] == "linux" and not C["plain"]
+    if fast and not once(): fast, how = False, how + ": defer.js did not find its line in stage.js"
+    p = Page(1); dur = p.pg.evaluate("DUR"); json.dump(p.pg.evaluate("LAYOUT"), open(f"out/{EP}.layout.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(p.pg.evaluate("EV"), open(f"out/{EP}.events.json", "w"), indent=0)
+    if fast: fast, how = same(p, dur)
+    print(how, flush=True); p.close()
     import make; m = importlib.import_module(C["sound"])                     # an own sound module (like sound_slab) takes the page's events as they are
     mix = m.make(EP, make.events(EP, dur) if C["sound"] == "sound" else json.load(open(f"out/{EP}.events.json")), dur)
     if os.path.abspath(mix) != os.path.abspath(f"tmp/{EP}.mix.wav"): shutil.copy(mix, f"tmp/{EP}.mix.wav")

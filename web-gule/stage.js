@@ -44,13 +44,13 @@ const GR=7.84,ballistic=(c,u,p)=>{const fl=FL+c.s*.6,tl=(c.v.y+Math.sqrt(c.v.y*c
 // --- dust: soft cards that face the lens
 const NP=130,puffG=new THREE.PlaneGeometry(1,1),puffA=new THREE.InstancedBufferAttribute(new Float32Array(NP*2),2),dU={uL:{value:new THREE.Color('#d8c3a4')},uS:{value:shC.clone().lerp(wallC,.45)},uG:{value:0},uT:{value:0}};puffG.setAttribute('aD',puffA);
 const puffs=new THREE.InstancedMesh(puffG,new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:dU,vertexShader:`attribute vec2 aD;varying vec2 p,d,sc;varying vec3 w;void main(){p=position.xy*2.;d=aD;vec4 c0=instanceMatrix*vec4(0.,0.,0.,1.);float s=length(instanceMatrix[0].xyz);vec4 c=viewMatrix*c0;c.xy+=position.xy*s;w=c0.xyz+vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1])*position.y*s;gl_Position=projectionMatrix*c;}`,
- fragmentShader:NOISE+`varying vec2 p,d;varying vec3 w;uniform vec3 uL,uS;uniform float uG,uT;void main(){float r=length(p),n=fb(vec3(p*1.25+d.x*31.,d.x*17.+uT*.12)),n2=fb(vec3((p+vec2(.10,.16))*1.25+d.x*31.,d.x*17.+uT*.12));float a=smoothstep(1.,.10,r+(.50-n)*1.9)*d.y*smoothstep(${(FL-.02).toFixed(3)},${(FL+.30).toFixed(3)},w.y);if(a<.003)discard;
+ fragmentShader:NOISE+`varying vec2 p,d;varying vec3 w;uniform vec3 uL,uS;uniform float uG,uT;void main(){float r=length(p),n=fb(vec3(p*1.25+d.x*31.,d.x*17.+uT*.12)),n2=fb(vec3((p+vec2(.10,.16))*1.25+d.x*31.,d.x*17.+uT*.12));float a=smoothstep(1.,.10,r+(.50-n)*1.9)*smoothstep(1.,.66,r)*d.y*smoothstep(${(FL-.02).toFixed(3)},${(FL+.30).toFixed(3)},w.y);if(a<.003)discard;
   float li=clamp(.50+(n-n2)*3.4+p.y*.24-p.x*.16,0.,1.);vec3 c=mix(uS,uL,li)*.55;c+=vec3(1.,.50,.12)*uG*2.2*exp(-dot(w,w)*.85);gl_FragColor=vec4(c,a);}`}),NP);puffs.frustumCulled=false;puffs.renderOrder=5;sc.add(puffs);
 const PF=[...Array(NP)].map((_,i)=>{const d=rv(i,70),a=6.2832*rnd(i,73);if(i<62){d.y=d.y*.7+.10;return{k:0,d,r0:.35+.4*rnd(i,74),far:.55+1.15*rnd(i,75),s:.75+1.0*rnd(i,76),a:.20+.30*rnd(i,77)};}
  if(i<62+X.peck.hits*2){const h=(i-62)>>1,F=FK.filter(c=>c.hit===h),c=F[i%F.length];return{k:1,t0:TL.hits[h],p:c.out.clone().multiplyScalar(1.12),v:c.out.clone().multiplyScalar(.5),s:.30+.25*rnd(i,78),a:.34};}
  return{k:2,t0:X.lift.hitT,c:Math.cos(a),sn:Math.sin(a),s:.42+.35*rnd(i,79),q:.7+.9*rnd(i,80),a:.42};});
 // --- a person for scale, the measuring lines
-const man=mk(G.man,matte('#060504'));sc.add(man);
+const man=mk(G.man,lone(matte('#070605',.9,.30)));sc.add(man);
 const gauge=new THREE.Group(),gm=new THREE.MeshBasicMaterial({color:new THREE.Color(ep.room.accent).multiplyScalar(2.4),fog:false}),bar=(w,h,d)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),gm);gauge.add(m);return m;};
 const jawL=bar(.018,2.3,.018),jawR=bar(.018,2.3,.018),base=bar(1,.016,.018),ticks=[...Array(26)].map((_,i)=>bar(.012,i%5===0?.17:.08,.012));sc.add(gauge);const loop=new THREE.Mesh(new THREE.RingGeometry(1.27,1.315,160,1,Math.PI/2,-2*Math.PI),new THREE.MeshBasicMaterial({color:new THREE.Color(ep.room.accent).multiplyScalar(2.4),fog:false,side:THREE.DoubleSide,transparent:true}));loop.renderOrder=7;sc.add(loop);
 // --- the others: 299 more, so that 300 stand in the picture. big ones first, nobody touches anybody
@@ -140,7 +140,7 @@ const fin=sm(`uniform sampler2D t,g,bl,si;uniform float k,e,sd,fl,uS;float h(vec
 const pass=(m,to)=>{qm.material=m;R.setRenderTarget(to);R.render(qs,qc);};
 const blk=new THREE.MeshBasicMaterial({color:0,side:THREE.DoubleSide,fog:false}),px=new Uint8Array(4),SHUT=.5/30;
 function frame(t){R.autoClear=true;R.setRenderTarget(acc);R.setClearColor(0,1);R.clear();
- for(let i=0;i<NS;i++){pose(t+((i*0.61803398875)%1-.5)*SHUT*(NS>1?1:0));view(i,NS);R.setRenderTarget(rt);R.autoClear=true;R.render(sc,cam);R.autoClear=false;add.uniforms.t.value=rt.texture;add.uniforms.k.value=1/NS;pass(add,acc);}
+ for(let i=0;i<NS;i++){pose(t+((i*.276+.5/NS)%1-.5)*SHUT*(NS>1?1:0));view(i,NS); /* .276: the order of times that is least tied to the place on the lens */ R.setRenderTarget(rt);R.autoClear=true;R.render(sc,cam);R.autoClear=false;add.uniforms.t.value=rt.texture;add.uniforms.k.value=1/NS;pass(add,acc);}
  R.autoClear=true;
  // bloom
  let src=acc;dn.forEach((d,i)=>{down.uniforms.t.value=src.texture;down.uniforms.p.value.set(1/src.width,1/src.height);down.uniforms.th.value=i?0:.9;pass(down,d);src=d;});

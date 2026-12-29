@@ -43,7 +43,7 @@ export function stone(u,pc=0,o=null){const uni={uPc:{value:pc},uAge:u.age,uGold:
   return mix(vn(p*36.)*.0042+vn(p*90.)*.0022+vn(p*190.)*.0007,vn(p*13.)*.030+vn(p*31.)*.010+vn(p*75.)*.0016,uGold);`,
  color:`{vec3 p=vO+vS.xyz*9.;float n1=fb(p*1.5+11.),n2=fb(p*5.2+5.),n3=fb(p*21.),g1=vn(p*150.),g2=vn(p*86.+9.),k=skin();sIn=1.-k;vec3 c;
   if(k>.5){
-   vec4 a1=gnd(RT*(p*34.)),a2=gnd(RT*(RT*(p*53.))),a3=gnd(RT*(RT*(RT*(p*88.))));vec3 tt=clamp(vec3(a1.x,a2.x,a3.x)*3.4,0.,1.),dt=6.*tt*(1.-tt)*3.4;tt=tt*tt*(3.-2.*tt);          // pecked by hammer stones: three layers of small dents
+   vec4 a1=gnd(RT*(p*34.)),a2=gnd(RT*(RT*(p*53.))),a3=gnd(RT*(RT*(RT*(p*88.))));vec3 tt=clamp((vec3(a1.x,a2.x,a3.x)-.07)*3.3,0.,1.),dt=6.*tt*(1.-tt)*3.3;tt=tt*tt*(3.-2.*tt);          // pecked by hammer stones: three layers of small dents
     gP=-(.0029*34.*dt.x*(a1.yzw*RT)+.0018*53.*dt.y*((a2.yzw*RT)*RT)+.0012*88.*dt.z*(((a3.yzw*RT)*RT)*RT));
     float pit=tt.x*.68+tt.y*.42,y=vO.y+(n1-.48)*1.1;
    c=mix(vec3(.135,.098,.068),vec3(.300,.262,.212),smoothstep(.36,.62,n2*.65+n1*.35+(n3-.48)*.35));
@@ -71,7 +71,7 @@ export function stone(u,pc=0,o=null){const uni={uPc:{value:pc},uAge:u.age,uGold:
 export const chipMat=u=>patch(new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9,metalness:0,envMapIntensity:.5}),{ao:'1.',uni:{uGold:u.gold},
  height:`return vn(p*3.)*.05;`,color:`{float n=vn(vO*2.+vS.xyz*30.);diffuseColor.rgb=mix(vec3(.12,.085,.058),vec3(.47,.455,.42),smoothstep(.25,.75,vS.w+.3*(n-.5)));if(vS.w>.93)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.62,.16),uGold);}`,
  metal:`if(vS.w>.93)metalnessFactor=uGold;`,rough:`if(vS.w>.93)roughnessFactor=mix(.9,.25,uGold);`,glow:`if(vS.w>.93)totalEmissiveRadiance+=vec3(1.,.5,.1)*.5*uGold;`});
-export const matte=(col,r=.86)=>patch(new THREE.MeshStandardMaterial({color:col,roughness:r,metalness:0,envMapIntensity:.55}),{height:`return vn(p*60.)*.0010+vn(vec3(p.x*190.,p.y*60.,p.z*190.))*.0005;`,color:`diffuseColor.rgb*=.86+.30*fb(vO*9.);`});
+export const matte=(col,r=.86,sp=1)=>patch(new THREE.MeshPhysicalMaterial({color:col,roughness:r,metalness:0,envMapIntensity:.55,specularIntensity:sp}),{height:`return vn(p*60.)*.0010+vn(vec3(p.x*190.,p.y*60.,p.z*190.))*.0005;`,color:`diffuseColor.rgb*=.86+.30*fb(vO*9.);`});
 export const leafMat=()=>patch(new THREE.MeshStandardMaterial({color:0xffffff,roughness:.50,metalness:0,side:THREE.DoubleSide,envMapIntensity:.55}),{
  height:`return vL.x<1.5?.0:vn(vec3(p.x*40.,p.y*3.,p.z*40.))*.004;`,
  color:`{float u=vL.x,v=abs(vL.y),n=fb(vO*2.4+vS.xyz*7.),n3=vn(vO*30.);vec3 c;if(u<1.5){float ve=.5+.5*sin(u*330.+v*5.),v2=.5+.5*sin(u*52.+v*4.+n*6.);c=mix(vec3(.030,.098,.014),vec3(.115,.245,.030),smoothstep(.30,.66,n+.12*v2));c*=.80+.30*ve;c=mix(c,vec3(.22,.33,.06),smoothstep(.10,.0,v)*.6);
