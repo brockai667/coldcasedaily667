@@ -1,0 +1,26 @@
+{
+ "slug": "case-000-test-sator",
+ "ep": "ep03",
+ "web": "web-sator",
+ "n": 24,
+ "on": "linux",
+ "parts": 1,
+ "cover": 0,
+ "plain": false,
+ "browsers": 2,
+ "geo": [
+  "geo.py",
+  "geo_slab.py"
+ ],
+ "sound": "sound_slab",
+ "gate": [
+  "--kind",
+  "wakeup"
+ ],
+ "files": [
+  "web-sator/geo/slab.bin",
+  "web-sator/geo/slab.d.bin",
+  "web-sator/geo/slab.json",
+  "web-sator/geo/slab.n.bin"
+ ]
+}
