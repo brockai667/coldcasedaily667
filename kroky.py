@@ -4,13 +4,37 @@ The branch holds a copy of the format folder; everything about this one episode 
 import sys, os, json, time, shutil, subprocess, threading, functools, http.server, importlib
 H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H); sys.path.insert(0, H)
 C = json.load(open("case.json", encoding="utf-8")); EP, WEB, SLUG, NS, FPS = C["ep"], C["web"], C["slug"], C["n"], 30
-# a Mac runner has a small graphics card (about 2 s per frame); Linux draws on the processor with Mesa lavapipe (about 16 s, SwiftShader 40 s and more)
+# a Mac runner has a small graphics card (about 2 s per frame); Linux draws on the processor with Mesa lavapipe (16 to 31 s, with defer.js about half; SwiftShader 120 s)
 GL = ["--ignore-gpu-blocklist"] + (["--use-angle=metal", "--enable-gpu"] if sys.platform == "darwin" else ["--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface", "--font-render-hinting=none"])
 SEEK = "(async()=>{await seek(%s);return document.querySelector('canvas').getContext('webgl2').isContextLost()})()"
 
 
 def run(*c, **k):
     subprocess.run([str(x) for x in c], check=True, **k)
+
+
+def once():
+    """only on this machine: stage.js draws through defer.js, which colours every visible point once, not once for every triangle"""
+    f = f"{WEB}/stage.js"; s = open(f, encoding="utf-8").read(); a = "R.setRenderTarget(rt);R.autoClear=true;R.render(sc,cam);"
+    if s.count(a) != 1: return False
+    shutil.copy("defer.js", "web"); open(f, "w", encoding="utf-8", newline="").write("import {defer as DEFER} from '../web/defer.js';let DEF=null;" + s.replace(a, "(DEF??=DEFER(R,sc))(cam,rt);")); return True
+
+
+def same(p, dur):
+    """8 pictures drawn both ways; defer.js is used for the episode only when they look the same (two machines differ by about 30 to 38 dB)"""
+    import io; import numpy as np; from PIL import Image
+    T = [round(dur * (k + .5) / 8, 2) for k in range(8)]; A = {}
+    try:
+        for off in ("true", "false"):
+            p.pg.evaluate(f"window.DEFER_OFF={off}")
+            for t in T: p.pg.evaluate(SEEK % t); A[off, t] = np.asarray(Image.open(io.BytesIO(p.pg.screenshot())).convert("RGB")).astype(np.float32)
+    except Exception as e: p.errs.append(str(e)[:300])
+    err, p.errs = p.errs, []
+    if err: return False, "defer.js does not work with this page, drawn the plain way: " + err[0][:200].replace("\n", " ")
+    D = {t: np.abs(A["true", t] - A["false", t]) for t in T}; Q = {t: 10 * np.log10(255 ** 2 / max(float((D[t] ** 2).mean()), 1e-6)) for t in T}; far = {t: 100 * float((D[t].max(2) > 24).mean()) for t in T}
+    w = min(T, key=Q.get); os.makedirs("out/data", exist_ok=True); h = lambda m: np.clip(m, 0, 255).astype(np.uint8); Image.fromarray(np.hstack([h(A["true", w]), h(A["false", w]), h(D[w] * 6)])).save("out/data/plain-once-difference.jpg", quality=90)
+    ok = bool(min(Q.values()) > 38 and max(far.values()) < .5); big = p.pg.evaluate("window.DEFER?DEFER.meshes+' meshes, '+DEFER.materials+' materials':'no big mesh'")
+    return ok, f"every point coloured once ({big}): 8 test pictures against the plain way, worst {Q[w]:.1f} dB at {w} s, at most {max(far.values()):.2f} % of the points visibly different" + ("" if ok else " -> NOT the same, drawn the plain way")
 
 
 class Page:
@@ -56,20 +80,32 @@ def priprava():
         if not os.path.exists(f): print(f"::warning::{f} is on the PC, but no geo script of this run made it (posli.py --geo or --plus)", flush=True)
     if not (os.path.exists(f"tmp/{EP}.voice.npy") and os.path.exists(f"out/{EP}.words.json")):
         import voice; voice.make(EP); print("voice made here", flush=True)
+    how = "drawn the plain way"; fast = C["on"] == "linux" and not C["plain"]
+    if fast and not once(): fast, how = False, how + ": defer.js did not find its line in stage.js"
     p = Page(1); dur = p.pg.evaluate("DUR"); json.dump(p.pg.evaluate("LAYOUT"), open(f"out/{EP}.layout.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    json.dump(p.pg.evaluate("EV"), open(f"out/{EP}.events.json", "w"), indent=0); p.close()
+    json.dump(p.pg.evaluate("EV"), open(f"out/{EP}.events.json", "w"), indent=0)
+    if fast: fast, how = same(p, dur)
+    print(how, flush=True); p.close()
     import make; m = importlib.import_module(C["sound"])                     # an own sound module (like sound_slab) takes the page's events as they are
     mix = m.make(EP, make.events(EP, dur) if C["sound"] == "sound" else json.load(open(f"out/{EP}.events.json")), dur)
     if os.path.abspath(mix) != os.path.abspath(f"tmp/{EP}.mix.wav"): shutil.copy(mix, f"tmp/{EP}.mix.wav")
-    n = round(dur * FPS); k = min(C["parts"], n); json.dump(dict(frames=n, parts=k, dur=dur), open("out/plan.json", "w"))
+    n = round(dur * FPS); k = min(C["parts"], n); json.dump(dict(frames=n, parts=k, dur=dur, fast=fast, how=how), open("out/plan.json", "w"))
     print(f"{n} frames, {dur:.2f} s, {k} parts, prepared in {time.time() - t:.0f}s", flush=True)
     if os.environ.get("GITHUB_OUTPUT"): open(os.environ["GITHUB_OUTPUT"], "a").write(f"casti={json.dumps(list(range(k)))}\nslug={SLUG}\nstroj={dict(mac='macos-15', linux='ubuntu-24.04')[C['on']]}\n")
 
 
 def obraz(i):
+    """one machine: several browsers side by side, because a part of the work of each one runs on a single processor"""
+    P = json.load(open("out/plan.json")); os.makedirs("frames", exist_ok=True); P["fast"] and once(); w = C["browsers"] if P["fast"] else 1; t = time.time()
+    ps = [subprocess.Popen([sys.executable, "-u", "-X", "utf8", "kroky.py", "kresli", str(i), str(j), str(w)]) for j in range(w)]
+    if any([p.wait() for p in ps]): sys.exit("::error::a browser of this part failed, see above")
+    n = len(range(i, P["frames"], P["parts"])); print(f"::notice::part {i}: {n} frames, {(time.time() - t) / n:.2f} s each with {w} browsers, start included", flush=True)
+
+
+def kresli(i, j, w):
     """every k-th frame, so that all parts take the same time; a frame depends only on its own time, never on the frame before"""
-    P = json.load(open("out/plan.json")); todo = range(i, P["frames"], P["parts"]); os.makedirs("frames", exist_ok=True); p = Page(NS); t = time.time(); again = 0
-    for j, f in enumerate(todo):
+    P = json.load(open("out/plan.json")); todo = range(i, P["frames"], P["parts"])[j::w]; p = Page(NS); t = time.time(); again = 0
+    for m, f in enumerate(todo):
         while True:
             try:
                 if p.pg.evaluate(SEEK % (f / FPS)): raise RuntimeError("the graphics context was lost")
@@ -78,9 +114,9 @@ def obraz(i):
                 again += 1; print("  restart at frame", f, type(e).__name__, str(e)[:200], flush=True)
                 if again > 6: raise
                 p.open()
-        if j % 10 == 0: print(f"{j + 1}/{len(todo)} {time.time() - t:.0f}s", flush=True)
+        if m % 10 == 0: print(f"{m + 1}/{len(todo)} {time.time() - t:.0f}s", flush=True)
     if p.errs: sys.exit("::error::page errors: " + "; ".join(p.errs[:3]))
-    print(f"::notice::part {i}: {len(todo)} frames, {(time.time() - t) / len(todo):.2f} s each", flush=True); p.close()
+    p.close()
 
 
 def seams(f, k):
@@ -103,14 +139,14 @@ def spoj():
     run("ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-crf", "27", "-preset", "slow", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", V + "-small.mp4")
     run(sys.executable, "-X", "utf8", "_pas.py", out, V + "-prehlad.jpg", 32, 8, 270)
     shutil.copy(f"frames/{min(P['frames'] - 1, round(C['cover'] * FPS)):05d}.jpg", V + ".jpg"); shutil.copy(out, V + ".mp4")
-    for f in (f"out/{EP}.layout.json", f"out/{EP}.events.json", f"out/{EP}.words.json", f"tmp/{EP}.mix.wav", "out/plan.json", "case.json"): shutil.copy(f, "hotove/data")
+    for f in (f"out/{EP}.layout.json", f"out/{EP}.events.json", f"out/{EP}.words.json", f"tmp/{EP}.mix.wav", "out/plan.json", "case.json", "out/data/plain-once-difference.jpg"): os.path.exists(f) and shutil.copy(f, "hotove/data")
     a = [x.replace("{ep}", EP) for x in C["gate"]]; g = subprocess.run([sys.executable, "-X", "utf8", "check.py", out, *a], capture_output=True, text=True, encoding="utf-8")
     x = subprocess.run([sys.executable, "-X", "utf8", "extra.py", EP], capture_output=True, text=True, encoding="utf-8")
     own = "faster_whisper" in x.stderr                                          # its last line needs the speech model, which is only on the PC: posli.py adds that line
     bad, dif, n = seams(out, P["parts"]); ok = not g.returncode and (own or not x.returncode) and not bad and dif < .5 and n == P["frames"]
-    txt = f"$ check.py {' '.join(a)}\n{g.stdout}{g.stderr}\n$ extra.py {EP}\n{x.stdout}{'' if own else x.stderr[-1500:]}\nseams: {n} of {P['frames']} frames, single odd frames {bad or 'none'}, brightness step between machines {dif:.3f} of 255 (allowed 0.5)\nGATE {'PASS' if ok else 'FAIL'}\n"
+    txt = f"$ check.py {' '.join(a)}\n{g.stdout}{g.stderr}\n$ extra.py {EP}\n{x.stdout}{'' if own else x.stderr[-1500:]}\ndrawing: {P['how']}\nseams: {n} of {P['frames']} frames, single odd frames {bad or 'none'}, brightness step between machines {dif:.3f} of 255 (allowed 0.5)\nGATE {'PASS' if ok else 'FAIL'}\n"
     open(V + "-gate.txt", "w", encoding="utf-8").write(txt); print(txt, flush=True); sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":
-    {"priprava": priprava, "obraz": lambda: obraz(int(sys.argv[2])), "spoj": spoj}[sys.argv[1]]()
+    {"priprava": priprava, "obraz": lambda: obraz(int(sys.argv[2])), "kresli": lambda: kresli(*map(int, sys.argv[2:5])), "spoj": spoj}[sys.argv[1]]()

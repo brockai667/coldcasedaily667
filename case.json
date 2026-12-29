@@ -6,6 +6,8 @@
  "on": "linux",
  "parts": 6,
  "cover": 1.7,
+ "plain": false,
+ "browsers": 2,
  "geo": [
   "geo.py",
   "geo_dyka.py"

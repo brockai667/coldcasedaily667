@@ -31,6 +31,7 @@ def bw(s): t=np.clip((s-.56)/.44,0,1); return .155*(1-.24*s-.06*s*s)*np.maximum(
 def blade():
     nu,ns=151,700; q=np.linspace(0,1,ns); s=1-(1-q)**1.12; u=np.linspace(-1,1,nu); u=np.sign(u)*np.abs(u)**.92; S,Uu=np.meshgrid(s,u,indexing="ij"); A=np.abs(Uu); W=bw(S); Y=.055-(LB+.055)*S
     for y0,sd,am,w in((.31,1,.020,.0045),(.52,-1,.030,.006),(.685,1,.034,.005),(.43,-1,.012,.010),(.83,-1,.05,.005),(.20,-1,.014,.004)): W=W*(1-am*np.exp(-((S-y0)/w)**2)*(Uu*sd>0))       # small nicks in the edges
+    W=W*(1-.16*st(-.047,-.018,Y))
     k=.05; f=1-(np.sqrt(A*A+k*k)-k)/(math.sqrt(1+k*k)-k); f9=1-(math.sqrt(.81+k*k)-k)/(math.sqrt(1+k*k)-k)
     pr=np.where(A<.90,.32+.68*(f-f9)/(1-f9),.32*(1-A)/.10); T=.0250*(1-.32*S)*np.minimum(1,W/.060)**.6; X=Uu*W; out=[]
     for sg in(1,-1):
@@ -192,6 +193,10 @@ def bil(M,x,y,x0,y0,h):
     a-=i;b-=j; return (M[i,j]*(1-a)+M[i+1,j]*a)*(1-b)+(M[i,j+1]*(1-a)+M[i+1,j+1]*a)*b
 CH=np.array([(-.66,.86,.10,.17),(.67,-.80,.06,.20),(.70,.42,.10,.11),(-.68,-.36,.08,.10),(-.40,-.90,.10,.12),(.30,.90,.05,.10),(.62,.88,.05,.09)])
 @njit(cache=True)
+def hair(x,y):
+    """second, thin crack: a groove, 0 to 1"""
+    c=x-.36+.22*y-N(x,y,0.,3.4,3.)*.18-N(x,y,0.,13.,7.)*.05; return max(0.,1-abs(c)/(.0066+.0030*N(x,y,0.,9.,4.)))*min(1.,max(0.,(.24+.3*x-y)/.12))
+@njit(cache=True)
 def tablet(x,y,z,M,x0,y0,h,CH):
     bx=TA*(1-.045*(y/TB)**2);by=TB*(1-.035*(x/TA)**2); c=TC*(1-.22*(x/TA)**2-.20*(y/TB)**2); r=.085
     qx=abs(x)-bx+r;qy=abs(y)-by+r;qz=abs(z)-c+r; d=math.sqrt(max(qx,0.)**2+max(qy,0.)**2+max(qz,0.)**2)+min(max(qx,max(qy,qz)),0.)-r; e=N(x,y,z,2.6,3.)*.018+N(x,y,z,8.,6.)*.0060; d+=e
@@ -201,9 +206,8 @@ def tablet(x,y,z,M,x0,y0,h,CH):
     for i in range(len(CH)):                                                     # broken corners
         g=math.sqrt((x-CH[i,0])**2+(y-CH[i,1])**2+(z-CH[i,2])**2)-CH[i,3]+N(x,y,z,9.,5.+i)*.09+N(x,y,z,27.,2.)*.025
         if g<.08: d=smax(d,-g,.010)
-    cr=y-.30-.30*x-N(x,y,0.,3.,8.)*.20-N(x,y,0.,11.,4.)*.05-N(x,y,0.,33.,1.)*.018; cw=.0030+.006*max(0.,N(x,y,z,6.,2.)+.1); d=smax(d,-(max(abs(cr)-cw,-(z+.2))),.004) if abs(cr)<.05 and z>-.2 else d
-    c2=x-.36+.22*y-N(x,y,0.,3.4,3.)*.18-N(x,y,0.,13.,7.)*.05
-    if abs(c2)<.04 and y<.22+.3*x: d=smax(d,-(abs(c2)-.0018),.003)
+    cr=y-.30-.30*x-N(x,y,0.,3.,8.)*.20-N(x,y,0.,11.,4.)*.05-N(x,y,0.,33.,1.)*.018; cw=.0052+.005*max(0.,N(x,y,z,6.,2.)+.1); d=smax(d,-(max(abs(cr)-cw,-(z+.03))),.004) if abs(cr)<.05 and z>-.06 else d
+    if z>0: d+=.0130*hair(x,y)*min(1.,max(0.,1-(d+.01)/.03))
     return d+N(x,y,z,24.,4.)*.0030+N(x,y,z,60.,9.)*.0012,w
 @njit(parallel=True,cache=True)
 def tabG(X,Y,Z,M,x0,y0,h,CH):
@@ -216,7 +220,7 @@ def tabG(X,Y,Z,M,x0,y0,h,CH):
 def tabA(v,M,x0,y0,h,CH):
     o=np.empty((len(v),2),np.float32)
     for i in prange(len(v)):
-        x,y,z=v[i]; o[i,0]=min(1.,bil(M,x,y,x0,y0,h)/.012)*(1. if z>.03 else 0.); g=9.
+        x,y,z=v[i]; o[i,0]=min(1.,max(bil(M,x,y,x0,y0,h)/.012,1.5*hair(x,y)))*(1. if z>.03 else 0.); g=9.
         for q in range(len(CH)): g=min(g,math.sqrt((x-CH[q,0])**2+(y-CH[q,1])**2+(z-CH[q,2])**2)-CH[q,3]+N(x,y,z,9.,5.+q)*.09)
         o[i,1]=min(1.,max(0.,1-(g-.004)/.018))
     return o
@@ -238,7 +242,9 @@ def occl(v,n,f,o,h,far):
     return r
 def tomesh(f,o,h,crv=.004,sg=2.2):
     p,t,_,_=marching_cubes(f,0.); g=np.stack(np.gradient(f,h),-1); n=np.stack([map_coordinates(g[...,q],p.T,order=1) for q in range(3)],1); n/=np.maximum(1e-9,np.linalg.norm(n,axis=1,keepdims=True))
-    cv=np.clip(map_coordinates(gaussian_filter(f,sg)-f,p.T,order=1)/crv,-1,1); v=p*h+np.array(o); return v.astype(np.float32),n.astype(np.float32),cv.astype(np.float32),fix(v,n,t)[1]
+    cv=np.clip(map_coordinates(gaussian_filter(f,sg)-f,p.T,order=1)/crv,-1,1); v=p*h+np.array(o); a,b,c=v[t[:,0]],v[t[:,1]],v[t[:,2]]                             # one direction for the whole mesh: single flipped triangles would be holes
+    if ((np.cross(b-a,c-a)*n[t[:,0]]).sum(1)<0).mean()>.5: t=t[:,::-1]
+    return v.astype(np.float32),n.astype(np.float32),cv.astype(np.float32),t
 def main():
     os.makedirs(G,exist_ok=True); blob=[];meta={};off=0;T=time.time()
     def put(name,v,n,k,t,**ex):

@@ -82,7 +82,7 @@
   {"do": "text", "at": "grave:It#2-0.05", "html": "It hardly <i>rusted</i>"},
   {"do": "dag", "at": "grave:It#2-0.35", "snd": "glide", "x": 0.55, "y": 0.72, "ry": -10, "tx": -16, "dur": 0.75, "ease": "io"},
   {"do": "cam", "at": "grave:It#2-0.35", "d": 2.9, "dur": 0.75, "ease": "io"},
-  {"do": "light", "at": "grave:It#2-0.35", "int": 1.8, "env": 0.5, "dur": 0.7, "ease": "io"},
+  {"do": "light", "at": "grave:It#2-0.35", "int": 1.8, "env": 0.43, "dur": 0.7, "ease": "io"},
   {"do": "text", "at": "xray:-0.05", "html": "<i><u>0</u>%</i> nickel", "count": [0, 11], "to": "xray:nickel"},
   {"do": "dag", "at": "xray:-0.12", "snd": "turn", "x": 0.55, "y": 0.62, "tx": -20, "ry": 0, "tz": -36, "dur": 0.7, "ease": "io"},
   {"do": "cam", "at": "xray:-0.12", "d": 5.4, "x": 0, "y": -0.05, "dur": 0.7, "ease": "io"},
