@@ -54,7 +54,7 @@ export function stone(u,pc=0,o=null){const uni={uPc:{value:pc},uAge:u.age,uGold:
    c*=mix(1.,.30,smoothstep(-.10,-.85,vK.y));c*=1.+.35*smoothstep(.12,.6,vK.y);
    float e=(n3-.48)*1.15+(g2-.5)*.34,L=vL.x+e,m=smoothstep(.02,.09,L)*step(-1.,vL.x-.0001),r=smoothstep(.34,.05,L);
    if(uPc>1.5){L=(fb(p*3.1+20.)-.545)*7.+e*.6;m=smoothstep(.02,.12,L);r=smoothstep(.4,.05,L);}
-   vec3 lc=mix(vec3(.315,.325,.250),vec3(.470,.465,.385),smoothstep(.35,.62,n3))*(.66+.55*g1);lc=mix(lc,vec3(.150,.170,.125),r*.55);c=mix(c,lc,m*.78);
+   vec3 lc=mix(vec3(.315,.325,.250),vec3(.470,.465,.385),smoothstep(.35,.62,n3))*(.66+.55*g1);lc=mix(lc,vec3(.150,.170,.125),r*.55);c=mix(c,lc,m*.78);gP*=1.-.5*m;
    float Lo=vL.y+e*1.1;c=mix(c,mix(vec3(.390,.190,.055),vec3(.490,.310,.120),n3)*(.7+.5*g1),smoothstep(.02,.12,Lo)*step(-1.,vL.y-.0001)*step(vS.z,.42)*.58);
    if(uPc<.5&&uAge<1.){vec3 f=mix(vec3(.245,.250,.250),vec3(.415,.420,.418),smoothstep(.3,.7,n3*.5+n2*.5));f=mix(f,vec3(.085,.088,.088),smoothstep(.60,.76,g2)*.85);f+=vec3(.16)*smoothstep(.70,.86,g1);f+=vec3(.13,.13,.12)*pit;c=mix(f,c,smoothstep(0.,.16,uAge*1.5-.06-n1*.7-n2*.5+(n3-.48)*.4));}
   }else{

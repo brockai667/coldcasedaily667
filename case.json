@@ -4,9 +4,10 @@
  "web": "web-gule",
  "n": 1,
  "on": "linux",
- "parts": 3,
+ "parts": 2,
  "cover": 0,
  "plain": false,
+ "late": false,
  "browsers": 2,
  "geo": [
   "geo.py",

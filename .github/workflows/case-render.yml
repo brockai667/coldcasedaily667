@@ -15,6 +15,23 @@ concurrency:
 env:
   PYTHONIOENCODING: utf-8
   VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.json
+  # instalacia: kazdy pokus ma casovy limit, dalsi ide z hlavneho servera Ubuntu (v noci 28. 12. apt-get dvakrat zamrzol)
+  NASTROJE: |
+    skus() {
+      for i in 1 2 3; do
+        "$@" > /tmp/n.log 2>&1 && return 0
+        echo "::warning::pokus $i nevysiel: $*"; tail -5 /tmp/n.log
+        if [ -d /etc/apt ]; then echo "http://archive.ubuntu.com/ubuntu/" | sudo tee /etc/apt/apt-mirrors.txt > /dev/null; sudo dpkg --configure -a > /dev/null 2>&1 || true; fi
+        sleep 5
+      done
+      return 1
+    }
+    balik() { skus sudo timeout -k 10 150 bash -c "apt-get update -qq && apt-get install -y -qq --no-install-recommends $*"; }
+    prehliadac() {
+      if [ -d /etc/apt ]; then skus sudo env "PATH=$PATH" timeout -k 10 150 playwright install-deps chromium; fi
+      skus $T playwright install --only-shell chromium
+    }
+    T=; if [ -d /etc/apt ]; then T="timeout -k 10 150"; echo 'Acquire::Retries "2"; Acquire::http::Timeout "15"; Acquire::https::Timeout "15";' | sudo tee /etc/apt/apt.conf.d/99zz-limit > /dev/null; fi
 
 jobs:
   priprava:
@@ -30,14 +47,21 @@ jobs:
         with:
           python-version: "3.12"
       - name: Nastroje
+        timeout-minutes: 12
         run: |
-          pip install -q -r requirements.txt &
-          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg mesa-vulkan-drivers) > /tmp/apt.log 2>&1 || { tail -20 /tmp/apt.log; exit 1; }
-          wait %1
-          playwright install --with-deps --only-shell chromium > /tmp/pw.log 2>&1 || { tail -20 /tmp/pw.log; exit 1; }
+          eval "$NASTROJE"
+          skus $T pip install -q -r requirements.txt
+          balik ffmpeg mesa-vulkan-drivers
+          prehliadac
       - id: p
         name: Siete, hlas, zvuk, rozlozenie
         run: python -u -X utf8 kroky.py priprava
+      - uses: actions/upload-artifact@v4          # texty, dlzka alebo zvuk neprejdu kontrolou: povie to hned, nie az po nakresleni
+        if: failure() && steps.p.outputs.slug
+        with:
+          name: ${{ steps.p.outputs.slug }}
+          path: hotove
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: priprava
@@ -67,11 +91,12 @@ jobs:
         with:
           name: priprava
       - name: Nastroje
+        timeout-minutes: 12
         run: |
-          pip install -q "$(grep '^playwright' requirements.txt)"
-          if [ "$RUNNER_OS" = Linux ]; then W=--with-deps; else W=; fi
-          playwright install $W --only-shell chromium > /tmp/pw.log 2>&1 || { tail -20 /tmp/pw.log; exit 1; }
-          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers > /tmp/pw.log 2>&1 || { tail -20 /tmp/pw.log; exit 1; }; fi
+          eval "$NASTROJE"
+          skus $T pip install -q "$(grep '^playwright' requirements.txt)"
+          if [ "$RUNNER_OS" = Linux ]; then balik mesa-vulkan-drivers; fi
+          prehliadac
       - name: Obrazky
         run: python -u -X utf8 kroky.py obraz ${{ matrix.cast }}
       - uses: actions/upload-artifact@v4
@@ -100,10 +125,11 @@ jobs:
           path: frames
           merge-multiple: true
       - name: Nastroje
+        timeout-minutes: 12
         run: |
-          pip install -q -r requirements.txt &
-          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg) > /tmp/apt.log 2>&1 || { tail -20 /tmp/apt.log; exit 1; }
-          wait %1
+          eval "$NASTROJE"
+          skus $T pip install -q -r requirements.txt
+          balik ffmpeg
       - name: Spojenie a kontrola
         run: python -u -X utf8 kroky.py spoj
       - uses: actions/upload-artifact@v4

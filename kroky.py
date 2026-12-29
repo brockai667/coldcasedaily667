@@ -73,9 +73,19 @@ class Page:
     def close(s): s.br.close(); s.p.stop()
 
 
+def early(dur):
+    """texts, length and sound are final before the first picture is drawn: the same check.py on a grey film, so a text that goes by too fast costs 4 minutes, not 50"""
+    f = f"out/{EP}.mp4"; run("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=gray:s=1080x1920:r={FPS}:d={dur}", "-i", f"tmp/{EP}.mix.wav", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", f)
+    a = [x.replace("{ep}", EP) for x in C["gate"]]; g = subprocess.run([sys.executable, "-X", "utf8", "check.py", f, *a], capture_output=True, text=True, encoding="utf-8"); os.remove(f)
+    bad = [l for l in g.stdout.splitlines() if l.startswith(("FAIL text[", "FAIL length", "FAIL loudness", "FAIL true_peak", "FAIL longest_silence"))]
+    if not bad: return print("texts, length and sound pass the gate", flush=True)
+    os.makedirs("hotove", exist_ok=True); open(f"hotove/{SLUG}-gate.txt", "w", encoding="utf-8").write(f"$ check.py {' '.join(a)}\n" + "\n".join(bad) + "\nGATE FAIL (found before drawing: texts, length and sound; correct this and send the episode again)\n"); sys.exit("::error::gate, before drawing: " + " | ".join(bad))
+
+
 def priprava():
     """meshes, voice (only when the author sent none), text layout and event times from the page, sound, list of parts"""
     t = time.time(); os.makedirs("tmp", exist_ok=True); os.makedirs("out", exist_ok=True); os.makedirs(f"{WEB}/geo", exist_ok=True); os.makedirs("web/geo", exist_ok=True)
+    gho = lambda x: os.environ.get("GITHUB_OUTPUT") and open(os.environ["GITHUB_OUTPUT"], "a").write(x); gho(f"slug={SLUG}\n")
     ps = [(g, subprocess.Popen([sys.executable, "-u", "-X", "utf8", g])) for g in C["geo"]]
     if any(p.wait() for _, p in ps): sys.exit("::error::mesh script failed: " + ", ".join(g for g, p in ps if p.returncode))
     print(f"meshes {time.time() - t:.0f}s", flush=True)
@@ -92,9 +102,10 @@ def priprava():
     import make; m = importlib.import_module(C["sound"])                     # an own sound module (like sound_slab) takes the page's events as they are
     mix = m.make(EP, make.events(EP, dur) if C["sound"] == "sound" else json.load(open(f"out/{EP}.events.json")), dur)
     if os.path.abspath(mix) != os.path.abspath(f"tmp/{EP}.mix.wav"): shutil.copy(mix, f"tmp/{EP}.mix.wav")
+    C.get("late") or early(dur)
     n = round(dur * FPS); k = min(C["parts"], n); json.dump(dict(frames=n, parts=k, dur=dur, fast=fast, how=how), open("out/plan.json", "w"))
     print(f"{n} frames, {dur:.2f} s, {k} parts, prepared in {time.time() - t:.0f}s", flush=True)
-    if os.environ.get("GITHUB_OUTPUT"): open(os.environ["GITHUB_OUTPUT"], "a").write(f"casti={json.dumps(list(range(k)))}\nslug={SLUG}\nstroj={dict(mac='macos-15', linux='ubuntu-24.04')[C['on']]}\n")
+    gho(f"casti={json.dumps(list(range(k)))}\nstroj={dict(mac='macos-15', linux='ubuntu-24.04')[C['on']]}\n")
 
 
 def obraz(i):
@@ -138,7 +149,9 @@ def spoj():
     pic, out, V = f"tmp/{EP}.pic.mp4", f"out/{EP}.mp4", f"hotove/{SLUG}"; os.makedirs("hotove/data", exist_ok=True)
     run("ffmpeg", "-v", "error", "-y", "-framerate", FPS, "-i", "frames/%05d.jpg", "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "16M", "-bufsize", "32M",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", pic)
-    run("ffmpeg", "-v", "error", "-y", "-i", pic, "-i", f"tmp/{EP}.mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out)
+    m, wav = round(P["frames"] * 48000 / FPS), f"tmp/{EP}.cut.wav"              # sound exactly as long as the picture; never -shortest: with -c:v copy it loses the last 1 to 3 frames on Ubuntu
+    run("ffmpeg", "-v", "error", "-y", "-i", f"tmp/{EP}.mix.wav", "-af", f"aresample=48000,apad=whole_len={m},atrim=end_sample={m}", wav)
+    run("ffmpeg", "-v", "error", "-y", "-i", pic, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out)
     run("ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-crf", "27", "-preset", "slow", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", V + "-small.mp4")
     run(sys.executable, "-X", "utf8", "_pas.py", out, V + "-prehlad.jpg", 32, 8, 270)
     shutil.copy(f"frames/{min(P['frames'] - 1, round(C['cover'] * FPS)):05d}.jpg", V + ".jpg"); shutil.copy(out, V + ".mp4")
@@ -146,8 +159,9 @@ def spoj():
     a = [x.replace("{ep}", EP) for x in C["gate"]]; g = subprocess.run([sys.executable, "-X", "utf8", "check.py", out, *a], capture_output=True, text=True, encoding="utf-8")
     x = subprocess.run([sys.executable, "-X", "utf8", "extra.py", EP], capture_output=True, text=True, encoding="utf-8")
     own = "faster_whisper" in x.stderr                                          # its last line needs the speech model, which is only on the PC: posli.py adds that line
-    bad, dif, n = seams(out, P["parts"]); ok = not g.returncode and (own or not x.returncode) and not bad and dif < .5 and n == P["frames"]
-    txt = f"$ check.py {' '.join(a)}\n{g.stdout}{g.stderr}\n$ extra.py {EP}\n{x.stdout}{'' if own else x.stderr[-1500:]}\ndrawing: {P['how']}\nseams: {n} of {P['frames']} frames, single odd frames {bad or 'none'}, brightness step between machines {dif:.3f} of 255 (allowed 0.5)\nGATE {'PASS' if ok else 'FAIL'}\n"
+    snd = len(subprocess.run(["ffmpeg", "-v", "error", "-i", out, "-map", "0:a", "-ac", "1", "-ar", "48000", "-f", "s16le", "-"], capture_output=True).stdout) / 96000; sec = P["frames"] / FPS
+    bad, dif, n = seams(out, P["parts"]); ok = not g.returncode and (own or not x.returncode) and not bad and dif < .5 and n == P["frames"] and abs(snd - sec) < .03
+    txt = f"$ check.py {' '.join(a)}\n{g.stdout}{g.stderr}\n$ extra.py {EP}\n{x.stdout}{'' if own else x.stderr[-1500:]}\ndrawing: {P['how']}\nlength: picture {n / FPS:.3f} s, sound {snd:.3f} s, wanted {sec:.3f} s\nseams: {n} of {P['frames']} frames, single odd frames {bad or 'none'}, brightness step between machines {dif:.3f} of 255 (allowed 0.5)\nGATE {'PASS' if ok else 'FAIL'}\n"
     open(V + "-gate.txt", "w", encoding="utf-8").write(txt); print(txt, flush=True); sys.exit(0 if ok else 1)
 
 
