@@ -1,5 +1,10 @@
 {
- "fronta": [],
+ "fronta": [
+  "case-004-stone-spheres",
+  "case-005-baghdad-jar",
+  "case-006-space-iron-dagger",
+  "case-007-viking-sunstone"
+ ],
  "vydane": [
   {
    "slug": "case-nebra-sky-disc",
@@ -9,12 +14,25 @@
    "popis": "Looters dug it up in Germany in 1999. It is about 3,600 years old.\n3D model, not a photo.\nSource: State Museum of Prehistory, Halle; emuseum-himmelswege.de\n#history #archaeology #nebraskydisc",
    "video": "https://github.com/brockai667/coldcasedaily667/releases/download/media/case-nebra-sky-disc.mp4",
    "sluzby": {
-    "instagram": "6b32d0dab3ada339868953bb"
+    "instagram": "6b32d0dab3ada339868953bb",
+    "youtube": "6b336f467cf40506c88a0dc3"
    },
    "pokusy": {},
-   "chyby": {
-    "youtube": "You have already scheduled the maximum number of posts YouTube allows in a day (0). Please consider scheduling this post for another day."
-   }
+   "chyby": {}
+  },
+  {
+   "slug": "case-003-sator-square",
+   "den": "2026-12-30",
+   "due": "2026-12-30T09:15:00+01:00",
+   "titulok": "The Stone You Can Read in Four Directions",
+   "popis": "Five words: ROTAS OPERA TENET AREPO SATOR. Read them forwards, backwards, up or down and you get the same five. The oldest known copy was scratched on a column in Pompeii. AREPO is found nowhere else in Latin, and nobody agrees what the words mean together.\n\n3D model, not a photo. The column is simplified.\nSources: Berlin Papyrus Database (Staatliche Museen zu Berlin), Roman Inscriptions of Britain 2447.20, University of Kent.\n\n#history #archaeology #latin #pompeii #satorsquare",
+   "video": "https://github.com/brockai667/coldcasedaily667/releases/download/media/case-003-sator-square.mp4",
+   "sluzby": {
+    "youtube": "6b336f4f13c76ae0622fa0f3",
+    "instagram": "6b336f5028d8733306f66d1a"
+   },
+   "chyby": {},
+   "pokusy": {}
   }
  ]
 }
