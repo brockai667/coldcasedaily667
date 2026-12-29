@@ -8,9 +8,12 @@ const mat3 RT=mat3(.36,.48,-.80,-.80,.60,0.,.48,.64,.60);
 float vn(vec3 p){p=RT*p;p+=.35*sin(1.7*p.yzx+vec3(.3,1.9,4.1));vec3 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
  return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
 // gradient noise for the pecked skin: value noise showed its square grid on the first frame
-float gd(vec3 i,vec3 f,vec3 o){return dot(h33(i+o)*2.-1.,f-o);}
-float gn(vec3 p){p=RT*p;vec3 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);
- return .5+.8*mix(mix(mix(gd(i,f,vec3(0)),gd(i,f,vec3(1,0,0)),u.x),mix(gd(i,f,vec3(0,1,0)),gd(i,f,vec3(1,1,0)),u.x),u.y),mix(mix(gd(i,f,vec3(0,0,1)),gd(i,f,vec3(1,0,1)),u.x),mix(gd(i,f,vec3(0,1,1)),gd(i,f,vec3(1,1,1)),u.x),u.y),u.z);}
+// x = value, yzw = its slope, so one look-up per layer is enough for the relief
+vec4 gnd(vec3 x){vec3 i=floor(x),w=fract(x),u=w*w*w*(w*(w*6.-15.)+10.),du=30.*w*w*(w*(w-2.)+1.);
+ vec3 A=h33(i)*2.-1.,B=h33(i+vec3(1,0,0))*2.-1.,C=h33(i+vec3(0,1,0))*2.-1.,D=h33(i+vec3(1,1,0))*2.-1.,E=h33(i+vec3(0,0,1))*2.-1.,F=h33(i+vec3(1,0,1))*2.-1.,G=h33(i+vec3(0,1,1))*2.-1.,H=h33(i+vec3(1,1,1))*2.-1.;
+ float a=dot(A,w),b=dot(B,w-vec3(1,0,0)),c=dot(C,w-vec3(0,1,0)),d=dot(D,w-vec3(1,1,0)),e=dot(E,w-vec3(0,0,1)),f=dot(F,w-vec3(1,0,1)),g=dot(G,w-vec3(0,1,1)),h=dot(H,w-vec3(1,1,1));
+ vec3 k=vec3(b,c,e)-a,m=vec3(a-b-c+d,a-c-e+g,a-b-e+f);float q=-a+b+c-d+e-f-g+h;
+ return vec4(a+dot(u,k)+dot(u*u.yzx,m)+u.x*u.y*u.z*q,A+u.x*(B-A)+u.y*(C-A)+u.z*(E-A)+u.x*u.y*(A-B-C+D)+u.y*u.z*(A-C-E+G)+u.z*u.x*(A-B-E+F)+u.x*u.y*u.z*(-A+B+C-D+E-F-G+H)+du*(k+u.yzx*m+u.zxy*m.zxy+u.yzx*u.zxy*q));}
 float fb(vec3 p){float s=vn(p)*.5;p=RT*p;s+=vn(p*2.03+3.)*.25;p=RT*p;s+=vn(p*4.1+7.)*.125;p=RT*p;s+=vn(p*8.3+1.)*.0625;p=RT*p;return s+vn(p*17.)*.03;}
 vec4 cel(vec3 p){p=RT*p;vec3 b=floor(p-.5);float d1=9.,d2=9.;vec3 id=vec3(0.);for(int i=0;i<8;i++){vec3 c=b+vec3(float(i&1),float((i>>1)&1),float((i>>2)&1)),h=h33(c),v=c+.1+.8*h-p;float d=dot(v,v);if(d<d1){d2=d1;d1=d;id=h;}else if(d<d2)d2=d;}return vec4(id,sqrt(d2)-sqrt(d1));}`;
 // height/colour/... are GLSL; vO = place in the stone (does not move when the stone moves), vK = (occlusion or skin flag, curvature), vL = lichen fields, vS = seed of a copy
@@ -35,12 +38,14 @@ function patch(m,{decl='',height='return 0.;',color='',rough='',metal='',glow=''
 // uAge 0 freshly carved .. 1 weathered; uGold 1 = the inside is gold (what they believed), 0 = what it is
 export function stone(u,pc=0,o=null){const uni={uPc:{value:pc},uAge:u.age,uGold:u.gold,uGlow:u.glow,uO:{value:o||new THREE.Vector3()}};
  return patch(new THREE.MeshStandardMaterial({color:0xffffff,metalness:0,roughness:.9,envMapIntensity:.55}),{uni,ao:'uPc>.5?1.:vK.x',
- decl:`float sIn=0.,gM=0.,gE=0.;vec4 cC=vec4(0.);float skin(){return uPc>.5?smoothstep(.45,.55,vK.x):1.;}`,
- height:`if(skin()>.5)return -.0034*smoothstep(.50,.74,gn(p*38.))-.0016*smoothstep(.50,.72,gn(p*84.))+vn(p*200.)*.0005;
+ decl:`float sIn=0.,gM=0.,gE=0.;vec3 gP=vec3(0.);vec4 cC=vec4(0.);float skin(){return uPc>.5?smoothstep(.45,.55,vK.x):1.;}`,
+ height:`if(skin()>.5)return vn(p*200.)*.0005;
   return mix(vn(p*36.)*.0042+vn(p*90.)*.0022+vn(p*190.)*.0007,vn(p*13.)*.030+vn(p*31.)*.010+vn(p*75.)*.0016,uGold);`,
  color:`{vec3 p=vO+vS.xyz*9.;float n1=fb(p*1.5+11.),n2=fb(p*5.2+5.),n3=fb(p*21.),g1=vn(p*150.),g2=vn(p*86.+9.),k=skin();sIn=1.-k;vec3 c;
   if(k>.5){
-   float pit=smoothstep(.50,.74,gn(p*38.)),y=vO.y+(n1-.48)*1.1;
+   vec4 a1=gnd(RT*(p*34.)),a2=gnd(RT*(RT*(p*53.))),a3=gnd(RT*(RT*(RT*(p*88.))));vec3 tt=clamp(vec3(a1.x,a2.x,a3.x)*3.4,0.,1.),dt=6.*tt*(1.-tt)*3.4;tt=tt*tt*(3.-2.*tt);          // pecked by hammer stones: three layers of small dents
+    gP=-(.0029*34.*dt.x*(a1.yzw*RT)+.0018*53.*dt.y*((a2.yzw*RT)*RT)+.0012*88.*dt.z*(((a3.yzw*RT)*RT)*RT));
+    float pit=tt.x*.68+tt.y*.42,y=vO.y+(n1-.48)*1.1;
    c=mix(vec3(.135,.098,.068),vec3(.300,.262,.212),smoothstep(.36,.62,n2*.65+n1*.35+(n3-.48)*.35));
    c=mix(c,vec3(.115,.052,.030),smoothstep(.10,-.85,y)*.72);                                                       // rust brown where it stood in the wet soil
    float run=vn(vec3(atan(vO.x,vO.z)*6.5+vS.x*40.,vO.y*1.1+n2*.8,3.+vS.y*20.));c*=1.-.42*smoothstep(.54,.76,run)*smoothstep(-.55,.35,vO.y);       // dark runs of rain water
@@ -61,7 +66,7 @@ export function stone(u,pc=0,o=null){const uni={uPc:{value:pc},uAge:u.age,uGold:
    c=mix(c,mix(vec3(.72,.33,.045),vec3(1.,.63,.17),smoothstep(.2,.75,n3))*(.70+.45*g2),gM);
   }diffuseColor.rgb=c;}`,
  rough:`roughnessFactor=sIn>.5?mix(cC.x<.46?.62:cC.x<.68?.8:.34,.20+.26*vn(vO*31.),gM):.93-.10*vK.x*step(uPc,.5);`,metal:`metalnessFactor=gM;`,
- bend:`if(sIn>.5&&gM<.5){vec3 t=(cC.xyz-.5);g+=t*.62;}`,
+ bend:`g+=gP;if(sIn>.5&&gM<.5){vec3 t=(cC.xyz-.5);g+=t*.62;}`,
  glow:`if(sIn>.5){float d=length(vO);totalEmissiveRadiance+=vec3(1.,.42,.06)*gM*uGlow*(.055+.60*pow(smoothstep(1.02,.0,d),2.))+vec3(1.,.62,.20)*gE*2.6;}`});}
 export const chipMat=u=>patch(new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9,metalness:0,envMapIntensity:.5}),{ao:'1.',uni:{uGold:u.gold},
  height:`return vn(p*3.)*.05;`,color:`{float n=vn(vO*2.+vS.xyz*30.);diffuseColor.rgb=mix(vec3(.12,.085,.058),vec3(.47,.455,.42),smoothstep(.25,.75,vS.w+.3*(n-.5)));if(vS.w>.93)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.62,.16),uGold);}`,

@@ -2,11 +2,12 @@
  "slug": "case-000-test-gule",
  "ep": "ep04",
  "web": "web-gule",
- "n": 1,
+ "n": 18,
  "on": "linux",
  "parts": 1,
  "cover": 0,
  "plain": false,
+ "browsers": 2,
  "geo": [
   "geo.py",
   "geo_gule.py"

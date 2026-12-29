@@ -28,7 +28,7 @@ def grind(d=.6,lo=180,hi=1500,seed=16,rate=17):
     r=np.random.default_rng(seed); t=T(d); return fade(bp(r.standard_normal(len(t)),lo,hi)*(.4+.6*np.abs(np.sin(np.pi*rate*t+2*np.sin(7*t))))*np.sin(np.pi*t/d)**.7)
 def glass(f=2350,d=.9,seed=5):
     t=T(d); return sum(a*np.sin(2*np.pi*f*p*t+p)*np.exp(-t/(.20/p**.6)) for p,a in((1,1),(1.52,.6),(2.33,.45),(3.6,.25)))*(1-np.exp(-t/.0006))*.4
-def gild(f=392,d=2.2): return ring(f,d,1.1,.55)*.8+ring(f*1.4983,d,.9,.45)*.45+ring(f*2.01,d*.8,.6,.3)*.25
+def gild(f=392,d=2.2): return ring(f,d,1.1,.55)*.8+ring(f*1.4983,d,.9,.45)*.45+ring(f*2.01,d,.6,.3)*.25
 # --- one function for each cue: put(sound, time, level, side)
 def S_heat(put,e): d=1.05; t=T(d); q=t/d; r=np.random.default_rng(21); n=r.standard_normal(len(t)); put(fade((bp(n,60,420)*1.1+bp(n,900,5200)*.34*q)*q**1.7,.01,.02),e["t"],.70); put(fade(np.sin(2*np.pi*np.cumsum(150+330*q*q)/SR)*q**2*.5),e["t"],.16)
 def S_ignite(put,e): put(thud(46,1.2),e["t"]+.04,1.05); put(whoosh(.55,110,2600,pk=.45,seed=31),e["t"]-.10,.75); put(fire(1.20,6),e["t"]+.02,.62)
@@ -41,7 +41,6 @@ def S_count(put,e):
     for i in range(17): x=i/16; put(wood(980+34*i,.06),e["t"]+.05+d*(1-(1-x)**.62)*.96,.10+.05*x,-.3+.6*x)
     put(gild(523,1.6),e["t"]+d,.15)
 def S_glide(put,e): put(whoosh(.80,160,2300,pk=.5,seed=43),e["t"],.38,-.2)
-def S_glint(put,e): put(blade(1568,2.0,9,.8),e["t"],.36,.25); put(glass(3136,.9,7),e["t"]+.05,.07,.5)
 def S_turn(put,e): put(whoosh(.60,150,2000,pk=.6,seed=44),e["t"],.36,.2); put(thud(60,.5),e["t"]+.50,.36)
 def S_scan(put,e):
     d=e["dur"]; t=T(d); q=t/d; r=np.random.default_rng(24); hum=sum(np.sin(2*np.pi*120*k*t+k*k)/k**.7 for k in range(1,12)); swp=np.sin(2*np.pi*np.cumsum(700+1500*q)/SR+1.2*np.sin(2*np.pi*31*t)); put(fade((bp(hum,90,2400)*.10+swp*.10+bp(r.standard_normal(len(t)),4200,12000)*.10*(.5+.5*np.sin(2*np.pi*23*t)))*np.sin(np.pi*q)**.45,.02,.06),e["t"],.95)
@@ -53,7 +52,7 @@ def S_slice(put,e): put(whoosh(.52,140,1900,pk=.7,seed=45),e["t"]-.02,.44,.3); p
 def S_away(put,e): put(whoosh(.62,170,2400,pk=.38,seed=46),e["t"],.42,.2)
 def S_iron(put,e): put(blade(1175,2.0,14,.85),e["t"],.34); put(thud(58,.6),e["t"],.36)
 def S_gold(put,e): put(whoosh(.60,150,1700,pk=.7,seed=47),e["t"],.34,-.3); put(gild(294,2.4),e["t"]+.44,.34,-.2)
-def S_slide(put,e): d=e["dur"]; put(steel(d*.95,15,False),e["t"]+.02,.60); put(gild(330,1.8),e["t"]+d-.04,.24); put(wood(420,.2),e["t"]+d-.03,.55); put(thud(66,.5),e["t"]+d-.03,.62)
+def S_slide(put,e): d=e["dur"]; put(whoosh(.46,180,2200,pk=.7,seed=57),e["t"]-.45,.34,-.2); put(steel(d*.95,15,False),e["t"]+.02,.60); put(gild(330,1.8),e["t"]+d-.04,.24); put(wood(420,.2),e["t"]+d-.03,.55); put(thud(66,.5),e["t"]+d-.03,.62)
 def S_clay(put,e): put(grind(.62,120,1300,17,13),e["t"],.52,.2); put(whoosh(.6,110,1300,pk=.6,seed=48),e["t"],.34,.2); put(stone(170,2.4,31),e["t"]+.60,.52,.2); put(thud(54,.7),e["t"]+.60,.55,.1)
 def S_near(put,e): put(whoosh(.95,130,1500,pk=.55,seed=49),e["t"],.30)
 def S_line(put,e):
@@ -66,11 +65,10 @@ def S_off(put,e): t=T(.6); f=360*np.exp(-t/.17)+44; put(fade(np.sin(2*np.pi*np.c
 def S_unsheath(put,e): d=e["dur"]; put(steel(d,19,True,1700,11000),e["t"]+.04,.70); put(blade(1245,2.6,18,1.1),e["t"]+d*.86,.62,.1); put(whoosh(.45,260,3400,pk=.75,seed=53),e["t"]+d*.4,.26)
 def S_search(put,e): t=T(1.5); q=t/1.5; put(fade(np.sin(2*np.pi*np.cumsum(196*(1+.05*np.sin(2*np.pi*.9*t)))/SR)*np.sin(np.pi*q)**1.4+.5*np.sin(2*np.pi*np.cumsum(294*(1+.04*np.sin(2*np.pi*.7*t+1)))/SR)*np.sin(np.pi*q)**1.4),e["t"],.12); put(whoosh(1.3,240,2600,pk=.5,seed=54),e["t"],.22,-.3)
 def S_where(put,e): put(pluck(131,1.1),e["t"],.34,-.2); put(glass(1175,1.1,31),e["t"]+.02,.09,.4)
-def S_rust(put,e): put(gild(349,1.6),e["t"]+.2,.14); put(whoosh(.7,170,1900,pk=.5,seed=55),e["t"],.32)
 def S_reheat(put,e):
     d=1.35; t=T(d); q=t/d; r=np.random.default_rng(27); n=r.standard_normal(len(t)); put(fade((bp(n,50,380)*1.1+bp(n,900,5200)*.26*q)*q**1.9,.01,.012),e["t"],.62); put(whoosh(1.0,140,1700,pk=.6,seed=56),e["t"],.30)
 # balance against the voice (measured with the draft)
-GAIN={}
+GAIN=dict(heat=.55,ignite=.55,burst=.58,show=1.0,handle=1.5,count=1.55,glide=2.0,turn=1.35,scan=1.1,crystal=2.6,slice=.95,iron=1.0,away=1.1,gold=1.7,slide=.82,clay=.9,near=2.5,line=2.3,haft=2.1,back=2.1,this=.85,off=.82,unsheath=.95,search=1.6,where=1.5,reheat=1.8)
 def make(ep,ev,dur):
     N=int(dur*SR); fx=np.zeros((N+4*SR,2))
     def put(x,t,g=1.,pan=0.):

@@ -50,7 +50,7 @@ const PF=[...Array(NP)].map((_,i)=>{const d=rv(i,70),a=6.2832*rnd(i,73);if(i<62)
  if(i<62+X.peck.hits*2){const h=(i-62)>>1,F=FK.filter(c=>c.hit===h),c=F[i%F.length];return{k:1,t0:TL.hits[h],p:c.out.clone().multiplyScalar(1.12),v:c.out.clone().multiplyScalar(.5),s:.30+.25*rnd(i,78),a:.34};}
  return{k:2,t0:X.lift.hitT,c:Math.cos(a),sn:Math.sin(a),s:.42+.35*rnd(i,79),q:.7+.9*rnd(i,80),a:.42};});
 // --- a person for scale, the measuring lines
-const man=mk(G.man,matte('#0f0c0a'));sc.add(man);
+const man=mk(G.man,matte('#060504'));sc.add(man);
 const gauge=new THREE.Group(),gm=new THREE.MeshBasicMaterial({color:new THREE.Color(ep.room.accent).multiplyScalar(2.4),fog:false}),bar=(w,h,d)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),gm);gauge.add(m);return m;};
 const jawL=bar(.018,2.3,.018),jawR=bar(.018,2.3,.018),base=bar(1,.016,.018),ticks=[...Array(26)].map((_,i)=>bar(.012,i%5===0?.17:.08,.012));sc.add(gauge);const loop=new THREE.Mesh(new THREE.RingGeometry(1.27,1.315,160,1,Math.PI/2,-2*Math.PI),new THREE.MeshBasicMaterial({color:new THREE.Color(ep.room.accent).multiplyScalar(2.4),fog:false,side:THREE.DoubleSide,transparent:true}));loop.renderOrder=7;sc.add(loop);
 // --- the others: 299 more, so that 300 stand in the picture. big ones first, nobody touches anybody
@@ -87,8 +87,9 @@ function pose(t){S=TL.state(t);obj.position.set(0,S.lift,0);obj.quaternion.setFr
   if(h<=0){m.position.copy(c.o).addScaledVector(c.out,1.5*(1-e));m.quaternion.setFromAxisAngle(c.ax,2.2*(1-e));m.scale.setScalar(Math.max(.001,clamp(u*2.2)));return;}
   const k=ballistic({o:c.o,v:c.v,s:c.r*.55},h,m.position),sc_=1-E.in(clamp((h-.85)/.40));m.quaternion.setFromAxisAngle(c.ax,c.w*k*.55);m.scale.setScalar(Math.max(.001,sc_));if(sc_<=0)m.visible=false;});
  // small stones
- {const mend=E.in(clamp(S.mend*1.6));CH.forEach((c,i)=>{let s=c.s;if(c.k===0){if(!S.boom||S.mend>=.62||S.end>=0){chips.setMatrixAt(i,ZERO);return;}const td=Math.min(t,X.dud.t)-X.blast.t,k=1.0*(1-Math.exp(-td/.11))+.10*td;v1.copy(c.o).addScaledVector(c.d,c.far*k);v1.y=Math.max(v1.y,FL+c.s*.6);let sp=k;if(S.fall>0){v1.y=Math.max(FL+c.s*.6,v1.y-.5*GF*S.fall*S.fall);sp+=.2*S.fall;}s*=clamp(S.tau/.03)*(1-mend);q1.setFromAxisAngle(c.ax,c.w*sp*.5);}
+ {const mend=E.in(clamp(S.mend*1.6)),K=S.cam,ka=K.az*Math.PI/180,ke=K.el*Math.PI/180,kx=Math.sin(ka)*Math.cos(ke),ky=Math.sin(ke),kz=Math.cos(ka)*Math.cos(ke),kf=K.d+(K.f||0);CH.forEach((c,i)=>{let s=c.s;if(c.k===0){if(!S.boom||S.mend>=.62||S.end>=0){chips.setMatrixAt(i,ZERO);return;}const td=Math.min(t,X.dud.t)-X.blast.t,k=1.0*(1-Math.exp(-td/.11))+.10*td;v1.copy(c.o).addScaledVector(c.d,c.far*k);v1.y=Math.max(v1.y,FL+c.s*.6);let sp=k;if(S.fall>0){v1.y=Math.max(FL+c.s*.6,v1.y-.5*GF*S.fall*S.fall);sp+=.2*S.fall;}s*=clamp(S.tau/.03)*(1-mend);q1.setFromAxisAngle(c.ax,c.w*sp*.5);}
    else{const u=t-c.t0;if(u<=0||u>1.5){chips.setMatrixAt(i,ZERO);return;}q1.setFromAxisAngle(c.ax,c.w*ballistic(c,u,v1));s*=clamp((1.5-u)/.4);}
+   const o=clamp((K.ap*Math.abs(K.d-((v1.x-K.x)*kx+(v1.y-K.y)*ky+(v1.z-K.z)*kz)-kf)/kf/Math.max(s,1e-4)-1.6)/2.6);s*=1-o*o*(3-2*o);if(s<=1e-4){chips.setMatrixAt(i,ZERO);return;} // far out of focus = spread too thin to see
    chips.setMatrixAt(i,m4.compose(v1,q1,v2.set(s,s,s)));});chips.instanceMatrix.needsUpdate=true;}
  // dust
  {let any=false;PF.forEach((c,i)=>{let a=0,s=1;if(c.k===0){if(S.boom&&S.fall<.75&&S.end<0){const td=S.tau,k=.95*(1-Math.exp(-td/.13))+.075*td;v1.copy(c.d).multiplyScalar(c.r0+c.far*k);v1.y=Math.max(v1.y,FL+.25);s=c.s*(.55+.75*(1-Math.exp(-td/.35))+.10*td);a=c.a*clamp(td/.05)*(.40+.60*Math.exp(-td/1.1))*(1-clamp(S.fall/.75));}}

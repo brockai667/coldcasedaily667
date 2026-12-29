@@ -91,9 +91,17 @@ def priprava():
 
 
 def obraz(i):
+    """one machine: several browsers side by side, because a part of the work of each one runs on a single processor"""
+    P = json.load(open("out/plan.json")); os.makedirs("frames", exist_ok=True); P["fast"] and once(); w = C["browsers"] if P["fast"] else 1; t = time.time()
+    ps = [subprocess.Popen([sys.executable, "-u", "-X", "utf8", "kroky.py", "kresli", str(i), str(j), str(w)]) for j in range(w)]
+    if any([p.wait() for p in ps]): sys.exit("::error::a browser of this part failed, see above")
+    n = len(range(i, P["frames"], P["parts"])); print(f"::notice::part {i}: {n} frames, {(time.time() - t) / n:.2f} s each with {w} browsers, start included", flush=True)
+
+
+def kresli(i, j, w):
     """every k-th frame, so that all parts take the same time; a frame depends only on its own time, never on the frame before"""
-    P = json.load(open("out/plan.json")); todo = range(i, P["frames"], P["parts"]); os.makedirs("frames", exist_ok=True); P["fast"] and once(); p = Page(NS); t = time.time(); again = 0
-    for j, f in enumerate(todo):
+    P = json.load(open("out/plan.json")); todo = range(i, P["frames"], P["parts"])[j::w]; p = Page(NS); t = time.time(); again = 0
+    for m, f in enumerate(todo):
         while True:
             try:
                 if p.pg.evaluate(SEEK % (f / FPS)): raise RuntimeError("the graphics context was lost")
@@ -102,9 +110,9 @@ def obraz(i):
                 again += 1; print("  restart at frame", f, type(e).__name__, str(e)[:200], flush=True)
                 if again > 6: raise
                 p.open()
-        if j % 10 == 0: print(f"{j + 1}/{len(todo)} {time.time() - t:.0f}s", flush=True)
+        if m % 10 == 0: print(f"{m + 1}/{len(todo)} {time.time() - t:.0f}s", flush=True)
     if p.errs: sys.exit("::error::page errors: " + "; ".join(p.errs[:3]))
-    print(f"::notice::part {i}: {len(todo)} frames, {(time.time() - t) / len(todo):.2f} s each", flush=True); p.close()
+    p.close()
 
 
 def seams(f, k):
@@ -137,4 +145,4 @@ def spoj():
 
 
 if __name__ == "__main__":
-    {"priprava": priprava, "obraz": lambda: obraz(int(sys.argv[2])), "spoj": spoj}[sys.argv[1]]()
+    {"priprava": priprava, "obraz": lambda: obraz(int(sys.argv[2])), "kresli": lambda: kresli(*map(int, sys.argv[2:5])), "spoj": spoj}[sys.argv[1]]()
