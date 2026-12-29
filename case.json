@@ -4,7 +4,7 @@
  "web": "web-dyka",
  "n": 3,
  "on": "linux",
- "parts": 4,
+ "parts": 6,
  "cover": 1.7,
  "geo": [
   "geo.py",

@@ -18,8 +18,8 @@ const room=mk(cyc(3.2),roomMat(ep.room.wall),false,true);room.material.side=THRE
 // --- the dagger. K = dagger group: y = 0 where the blade leaves the haft, knob up, point at y = -2.12
 const K=new THREE.Group(),all=new THREE.Group();sc.add(all);all.add(K);
 const U={uH:f1(0),uR:f1(0),uB:f1(0),uS:f1(0),uP:f1(0),uL:f1(0),uU:f1(1)},blade=cutShadow(mk(G.blade,bladeMat(U)),{uB:U.uB},BURN),haft=mk(G.haft,haftMat());K.add(blade,haft);
-{const n=G.meta.gran.n,g=new THREE.InstancedMesh(aK(new THREE.IcosahedronGeometry(1,1)),grainMat(),n+10),m=new THREE.Matrix4(),q=new QT(),s=new V3();g.castShadow=g.receiveShadow=true;g.frustumCulled=false;for(let i=0;i<n;i++)g.setMatrixAt(i,m.compose(new V3(G.gran[i*4],G.gran[i*4+1],G.gran[i*4+2]),q,s.setScalar(G.gran[i*4+3]*1.02)));
- for(let i=0;i<10;i++){const a=(i+.5)/10*6.28318;g.setMatrixAt(n+i,m.compose(new V3(Math.sin(a)*.1465,1.047,Math.cos(a)*.1355),q,s.setScalar(.0092)));}K.add(g);}
+{const n=G.meta.gran.n,g=new THREE.InstancedMesh(aK(new THREE.IcosahedronGeometry(1,1)),grainMat(),n+50),m=new THREE.Matrix4(),q=new QT(),s=new V3();g.castShadow=g.receiveShadow=true;g.frustumCulled=false;for(let i=0;i<n;i++)g.setMatrixAt(i,m.compose(new V3(G.gran[i*4],G.gran[i*4+1],G.gran[i*4+2]),q,s.setScalar(G.gran[i*4+3]*1.02)));
+ for(let i=0;i<50;i++){const a=i/50*6.28318;g.setMatrixAt(n+i,m.compose(new V3(Math.sin(a)*.1425,1.030,Math.cos(a)*.1335),q,s.setScalar(.0088)));}K.add(g);}
 const CU={uWall:f1(wallC),uKey:f1(new V3(0,0,1)),uLc:f1(new THREE.Color(ep.room.light)),uPo:f1(new V3(0,0,1)),uHotP:f1(new V3()),uWz:f1(-2),uInt:f1(1),uFill:f1(.2),uHot:f1(0)},knob=crystal(CU);knob.castShadow=true;K.add(knob);
 const Sh=new THREE.Group();Sh.add(mk(G.sheath,sheathMat()));K.add(Sh);
 // --- the stone it was made from, with its fire
@@ -37,7 +37,7 @@ const NE=150,emb=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),new 
 const fan=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{k:f1(0)},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float k;void main(){float x=u.x/max(.02,u.y);float a=smoothstep(1.,.55,abs(x))*pow(u.y,1.6)*(.75+.25*cos(x*40.));gl_FragColor=vec4(vec3(.42,.70,1.10)*a*k*.42+vec3(1.4,2.1,2.9)*k*smoothstep(.975,1.,u.y)*smoothstep(1.,.45,abs(x)),1.);}'}));
 {const n=24,p=[],uv=[],ix=[];for(let i=0;i<=n;i++){const v=i/n;p.push(-.36*v-.01,0,1.15*(1-v)+.012,.36*v+.01,0,1.15*(1-v)+.012);uv.push(-v,v,v,v);if(i<n){const a=i*2;ix.push(a,a+1,a+2,a+2,a+1,a+3);}}fan.geometry.setAttribute('position',new THREE.Float32BufferAttribute(p,3));fan.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));fan.geometry.setIndex(ix);}fan.renderOrder=6;K.add(fan);
 // --- the light
-const key=new THREE.SpotLight(ep.room.light,0,0,.4,1,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.00035;key.shadow.normalBias=.006;key.shadow.radius=4;key.shadow.camera.near=2;key.shadow.camera.far=120;sc.add(key,key.target);
+const key=new THREE.SpotLight(ep.room.light,0,0,.4,1,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0005;key.shadow.normalBias=.010;key.shadow.radius=4;key.shadow.camera.near=2;key.shadow.camera.far=120;sc.add(key,key.target);
 const dome=new THREE.DirectionalLight(0xffffff,0);dome.castShadow=true;dome.shadow.mapSize.set(1024,1024);dome.shadow.bias=-.001;dome.shadow.normalBias=.016;dome.shadow.radius=3;dome.shadow.camera.near=1;dome.shadow.camera.far=140;sc.add(dome,dome.target);
 const amb=new THREE.AmbientLight(wallC,.0);sc.add(amb);const hotL=new THREE.PointLight('#ff6a1e',0,7,1.5);all.add(hotL);
 // --- pose of everything at time t
