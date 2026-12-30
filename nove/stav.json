@@ -1,6 +1,5 @@
 {
  "fronta": [
-  "case-004-stone-spheres",
   "case-005-baghdad-jar",
   "case-006-space-iron-dagger",
   "case-007-viking-sunstone"
@@ -32,6 +31,20 @@
    "sluzby": {
     "youtube": "6b336f4f13c76ae0622fa0f3",
     "instagram": "6b336f5028d8733306f66d1a"
+   },
+   "chyby": {},
+   "pokusy": {}
+  },
+  {
+   "slug": "case-004-stone-spheres",
+   "den": "2026-12-31",
+   "due": "2026-12-31T09:10:00+01:00",
+   "titulok": "They Blew Up This Stone Ball to Find Gold Inside",
+   "popis": "Six stone balls once stood in the south of Costa Rica. They made two triangles, and one line pointed north. By 1996, only one was still there. Local people had blown it up with dynamite because they thought there was gold inside. It was solid rock, carved by hand.\n\n3D model, not a photo. The plan of the six balls is simplified.\nSources: Boletín Museo del Oro 42 (1997), Museo Nacional de Costa Rica, University of Kansas.\n\n#archaeology #costarica #history #stonespheres",
+   "video": "https://github.com/brockai667/coldcasedaily667/releases/download/media/case-004-stone-spheres.mp4",
+   "sluzby": {
+    "youtube": "yt:aJrIoBNbF8w",
+    "instagram": "6b34badbf825697b22a8b21b"
    },
    "chyby": {},
    "pokusy": {}
