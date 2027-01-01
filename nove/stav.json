@@ -1,6 +1,5 @@
 {
  "fronta": [
-  "case-006-space-iron-dagger",
   "case-007-viking-sunstone"
  ],
  "vydane": [
@@ -58,6 +57,20 @@
    "sluzby": {
     "youtube": "yt:cc1gzHhRFCQ",
     "instagram": "6b360c61897ea29066f2fbed"
+   },
+   "chyby": {},
+   "pokusy": {}
+  },
+  {
+   "slug": "case-006-space-iron-dagger",
+   "den": "2027-01-02",
+   "due": "2027-01-02T09:35:00+01:00",
+   "titulok": "King Tut's Dagger Is Made of Iron From Space",
+   "popis": "Tutankhamun was buried with an iron dagger, and it hardly rusted. X-rays found about eleven percent nickel and the crystal pattern of a meteorite. An old clay letter lists an iron dagger with a gold handle as a gift to his grandfather. Nobody can prove that it is this one.\n\n3D model, not a photo. The burning stone and the signs on the letter are simplified.\nSources: Comelli et al. 2016 and Matsui et al. 2022, Meteoritics & Planetary Science. Howard Carter's notes, Griffith Institute, Oxford. Amarna letter EA 22, CDLI.\n\n#history #ancientegypt #tutankhamun #meteorite #archaeology",
+   "video": "https://github.com/brockai667/coldcasedaily667/releases/download/media/case-006-space-iron-dagger.mp4",
+   "sluzby": {
+    "youtube": "yt:8lD9CUBuk4A",
+    "instagram": "6b37654357624d7ef7a25682"
    },
    "chyby": {},
    "pokusy": {}
