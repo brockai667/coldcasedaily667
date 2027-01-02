@@ -1,7 +1,5 @@
 {
- "fronta": [
-  "case-007-viking-sunstone"
- ],
+ "fronta": [],
  "vydane": [
   {
    "slug": "case-nebra-sky-disc",
@@ -71,6 +69,20 @@
    "sluzby": {
     "youtube": "yt:8lD9CUBuk4A",
     "instagram": "6b37654357624d7ef7a25682"
+   },
+   "chyby": {},
+   "pokusy": {}
+  },
+  {
+   "slug": "case-007-viking-sunstone",
+   "den": "2027-01-03",
+   "due": "2027-01-03T09:29:00+01:00",
+   "titulok": "Did Vikings Find the Hidden Sun With This Stone?",
+   "popis": "This is clear calcite, also called Iceland spar. In the wreck of a ship lost off Alderney in 1592, one lay less than a metre from navigation dividers. That is a clue, not proof. No sunstone has ever been found on a Viking ship.\n\n3D model, not a photo.\nSources: Száz et al., Royal Society Open Science (2016). Phys.org (2011, 2013). NBC News. CBS News.\n\n#vikings #sunstone #history #archaeology",
+   "video": "https://github.com/brockai667/coldcasedaily667/releases/download/media/case-007-viking-sunstone.mp4",
+   "sluzby": {
+    "youtube": "yt:Kldv1DKapQo",
+    "instagram": "6b38ad3485d68a419ca7ece7"
    },
    "chyby": {},
    "pokusy": {}
